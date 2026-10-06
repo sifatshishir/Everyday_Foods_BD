@@ -287,11 +287,7 @@ ${finalShareUrl}`;
       ctx.textAlign = 'center';
       ctx.font = 'bold 20px "Segoe UI", Roboto, sans-serif';
       ctx.fillStyle = '#ffffff';
-      ctx.fillText('✨ Free Plan Generator for Bangladeshi Families — Plan Yours Now!', width / 2, 865);
-
-      ctx.font = 'bold 20px "Segoe UI", Roboto, sans-serif';
-      ctx.fillStyle = '#fbbf24';
-      ctx.fillText(finalShareUrl, width / 2, 905);
+      ctx.fillText('✨ Free Plan Generator for Bangladeshi Families — Plan Yours Now!', width / 2, 885);
 
       const dataUrl = canvas.toDataURL('image/png');
       canvas.toBlob((blob) => {
@@ -312,56 +308,32 @@ ${finalShareUrl}`;
     setTimeout(() => setShareToast(null), 3500);
   };
 
-  // 1. Unified Native Share (with Image File & Link)
+  // 1. Share Link — platform fetches OG meta and renders the card as a rich preview
   const handleNativeShare = async () => {
     try {
       setDownloading(true);
-      const { file, blob, dataUrl } = await getCardCanvasAndBlob();
 
-      if (navigator.canShare && file && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          title: defaultTitle,
-          text: shareText + '\n\n' + finalShareUrl,
-          url: finalShareUrl,
-          files: [file],
-        });
-        showToast(lang === 'bn' ? 'সফলভাবে শেয়ার হয়েছে!' : 'Shared successfully with image!');
-        return;
-      }
-
-      // Fallback: share url+text only (when file sharing not supported e.g. desktop, older iOS)
+      // Share URL only — no file attachment.
+      // Messenger / WhatsApp / Facebook crawl the URL, read the og:image meta tag
+      // (served by /api/og with the plan params), and show it as a rich link card preview.
       if (navigator.share) {
         try {
-          await navigator.share({ title: defaultTitle, text: shareText, url: finalShareUrl });
+          await navigator.share({
+            title: defaultTitle,
+            text: `Check out our Family Food Plan!\n${finalShareUrl}`,
+            url: finalShareUrl,
+          });
+          showToast('Link shared! The card preview will appear automatically.');
           return;
-        } catch (err2: any) {
+        } catch (err2) {
           if (err2.name === 'AbortError') return;
         }
       }
 
-      // Fallback for desktop: Copy image blob + text to clipboard & download image
-      if (blob && navigator.clipboard && (window as any).ClipboardItem) {
-        try {
-          await navigator.clipboard.write([
-            new ClipboardItem({ 'image/png': blob })
-          ]);
-        } catch (e) {
-          navigator.clipboard.writeText(`${shareText}\n\n${finalShareUrl}`);
-        }
-      } else {
-        navigator.clipboard.writeText(`${shareText}\n\n${finalShareUrl}`);
-      }
-
-      // Auto-trigger PNG download so user has file on desktop
-      if (dataUrl) {
-        const link = document.createElement('a');
-        link.download = `everyday-food-bd-${plannedDaysCount}days-plan.png`;
-        link.href = dataUrl;
-        link.click();
-      }
-
-      showToast(lang === 'bn' ? 'ছবি ও প্ল্যান টেক্সট কপি হয়েছে! যেকোনো চ্যাটে পেস্ট করুন।' : 'Image & Plan copied to clipboard!');
-    } catch (err: any) {
+      // Desktop fallback: copy just the link
+      await navigator.clipboard.writeText(finalShareUrl);
+      showToast('Link copied! Paste in any chat — the card preview will appear.');
+    } catch (err) {
       if (err.name !== 'AbortError') {
         console.error('Share error:', err);
       }
@@ -547,11 +519,8 @@ ${finalShareUrl}`;
         </div>
 
         {/* Export Footer */}
-        <div className="pt-3 border-t border-emerald-500/30 flex items-center justify-between text-[11px] text-emerald-200/90 relative z-10">
+        <div className="pt-3 border-t border-emerald-500/30 flex items-center justify-center text-[11px] text-emerald-200/90 relative z-10">
           <span className="font-semibold">Free BD Household Planner</span>
-          <span className="font-bold text-amber-300 truncate max-w-[200px]">
-            {finalShareUrl.replace(/^https?:\/\//, '')}
-          </span>
         </div>
       </div>
 

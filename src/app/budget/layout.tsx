@@ -1,31 +1,64 @@
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'Family Food Budget & Diet Planner — Everyday Food BD',
-  description: 'পারিবারিক খাবার বাজেট ও পুষ্টিকর খাদ্য তালিকা তৈরি করুন। প্রতিদিনের খাবার হিসাব ও সাশ্রয়ী পুষ্টি।',
-  openGraph: {
-    title: 'Everyday Food BD — পারিবারিক খাবার রুটিন ও বাজেট প্ল্যানার',
-    description: 'Build a practical family food plan using everyday Bangladeshi foods. 100% Free.',
-    url: 'https://everydayfoodbd.vercel.app/budget',
-    siteName: 'Everyday Food BD',
-    images: [
-      {
-        url: 'https://everydayfoodbd.vercel.app/api/og?members=4&budget=5000&days=7',
-        width: 1200,
-        height: 630,
-        alt: 'Everyday Food BD - Budget & Meal Planner',
-      },
-    ],
-    locale: 'bn_BD',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Everyday Food BD — পারিবারিক খাবার রুটিন ও বাজেট প্ল্যানার',
-    description: 'Build a practical family food plan using everyday Bangladeshi foods. 100% Free.',
-    images: ['https://everydayfoodbd.vercel.app/api/og?members=4&budget=5000&days=7'],
-  },
-};
+const BASE = 'https://everydayfoodbd.vercel.app';
+
+// generateMetadata reads the real URL search params so the OG image reflects
+// the actual plan that was shared (members, budget, days, protein, market).
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+
+  const members = String(params.members || '4');
+  const budget  = String(params.budget  || '5000');
+  const days    = String(params.days    || '7');
+  const protein = String(params.protein || 'balanced');
+  const market  = String(params.market  || 'kacha_bazar');
+
+  const numMembers = Math.max(1, parseInt(members, 10) || 4);
+  const numBudget  = parseInt(budget, 10) || 5000;
+  const numDays    = Math.max(1, parseInt(days, 10) || 7);
+  const dailyPP    = Math.round(numBudget / (numMembers * numDays));
+
+  const planLabel  = numMembers === 1 ? '1-Person' : `${numMembers}-Person Family`;
+  const ogTitle    = `${numDays}-Day ${planLabel} Food Plan — BDT ${numBudget.toLocaleString()} (BDT ${dailyPP}/person/day)`;
+  const ogDesc     = `Practical Bangladeshi family meal plan. Budget BDT ${numBudget.toLocaleString()} for ${numMembers} person${numMembers > 1 ? 's' : ''} over ${numDays} days. 100% Free.`;
+
+  const ogImageUrl =
+    `${BASE}/api/og?members=${members}&budget=${budget}&days=${days}&protein=${protein}&market=${market}`;
+
+  const pageUrl =
+    `${BASE}/budget?members=${members}&budget=${budget}&days=${days}&protein=${protein}&market=${market}`;
+
+  return {
+    title: `${ogTitle} | Everyday Food BD`,
+    description: ogDesc,
+    openGraph: {
+      title: ogTitle,
+      description: ogDesc,
+      url: pageUrl,
+      siteName: 'Everyday Food BD',
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: ogTitle,
+        },
+      ],
+      locale: 'en_US',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: ogTitle,
+      description: ogDesc,
+      images: [ogImageUrl],
+    },
+  };
+}
 
 export default function BudgetLayout({
   children,
