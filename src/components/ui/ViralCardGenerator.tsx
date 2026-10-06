@@ -321,11 +321,22 @@ ${finalShareUrl}`;
       if (navigator.canShare && file && navigator.canShare({ files: [file] })) {
         await navigator.share({
           title: defaultTitle,
-          text: shareText,
+          text: shareText + '\n\n' + finalShareUrl,
+          url: finalShareUrl,
           files: [file],
         });
         showToast(lang === 'bn' ? 'সফলভাবে শেয়ার হয়েছে!' : 'Shared successfully with image!');
         return;
+      }
+
+      // Fallback: share url+text only (when file sharing not supported e.g. desktop, older iOS)
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: defaultTitle, text: shareText, url: finalShareUrl });
+          return;
+        } catch (err2: any) {
+          if (err2.name === 'AbortError') return;
+        }
       }
 
       // Fallback for desktop: Copy image blob + text to clipboard & download image
