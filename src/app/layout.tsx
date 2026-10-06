@@ -45,11 +45,12 @@ export default function RootLayout({
           <Analytics></Analytics>
           <div className="flex flex-1">
             <Navbar />
-            <main className="flex-1 md:ml-64 pb-20 md:pb-6 transition-all min-w-0">
+            {/* pt-14 on mobile = space for sticky top header (56px); md:pt-0 = sidebar handles spacing */}
+            <main className="flex-1 md:ml-64 pt-14 md:pt-0 pb-24 md:pb-6 transition-all min-w-0 overflow-x-hidden">
               {children}
             </main>
           </div>
-          <div className="md:ml-64">
+          <div className="md:ml-64 mb-16 md:mb-0">
             <Footer />
           </div>
         </LanguageProvider>
