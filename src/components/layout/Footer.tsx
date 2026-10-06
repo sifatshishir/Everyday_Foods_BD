@@ -55,7 +55,7 @@ export const Footer: React.FC = () => {
                 onClick={() => setIsDevModalOpen(true)}
                 className="font-extrabold text-emerald-400 hover:text-emerald-300 underline underline-offset-4 flex items-center gap-1 transition-colors"
               >
-                <span>Sifat Shishir</span>
+                <span className="notranslate" translate="no">Sifat Shishir</span>
                 <User className="w-3.5 h-3.5" />
               </button>
             </div>

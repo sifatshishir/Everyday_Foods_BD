@@ -78,7 +78,7 @@ export const DeveloperModal: React.FC<DeveloperModalProps> = ({ isOpen, onClose 
           {/* Name & Title */}
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <h3 className="text-2xl font-black text-slate-900 dark:text-white">
+              <h3 className="text-2xl font-black text-slate-900 dark:text-white notranslate" translate="no">
                 Sifat Shishir
               </h3>
               <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">

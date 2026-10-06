@@ -46,7 +46,7 @@ export default function CreatorPage() {
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-3xl font-black text-slate-900 dark:text-white">
+            <h1 className="text-3xl font-black text-slate-900 dark:text-white notranslate" translate="no">
               Sifat Shishir
             </h1>
             <p className="text-sm font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
