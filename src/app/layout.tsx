@@ -3,6 +3,7 @@ import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { Analytics } from "@vercel/analytics/next"
 
 export const metadata: Metadata = {
   title: 'Everyday Food BD — Know Your Food, Plan Meals & Shop Smarter',
@@ -41,6 +42,7 @@ export default function RootLayout({
     <html lang="bn" className="scroll-smooth">
       <body className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col font-sans antialiased text-slate-900 dark:text-slate-100">
         <LanguageProvider>
+          <Analytics></Analytics>
           <div className="flex flex-1">
             <Navbar />
             <main className="flex-1 md:ml-64 pb-20 md:pb-6 transition-all min-w-0">
