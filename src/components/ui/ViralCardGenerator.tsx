@@ -326,7 +326,7 @@ ${finalShareUrl}`;
           showToast('Link shared! The card preview will appear automatically.');
           return;
         } catch (err2) {
-          if (err2.name === 'AbortError') return;
+          if ((err2 as Error).name === 'AbortError') return;
         }
       }
 
@@ -334,7 +334,7 @@ ${finalShareUrl}`;
       await navigator.clipboard.writeText(finalShareUrl);
       showToast('Link copied! Paste in any chat — the card preview will appear.');
     } catch (err) {
-      if (err.name !== 'AbortError') {
+      if ((err as Error).name !== 'AbortError') {
         console.error('Share error:', err);
       }
     } finally {
