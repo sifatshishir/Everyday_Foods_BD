@@ -427,9 +427,100 @@ function BudgetPlannerContent() {
           </div>
         </div>
 
-        {/* Right Column: Google AI Response, Itemized Plan & Viral Card (7 cols) */}
+        {/* Right Column: 1. খাত অনুযায়ী খরচের হিসাব (Main Part First), 2. Metrics, 3. AI Insights, 4. Viral Card (7 cols) */}
         <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-          {/* Google AI Live Analysis Box */}
+          {/* Main Card: খাত অনুযায়ী খরচের হিসাব & Cost Metrics */}
+          <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-soft space-y-5">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+              <div>
+                <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+                  <PieChart className="w-5 h-5 text-emerald-600" />
+                  <span>{lang === 'bn' ? 'খাত অনুযায়ী খরচের হিসাব:' : 'Category-wise Cost Breakdown:'}</span>
+                </h2>
+                <span className="text-[11px] text-slate-500 font-semibold block mt-0.5">
+                  {familyMembers === 1 ? '1 Person (Bachelor / একা)' : `${familyMembers} Members (সদস্য)`} • {daysCount} Days
+                </span>
+              </div>
+              <span className="text-xs font-black text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-xl border border-emerald-200 dark:border-emerald-800">
+                মোট: ৳{budgetPlan.totalEstimatedCostBDT.toLocaleString()}
+              </span>
+            </div>
+
+            {/* Category Visual Bars & Cost Breakdown (Top Priority) */}
+            <div className="space-y-3">
+              {budgetPlan.categories.map((cat) => (
+                <div key={cat.id} className="p-3.5 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-extrabold">
+                    <span className="flex items-center gap-1.5 text-slate-900 dark:text-white">
+                      <span>{cat.emoji}</span>
+                      <span>{lang === 'bn' ? cat.nameBn : cat.name}</span>
+                    </span>
+                    <span className="text-emerald-600 dark:text-emerald-400">
+                      ৳{cat.costBDT.toLocaleString()} ({cat.percentage}%)
+                    </span>
+                  </div>
+
+                  {/* Progress visual bar */}
+                  <div className="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                    <div
+                      className="bg-emerald-500 h-full rounded-full transition-all duration-500"
+                      style={{ width: `${cat.percentage}%` }}
+                    />
+                  </div>
+
+                  {/* Sub-items preview */}
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    {cat.items.map((it, i) => (
+                      <div key={i} className="text-[11px] bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-200/50 dark:border-slate-700/50 flex justify-between">
+                        <span className="text-slate-600 dark:text-slate-400 truncate pr-1">
+                          {lang === 'bn' ? it.nameBn : it.name} ({lang === 'bn' ? it.qtyBn : it.qty})
+                        </span>
+                        <span className="font-black text-slate-900 dark:text-white shrink-0">~৳{it.cost}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* 3 Metric Cards: Estimated Cost, Cost Per Person, Surplus/Deficit (Immediately after Category list) */}
+            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
+              <span className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider block">
+                {lang === 'bn' ? 'সারসংক্ষেপ ও প্রতিজনের দৈনিক খরচ:' : 'Summary & Daily Cost Per Person:'}
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+                  <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 block uppercase">Estimated Cost</span>
+                  <span className="text-2xl font-black text-slate-900 dark:text-white">৳{budgetPlan.totalEstimatedCostBDT.toLocaleString()}</span>
+                  <span className="text-[10px] text-slate-400 block mt-0.5">{daysCount} Days Total</span>
+                </div>
+
+                <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-center">
+                  <span className="text-[10px] sm:text-[11px] font-bold text-teal-700 dark:text-teal-400 block uppercase">Daily Cost / Person</span>
+                  <span className="text-2xl font-black text-teal-700 dark:text-teal-300">৳{budgetPlan.costPerPersonPerDay}</span>
+                  <span className="text-[10px] text-teal-600/80 dark:text-teal-400 block mt-0.5">প্রতিদিন প্রতিজন</span>
+                </div>
+
+                <div className={`p-3.5 sm:p-4 rounded-xl sm:rounded-2xl text-center border ${
+                  budgetPlan.savingsOrSurplusBDT >= 0
+                    ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 text-emerald-800 dark:text-emerald-300'
+                    : 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 text-amber-800 dark:text-amber-300'
+                }`}>
+                  <span className="text-[10px] sm:text-[11px] font-bold block uppercase">
+                    {budgetPlan.savingsOrSurplusBDT >= 0 ? 'Within Budget 🎉' : 'Over Budget ⚠️'}
+                  </span>
+                  <span className="text-2xl font-black">
+                    {budgetPlan.savingsOrSurplusBDT >= 0 ? `+৳${budgetPlan.savingsOrSurplusBDT.toLocaleString()}` : `-৳${Math.abs(budgetPlan.savingsOrSurplusBDT).toLocaleString()}`}
+                  </span>
+                  <span className="text-[10px] block mt-0.5">
+                    {budgetPlan.savingsOrSurplusBDT >= 0 ? 'Surplus / সেভিংস' : 'Exceeds target'}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Google AI Live Analysis Box (Placed after the core breakdown) */}
           <div className="bg-gradient-to-br from-blue-950 via-slate-900 to-emerald-950 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border-2 border-blue-500/40 text-white shadow-soft space-y-3.5 sm:space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div className="flex items-center gap-2">
@@ -520,93 +611,6 @@ function BudgetPlannerContent() {
                 </div>
               </div>
             ) : null}
-          </div>
-
-          {/* Key Summary Stat Cards */}
-          <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-soft space-y-4 sm:space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-              <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <PieChart className="w-4 h-4 text-emerald-600" />
-                <span>{lang === 'bn' ? '২. আপনার কাস্টম বাজেট ও খাবার হিসাব' : '2. Customized Budget Breakdown'}</span>
-              </h2>
-              <span className="text-[11px] sm:text-xs text-slate-500 font-semibold">
-                {familyMembers === 1 ? '1 Person' : `${familyMembers} Members`} • {daysCount} Days
-              </span>
-            </div>
-
-            {/* 3 Metric Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
-              <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
-                <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 block uppercase">Estimated Cost</span>
-                <span className="text-2xl font-black text-slate-900 dark:text-white">৳{budgetPlan.totalEstimatedCostBDT.toLocaleString()}</span>
-                <span className="text-[10px] text-slate-400 block mt-0.5">{daysCount} Days Total</span>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-teal-50 dark:bg-slate-800 border border-teal-200 dark:border-slate-700 text-center">
-                <span className="text-[11px] font-bold text-teal-700 dark:text-teal-400 block uppercase">Daily Cost / Person</span>
-                <span className="text-2xl font-black text-teal-700 dark:text-teal-300">৳{budgetPlan.costPerPersonPerDay}</span>
-                <span className="text-[10px] text-teal-600/80 dark:text-teal-400 block mt-0.5">প্রতিদিন প্রতিজন</span>
-              </div>
-
-              <div className={`p-4 rounded-2xl text-center border ${
-                budgetPlan.savingsOrSurplusBDT >= 0
-                  ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 text-emerald-800 dark:text-emerald-300'
-                  : 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 text-amber-800 dark:text-amber-300'
-              }`}>
-                <span className="text-[11px] font-bold block uppercase">
-                  {budgetPlan.savingsOrSurplusBDT >= 0 ? 'Within Budget 🎉' : 'Over Budget ⚠️'}
-                </span>
-                <span className="text-2xl font-black">
-                  {budgetPlan.savingsOrSurplusBDT >= 0 ? `+৳${budgetPlan.savingsOrSurplusBDT.toLocaleString()}` : `-৳${Math.abs(budgetPlan.savingsOrSurplusBDT).toLocaleString()}`}
-                </span>
-                <span className="text-[10px] block mt-0.5">
-                  {budgetPlan.savingsOrSurplusBDT >= 0 ? 'Surplus / সেভিংস' : 'Exceeds target'}
-                </span>
-              </div>
-            </div>
-
-            {/* Category Visual Bars & Cost Breakdown */}
-            <div className="space-y-4 pt-2">
-              <h3 className="font-extrabold text-sm text-slate-900 dark:text-white">
-                {lang === 'bn' ? 'খাত অনুযায়ী খরচের হিসাব:' : 'Category-wise Cost Breakdown:'}
-              </h3>
-
-              <div className="space-y-3">
-                {budgetPlan.categories.map((cat) => (
-                  <div key={cat.id} className="p-3.5 bg-slate-50 dark:bg-slate-800/70 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-2">
-                    <div className="flex items-center justify-between text-xs font-extrabold">
-                      <span className="flex items-center gap-1.5 text-slate-900 dark:text-white">
-                        <span>{cat.emoji}</span>
-                        <span>{lang === 'bn' ? cat.nameBn : cat.name}</span>
-                      </span>
-                      <span className="text-emerald-600 dark:text-emerald-400">
-                        ৳{cat.costBDT.toLocaleString()} ({cat.percentage}%)
-                      </span>
-                    </div>
-
-                    {/* Progress visual bar */}
-                    <div className="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
-                      <div
-                        className="bg-emerald-500 h-full rounded-full transition-all duration-500"
-                        style={{ width: `${cat.percentage}%` }}
-                      />
-                    </div>
-
-                    {/* Sub-items preview */}
-                    <div className="grid grid-cols-2 gap-2 pt-1">
-                      {cat.items.map((it, i) => (
-                        <div key={i} className="text-[11px] bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-200/50 dark:border-slate-700/50 flex justify-between">
-                          <span className="text-slate-600 dark:text-slate-400 truncate pr-1">
-                            {lang === 'bn' ? it.nameBn : it.name} ({lang === 'bn' ? it.qtyBn : it.qty})
-                          </span>
-                          <span className="font-black text-slate-900 dark:text-white shrink-0">~৳{it.cost}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
 
           {/* Viral Facebook / Image Share Card */}
