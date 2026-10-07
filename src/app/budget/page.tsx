@@ -17,6 +17,7 @@ export async function generateMetadata({
   const days    = String(params.days    || '7');
   const protein = String(params.protein || 'balanced');
   const market  = String(params.market  || 'kacha_bazar');
+  const division = String(params.division || 'dhaka');
 
   const numMembers = Math.max(1, parseInt(members, 10) || 4);
   const numBudget  = parseInt(budget, 10) || 5000;
@@ -28,10 +29,10 @@ export async function generateMetadata({
   const ogDesc     = `Practical Bangladeshi family meal plan. Budget BDT ${numBudget.toLocaleString()} for ${numMembers} person${numMembers > 1 ? 's' : ''} over ${numDays} days. 100% Free.`;
 
   const ogImageUrl =
-    `${BASE}/api/og?members=${members}&budget=${budget}&days=${days}&protein=${protein}&market=${market}`;
+    `${BASE}/api/og?members=${members}&budget=${budget}&days=${days}&protein=${protein}&market=${market}&division=${division}`;
 
   const pageUrl =
-    `${BASE}/budget?members=${members}&budget=${budget}&days=${days}&protein=${protein}&market=${market}`;
+    `${BASE}/budget?members=${members}&budget=${budget}&days=${days}&protein=${protein}&market=${market}&division=${division}`;
 
   return {
     title: `${ogTitle} | Everyday Food BD`,

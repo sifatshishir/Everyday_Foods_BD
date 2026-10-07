@@ -49,18 +49,27 @@ export async function POST(req: NextRequest) {
         {
           headers: {
             'User-Agent':
-              'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+              'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            'Accept-Language': 'en-US,en;q=0.5',
+            'Referer': 'https://duckduckgo.com/'
           },
         }
       );
 
       if (searchRes.ok) {
         const html = await searchRes.text();
-        const itemRegex = /<div class="result__body">[\s\S]*?<a class="result__snippet[^"]*"[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gi;
+        const itemRegex = /<h2 class="result__title">[\s\S]*?<a[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>[\s\S]*?<a class="result__snippet[^"]*"[^>]*>([\s\S]*?)<\/a>/gi;
         let match;
-        while ((match = itemRegex.exec(html)) !== null && snippets.length < 4) {
+        while ((match = itemRegex.exec(html)) !== null && snippets.length < 8) {
           const rawUrl = match[1];
-          const rawSnippet = match[2]
+          const rawTitle = match[2]
+            .replace(/<[^>]+>/g, '')
+            .replace(/&#x27;/g, "'")
+            .replace(/&quot;/g, '"')
+            .replace(/&amp;/g, '&')
+            .trim();
+          const rawSnippet = match[3]
             .replace(/<[^>]+>/g, '')
             .replace(/&#x27;/g, "'")
             .replace(/&quot;/g, '"')
@@ -79,7 +88,7 @@ export async function POST(req: NextRequest) {
             snippets.push(rawSnippet);
             if (finalUrl.startsWith('http')) {
               sourceLinks.push({
-                title: finalUrl.replace(/^https?:\/\/(www\.)?/, '').split('/')[0],
+                title: rawTitle || finalUrl.replace(/^https?:\/\/(www\.)?/, '').split('/')[0],
                 url: finalUrl
               });
             }
@@ -99,8 +108,11 @@ export async function POST(req: NextRequest) {
     const hasChicken = has('মুরগি') || has('chicken') || has('murgi');
     const hasBeef = has('গরু') || has('beef') || has('gorur');
     const hasMutton = has('খাসি') || has('mutton') || has('khashi');
-    const hasFish = has('মাছ') || has('fish') || has('rui') || has('katla') || has('ilish') || has('pangas') || has('chingri') || has('pabda');
+    const hasIlish = has('ইলিশ') || has('ilish') || has('hilsa') || has('hilsha');
+    const hasRui = has('রুই') || has('rui') || has('rohu') || has('katla') || has('কাতলা');
     const hasChingri = has('চিংড়ি') || has('prawn') || has('shrimp') || has('chingri');
+    const hasPabda = has('পাবদা') || has('pabda');
+    const hasFish = has('মাছ') || has('fish') || hasIlish || hasRui || hasChingri || hasPabda || has('pangas') || has('tilapia');
     const hasDal = has('ডাল') || has('dal') || has('lentil') || has('masoor') || has('moong');
     const hasLau = has('লাউ') || has('lau') || has('gourd');
     const hasBegun = has('বেগুন') || has('begun') || has('eggplant') || has('brinjal');
@@ -267,7 +279,220 @@ export async function POST(req: NextRequest) {
     }
 
     // 4. FISH COMBINATIONS
-    if (hasFish) {
+    if (hasIlish) {
+      // Hilsha-specific recipes matching Google AI recommendations for Bangladeshi household
+      recipes.push({
+        id: 'recipe-shorshe-ilish',
+        name: 'Traditional Mustard Hilsa (Shorshe Ilish)',
+        nameBn: 'খাঁটি সর্ষে বাটায় ঝাঁঝালো সরিষা ইলিশ',
+        category: 'fish',
+        prepTimeMinutes: 25,
+        difficulty: 'Easy',
+        estimatedCostBDT: 450,
+        matchedIngredients: ['ইলিশ মাছ (Ilish / Hilsa)'],
+        missingIngredients: ['সরিষা বাটা (হলুদ ও কালো)', 'কাঁচামরিচ', 'খাঁটি সরিষার তেল', 'কালোজিরা', 'হলুদ গুঁড়া'],
+        steps: [
+          'Blend yellow and black mustard seeds with 2 green chilies and a pinch of salt to prevent bitterness.',
+          'Marinate fresh Hilsa steaks gently with turmeric powder and salt.',
+          'Heat pure mustard oil in a heavy kadai. Temper with kalonji (nigella seeds) and slit green chilies.',
+          'Whisk mustard paste with 1 cup warm water and pour into the pan. Bring to a bubbling boil.',
+          'Gently slide in raw Hilsa pieces. Cover and simmer on medium flame for 10-12 minutes without overcooking.',
+          'Drizzle 1 tbsp raw pungent mustard oil and 4 whole green chilies on top before taking off heat. Serve with hot steamed rice.'
+        ],
+        stepsBn: [
+          'ধাপ ১: হলুদ ও কালো সরিষার সাথে ২টি কাঁচামরিচ ও এক চিমটি লবণ দিয়ে মিহি করে বেটে নিন (লবণ ও মরিচ দিলে সরিষার তিতকুটে ভাব কেটে যায়)।',
+          'ধাপ ২: ইলিশের টুকরোগুলো ধুয়ে সামান্য হলুদ ও লবণ মেখে রাখুন।',
+          'ধাপ ৩: কড়াইতে খাঁটি সরিষার তেল গরম করে কালোজিরা ও চেরা কাঁচামরিচ ফোড়ন দিন।',
+          'ধাপ ৪: সরিষা বাটার সাথে এক কাপ কুসুম গরম পানি ও হলুদ মিশিয়ে তেলে ঢেলে দিন। ঝোল ফুটে উঠলে কাঁচা মাছের টুকরো সাবধানে ছেড়ে দিন।',
+          'ধাপ ৫: ঢাকনা দিয়ে মাঝারি আঁচে ১০-১২ মিনিট রান্না করুন যেন মাছের ভেতর সরিষার ঝাঁঝ ঢোকে।',
+          'ধাপ ৬: নামানোর আগে ওপর দিয়ে ১ চামচ কাঁচা সরিষার তেল ও আস্ত কাঁচামরিচ ছড়িয়ে গরম ভাতের সাথে পরিবেশন করুন।'
+        ],
+        chefTip: 'Never fry Hilsa before cooking Shorshe Ilish. Raw Hilsa releases its own aromatic Omega-3 rich natural oils directly into the gravy.',
+        chefTipBn: 'টিপ: সরিষা ইলিশে মাছ কখনো ভাজবেন না। কাঁচা ইলিশ রান্না করলে মাছের নিজস্ব মিষ্টি তেল ঝোলে মিশে গিয়ে আসল রাজকীয় স্বাদ তৈরি করে।',
+        youtubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('shorshe ilish recipe bangla')}`
+      });
+
+      recipes.push({
+        id: 'recipe-ilish-bhaja-tel',
+        name: 'Crispy Fried Hilsa & Hot Fish Oil (Ilish Bhaja o Tel)',
+        nameBn: 'মচমচে ইলিশ মাছ ভাজা ও ইলিশের গরম তেল',
+        category: 'fish',
+        prepTimeMinutes: 15,
+        difficulty: 'Easy',
+        estimatedCostBDT: 400,
+        matchedIngredients: ['ইলিশ মাছ (Ilish / Hilsa)'],
+        missingIngredients: ['খাঁটি সরিষার তেল', 'হলুদ গুঁড়া', 'মরিচ গুঁড়া', 'লবণ', 'শুকনা মরিচ'],
+        steps: [
+          'Make 2 shallow slits on both sides of fresh thick Hilsa steaks.',
+          'Rub generously with turmeric, red chili powder, and sea salt. Let rest for 10 minutes.',
+          'Heat generous mustard oil in an iron skillet until smoking.',
+          'Slide in Hilsa pieces and fry on medium-high heat for 3-4 minutes per side until golden brown and crispy on the edges.',
+          'In the same fragrant fish-infused oil, flash-fry 4-5 dry whole red chilies until blackened and aromatic.',
+          'Pour the hot flavorful Hilsa oil directly over hot steamed rice and serve alongside crispy fried fish and roasted chili.'
+        ],
+        stepsBn: [
+          'ধাপ ১: ইলিশ মাছের পেটি ও চাকা টুকরো ধুয়ে গায়ে হালকা চেরা দিন।',
+          'ধাপ ২: হলুদ গুঁড়া, লাল মরিচ গুঁড়া ও স্বাদমতো লবণ দিয়ে মাছের গায়ে মেখে ১০ মিনিট রাখুন।',
+          'ধাপ ৩: কড়াইতে পর্যাপ্ত খাঁটি সরিষার তেল ধোঁয়া ওঠা পর্যন্ত গরম করুন।',
+          'ধাপ ৪: ইলিশের টুকরোগুলো তেলে ছেড়ে মাঝারি-উচ্চ আঁচে উভয় পিঠ ৩-৪ মিনিট করে সোনালী ও মচমচে করে ভাজুন।',
+          'ধাপ ৫: মাছ তুলে নেওয়ার পর মাছের সুবাসিত তেলে ৪-৫টি আস্ত শুকনা মরিচ মচমচে করে ভেজে নিন।',
+          'ধাপ ৬: গরম ধোঁয়া ওঠা ভাতে এই ইলিশ ভাজার গরম তেল ও পোড়া মরিচ মেখে ভাজা মাছের সাথে উপভোগ করুন।'
+        ],
+        chefTip: 'Fry on medium-high heat rather than low flame to sear the outside instantly without drying out the succulent inside flesh.',
+        chefTipBn: 'টিপ: কম আঁচে ভাজলে মাছ শক্ত হয়ে যায়। মাঝারি-উচ্চ আঁচে ভাজলে ওপরটা মচমচে থাকে কিন্তু ভেতরের রসালো ভাব বজায় থাকে।',
+        youtubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('ilish mach bhaja recipe bangla')}`
+      });
+
+      recipes.push({
+        id: 'recipe-bhapa-ilish',
+        name: 'Steamed Mustard Coconut Hilsa (Bhapa Ilish)',
+        nameBn: 'টিফিন বক্সে ভাপে রান্না সুস্বাদু ভাপা ইলিশ',
+        category: 'fish',
+        prepTimeMinutes: 25,
+        difficulty: 'Medium',
+        estimatedCostBDT: 480,
+        matchedIngredients: ['ইলিশ মাছ (Ilish / Hilsa)'],
+        missingIngredients: ['সরিষা বাটা', 'নারকেল কোরা বাটা', 'টক দই', 'কাঁচামরিচ', 'সরিষার তেল', 'হলুদ-লবণ'],
+        steps: [
+          'Mix freshly ground mustard paste, grated coconut paste, 2 tbsp beaten yogurt, turmeric, salt, and 3 tbsp mustard oil in a steel tiffin box.',
+          'Coat clean raw Hilsa pieces thoroughly in this thick marinade. Tuck slit green chilies all around.',
+          'Seal the steel tiffin box tightly with its lid.',
+          'Place a trivet inside a large pot with 2 cups of boiling water. Place sealed tiffin box on the trivet.',
+          'Cover the pot and steam on medium flame for 18-20 minutes.',
+          'Turn off heat, let it rest for 5 minutes, carefully open the box and serve meltingly soft fish with rice.'
+        ],
+        stepsBn: [
+          'ধাপ ১: একটি স্টিলের টিফিন বক্সে সরিষা বাটা, নারকেল বাটা, ২ চামচ ফেটানো টক দই, হলুদ গুঁড়া, লবণ ও ৩ চামচ সরিষার তেল দিয়ে মসৃণ মিশ্রণ তৈরি করুন।',
+          'ধাপ ২: কাঁচা ইলিশের টুকরোগুলো এই মসলায় ভালো করে মেখে টিফিন বক্সে সাজিয়ে ওপরে কাঁচামরিচ ফালি দিন।',
+          'ধাপ ৩: টিফিন বক্সের ঢাকনা শক্ত করে আটকে দিন।',
+          'ধাপ ৪: হাঁড়িতে দুই কাপ পানি গরম করে স্ট্যান্ড বসিয়ে তার ওপর টিফিন বক্স রাখুন।',
+          'ধাপ ৫: হাঁড়ির ঢাকনা দিয়ে মাঝারি আঁচে ১৮-২০ মিনিট ভাপে সেদ্ধ করুন।',
+          'ধাপ ৬: চুলা বন্ধ করে ৫ মিনিট পর সাবধানে বক্স খুলে গরম ভাতের সাথে পরিবেশন করুন।'
+        ],
+        chefTip: 'Adding grated coconut and a spoonful of yogurt balances the pungency of mustard, giving a velvety smooth gravy.',
+        chefTipBn: 'টিপ: সরিষার সাথে সামান্য নারকেল বাটা ও টক দই দিলে ঝোল অত্যন্ত মাখামাখা ও মিষ্টি-ঝাঁঝালো হয়।',
+        youtubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('bhapa ilish recipe bangla')}`
+      });
+
+      recipes.push({
+        id: 'recipe-ilish-begun-jhol',
+        name: 'Light Hilsa & Eggplant Dinner Curry (Ilish Begun Jhol)',
+        nameBn: 'কালোজিরা ও কাঁচামরিচে ইলিশ-বেগুনের পাতলা ঝোল (রাতের খাবারের জন্য আদর্শ)',
+        category: 'fish',
+        prepTimeMinutes: 20,
+        difficulty: 'Easy',
+        estimatedCostBDT: 380,
+        matchedIngredients: ['ইলিশ মাছ (Ilish / Hilsa)'],
+        missingIngredients: ['লম্বা বেগুন', 'কালোজিরা', 'কাঁচামরিচ', 'হলুদ গুঁড়া', 'সরিষার তেল', 'লবণ'],
+        steps: [
+          'Cut eggplant into long wedges. Lightly rub Hilsa pieces with pinch of turmeric and salt.',
+          'Heat mustard oil, flash fry fish pieces for 1 minute each side, remove. Fry eggplant wedges till 60% tender, remove.',
+          'In same oil, add 1/2 tsp kalonji (nigella seeds) and 4 slit green chilies.',
+          'Add turmeric paste mixed with warm water, let it bubble up.',
+          'Add the fried eggplant and fish, pour 1.5 cups of warm water, cover and simmer for 7 minutes on low flame.',
+          'Finish with fresh green chilies and serve light comfort meal with rice.'
+        ],
+        stepsBn: [
+          'ধাপ ১: বেগুন লম্বা ফালি করে কাটুন। মাছে সামান্য হলুদ-লবণ মেখে রাখুন।',
+          'ধাপ ২: সরিষার তেলে মাছ এপিঠ-ওপিঠ মাত্র ১ মিনিট হালকা ভেজে তুলে নিন। একই তেলে বেগুনের ফালিগুলো হালকা ভেজে তুলুন।',
+          'ধাপ ৩: তেলে কালোজিরা ও কাঁচামরিচ ফালি ফোড়ন দিন। সামান্য পানিতে হলুদ গুঁড়া গুলে তেলে দিন।',
+          'ধাপ ৪: ঝোল ফুটে উঠলে ভাজা বেগুন ও মাছ দিয়ে দেড় কাপ গরম পানি দিন।',
+          'ধাপ ৫: ঢেকে অল্প আঁচে ৭-৮ মিনিট রান্না করুন যেন বেগুনে মাছের স্বাদ ঢোকে। রাতের খাবারের জন্য এটি অত্যন্ত হালকা ও তৃপ্তিদায়ক।'
+        ],
+        chefTip: 'Perfect light dinner dish that is easy to digest before bedtime while enjoying genuine Hilsa aroma.',
+        chefTipBn: 'টিপ: রাতের খাবারের জন্য ইলিশ-বেগুনের পাতলা ঝোল পেটের জন্য সবচেয়ে হালকা ও সহজে হজমযোগ্য।',
+        youtubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('ilish begun jhol recipe bangla')}`
+      });
+    } else if (hasRui) {
+      recipes.push({
+        id: 'recipe-rui-macher-kalia',
+        name: 'Royal Bengali Rui Macher Kalia (Spiced Rohu Curry)',
+        nameBn: 'শাহী মশলায় রুই মাছের কালিয়া',
+        category: 'fish',
+        prepTimeMinutes: 30,
+        difficulty: 'Medium',
+        estimatedCostBDT: 240,
+        matchedIngredients: ['রুই মাছ (Rui Fish)'],
+        missingIngredients: ['পেঁয়াজ বেরেস্তা', 'আদা-রসুন বাটা', 'টক দই', 'গরম মসলা', 'কিশমিশ', 'সরিষার তেল'],
+        steps: [
+          'Marinate Rui steaks with turmeric and salt, fry in hot mustard oil till crisp golden brown.',
+          'In remaining oil, add bay leaf, whole cloves, cardamom, and cinnamon.',
+          'Stir in onion paste, ginger-garlic paste, tomato puree, and bhuna until oil separates.',
+          'Add whisked plain yogurt, cumin powder, and chili powder. Sauté for 3 minutes.',
+          'Add 1 cup hot water, add fried fish pieces, simmer for 8 minutes on low flame.',
+          'Finish with roasted garam masala and fried onion beresta.'
+        ],
+        stepsBn: [
+          'ধাপ ১: রুই মাছের চাকা হলুদ-লবণ মেখে গরম সরিষার তেলে লালচে সোনালী করে ভেজে তুলে রাখুন।',
+          'ধাপ ২: তেলে তেজপাতা, লবঙ্গ, এলাচ ও দারুচিনি ফোড়ন দিন।',
+          'ধাপ ৩: পেঁয়াজ বাটা, আদা-রসুন বাটা ও টমেটো পেস্ট দিয়ে তেল ছাড়া পর্যন্ত ভালো করে কষিয়ে নিন।',
+          'ধাপ ৪: ফেটানো টক দই, জিরা গুঁড়া ও মরিচ গুঁড়া দিয়ে আরও ৩ মিনিট কষান।',
+          'ধাপ ৫: এক কাপ গরম পানি দিয়ে বলক এলে ভাজা মাছ ছেড়ে মৃদু আঁচে ৮ মিনিট রান্না করুন।',
+          'ধাপ ৬: নামানোর আগে শাহী গরম মসলা গুঁড়া ও পেঁয়াজ বেরেস্তা ছড়িয়ে পরিবেশন করুন।'
+        ],
+        chefTip: 'Whisking the yogurt with a splash of water prevents curdling when added to hot oil.',
+        chefTipBn: 'টিপ: টক দই সামান্য পানিতে ভালো করে ফেটিয়ে দিলে মসলার তাপে দই ফেটে যায় না।',
+        youtubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('rui macher kalia recipe bangla')}`
+      });
+
+      recipes.push({
+        id: 'recipe-macher-jhol',
+        name: 'Fresh Bengali Fish Curry with Cumin & Potato',
+        nameBn: 'আলু, ধনেপাতা ও কাঁচামরিচে তাজা রুই মাছের পাতলা ঝোল',
+        category: 'fish',
+        prepTimeMinutes: 20,
+        difficulty: 'Easy',
+        estimatedCostBDT: 150,
+        matchedIngredients: ['রুই মাছ (Rui Fish)'],
+        missingIngredients: ['আলু', 'টমেটো', 'হলুদ', 'সরিষার তেল', 'কাঁচামরিচ'],
+        steps: [
+          'Rub fish steaks with turmeric and salt, shallow fry in mustard oil for 2 mins per side.',
+          'Temper oil with kalonji (nigella seeds) or whole cumin and green chilies.',
+          'Add ginger paste, turmeric, cumin powder, and sliced tomatoes.',
+          'Pour warm water, bring to a rolling boil, gently place the fried fish.',
+          'Simmer for 5 minutes, garnish with fresh coriander.'
+        ],
+        stepsBn: [
+          'ধাপ ১: মাছে হলুদ-লবণ মেখে সরিষার তেলে হালকা এপিঠ-ওপিঠ ২ মিনিট ভেজে নিন।',
+          'ধাপ ২: তেলে কালোজিরা বা আস্ত জিরা ও কাঁচামরিচ ফোড়ন দিন।',
+          'ধাপ ৩: আদা বাটা, হলুদ, জিরা গুঁড়া ও টমেটো কুচি কষিয়ে নিন।',
+          'ধাপ ৪: ঝোলের পানি বলক এলে ভাজা মাছ সাবধানে ছেড়ে দিন।',
+          'ধাপ ৫: ৫ মিনিট ফুটিয়ে ধনেপাতা কুচি ছড়িয়ে নামিয়ে নিন।'
+        ],
+        chefTip: 'Do not over-fry the fish; delicate freshwater fish retains sweetest flavor with light frying.',
+        chefTipBn: 'টিপ: মিষ্টি পানির মাছ কড়া ভাজবেন না, হালকা ভাজলে মাছের প্রাকৃতিক মিষ্টি স্বাদ বজায় থাকে।',
+        youtubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('macher jhol recipe bangla')}`
+      });
+    } else if (hasChingri) {
+      recipes.push({
+        id: 'recipe-chingri-malai-curry',
+        name: 'Chingri Malai Curry with Rich Coconut Cream',
+        nameBn: 'নারকেল দুধে খাঁটি চিংড়ি মাছের মালাইকারি',
+        category: 'fish',
+        prepTimeMinutes: 25,
+        difficulty: 'Medium',
+        estimatedCostBDT: 320,
+        matchedIngredients: ['চিংড়ি মাছ (Prawn / Shrimp)'],
+        missingIngredients: ['নারকেলের দুধ', 'ঘি', 'পেঁয়াজ বাটা', 'আদা-রসুন বাটা', 'গরম মসলা'],
+        steps: [
+          'Clean prawns leaving tail intact, devein and marinate with pinch of turmeric and salt.',
+          'Lightly fry prawns in ghee/oil for 1-2 minutes until pink; remove immediately to keep tender.',
+          'Sauté whole garam masala, onion paste, and ginger paste in the aromatic oil.',
+          'Pour thick coconut milk and simmer until oil rises to surface.',
+          'Slide in fried prawns and slit green chilies, simmer on low heat for 5 minutes.'
+        ],
+        stepsBn: [
+          'ধাপ ১: চিংড়ির খোসা ছাড়িয়ে লেজ রেখে পিঠের কালো রগ ফেলে দিন। সামান্য হলুদ-লবণ মাখুন।',
+          'ধাপ ২: কড়াইতে ঘি ও তেলে চিংড়ি মাত্র ১-২ মিনিট হালকা ভেজে তুলুন যেন শক্ত না হয়ে যায়।',
+          'ধাপ ৩: একই তেলে আস্ত গরম মসলা, পেঁয়াজ বাটা ও আদা বাটা কষিয়ে নিন।',
+          'ধাপ ৪: ঘন নারকেলের দুধ দিয়ে বলক তুলুন।',
+          'ধাপ ৫: ভাজা চিংড়ি ও কাঁচামরিচ ফালি দিয়ে মৃদু আঁচে ৫ মিনিট রান্না করে নামিয়ে নিন।'
+        ],
+        chefTip: 'Never overcook prawns; cooking longer than 3 minutes makes them rubbery.',
+        chefTipBn: 'টিপ: চিংড়ি বেশি ভাজলে বা ফোটালে শক্ত রবারের মতো হয়ে যায়। হালকা ভাজলে মুখে গলে যায়।',
+        youtubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent('chingri malai curry recipe bangla')}`
+      });
+    } else if (hasFish) {
       recipes.push({
         id: 'recipe-macher-jhol',
         name: 'Fresh Bengali Fish Curry with Cumin & Coriander',

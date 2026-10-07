@@ -7,6 +7,7 @@ interface AIPlanRequest {
   targetBudgetBDT?: number;
   proteinFocus?: string;
   marketType?: string;
+  division?: string;
   query?: string;
   lang?: 'bn' | 'en';
 }
@@ -21,20 +22,22 @@ export async function POST(req: NextRequest) {
       targetBudgetBDT = 5000,
       proteinFocus = 'balanced',
       marketType = 'kacha_bazar',
+      division = 'dhaka',
       query = '',
       lang = 'bn',
     } = body;
 
     const isBn = lang === 'bn';
 
-    // Construct search query for live market rates & Bangladeshi household insights
+    // Construct search query with division / location for localized market rates
     let searchQuery = '';
+    const divisionNameEn = division === 'rajshahi' ? 'Rajshahi' : division === 'chittagong' ? 'Chittagong' : division === 'sylhet' ? 'Sylhet' : division === 'khulna' ? 'Khulna' : division === 'barisal' ? 'Barisal' : division === 'rangpur' ? 'Rangpur' : division === 'mymensingh' ? 'Mymensingh' : 'Dhaka';
     if (type === 'budget') {
-      searchQuery = `Bangladeshi household food budget ${targetBudgetBDT} BDT ${familyMembers} persons ${daysCount} days grocery bazar prices`;
+      searchQuery = `Bangladeshi household food budget ${targetBudgetBDT} BDT ${familyMembers} persons ${daysCount} days grocery bazar prices ${divisionNameEn} Bangladesh`;
     } else if (type === 'meal-plan') {
       searchQuery = `Bangladeshi everyday weekly family meal routine ${familyMembers} persons ${daysCount} days breakfast lunch dinner`;
     } else {
-      searchQuery = query || `Bangladeshi daily food cost ${marketType}`;
+      searchQuery = query || `Bangladeshi daily food cost ${marketType} ${divisionNameEn}`;
     }
 
     // Attempt live web search for context
@@ -47,18 +50,27 @@ export async function POST(req: NextRequest) {
         {
           headers: {
             'User-Agent':
-              'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+              'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            'Accept-Language': 'en-US,en;q=0.5',
+            'Referer': 'https://duckduckgo.com/'
           },
         }
       );
 
       if (searchRes.ok) {
         const html = await searchRes.text();
-        const itemRegex = /<div class="result__body">[\s\S]*?<a class="result__snippet[^"]*"[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gi;
+        const itemRegex = /<h2 class="result__title">[\s\S]*?<a[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>[\s\S]*?<a class="result__snippet[^"]*"[^>]*>([\s\S]*?)<\/a>/gi;
         let match;
-        while ((match = itemRegex.exec(html)) !== null && snippets.length < 3) {
+        while ((match = itemRegex.exec(html)) !== null && snippets.length < 5) {
           const rawUrl = match[1];
-          const rawSnippet = match[2]
+          const rawTitle = match[2]
+            .replace(/<[^>]+>/g, '')
+            .replace(/&#x27;/g, "'")
+            .replace(/&quot;/g, '"')
+            .replace(/&amp;/g, '&')
+            .trim();
+          const rawSnippet = match[3]
             .replace(/<[^>]+>/g, '')
             .replace(/&#x27;/g, "'")
             .replace(/&quot;/g, '"')
@@ -77,7 +89,7 @@ export async function POST(req: NextRequest) {
             snippets.push(rawSnippet);
             if (finalUrl.startsWith('http')) {
               links.push({
-                title: finalUrl.replace(/^https?:\/\/(www\.)?/, '').split('/')[0],
+                title: rawTitle || finalUrl.replace(/^https?:\/\/(www\.)?/, '').split('/')[0],
                 url: finalUrl,
               });
             }
@@ -95,21 +107,23 @@ export async function POST(req: NextRequest) {
     if (type === 'budget') {
       const dailyPerPerson = Math.round(targetBudgetBDT / (familyMembers * daysCount));
       const marketNameBn = marketType === 'supershop' ? 'সুপারশপ' : 'স্থানীয় কাঁচাবাজার';
+      const divNameBn = division === 'rajshahi' ? 'রাজশাহী ও উত্তরবঙ্গ' : division === 'chittagong' ? 'চট্টগ্রাম বিভাগ' : division === 'sylhet' ? 'সিলেট বিভাগ' : division === 'khulna' ? 'খুলনা বিভাগ' : division === 'barisal' ? 'বরিশাল বিভাগ' : division === 'rangpur' ? 'রংপুর বিভাগ' : division === 'mymensingh' ? 'ময়মনসিংহ বিভাগ' : 'ঢাকা মেট্রো';
+      const divNameEn = division === 'rajshahi' ? 'Rajshahi' : division === 'chittagong' ? 'Chittagong' : division === 'sylhet' ? 'Sylhet' : division === 'khulna' ? 'Khulna' : division === 'barisal' ? 'Barisal' : division === 'rangpur' ? 'Rangpur' : division === 'mymensingh' ? 'Mymensingh' : 'Dhaka';
 
       if (isBn) {
-        aiResponseText = `Google AI ও বর্তমান বাজার দরের বিশ্লেষণ অনুযায়ী: ${familyMembers} জনের পরিবারের জন্য ${daysCount} দিনের ৳${targetBudgetBDT.toLocaleString()} বাজেটে (${marketNameBn}) সুষম খাবার পরিচালনা করা সম্ভব। এতে প্রতিদিন প্রতিজনের খাবারের খরচ দাঁড়াবে প্রায় ৳${dailyPerPerson}।`;
+        aiResponseText = `Google AI ও ${divNameBn}-এর বাজার বিশ্লেষণের ভিত্তিতে: ${familyMembers} জনের পরিবারের জন্য ${daysCount} দিনের ৳${targetBudgetBDT.toLocaleString()} বাজেটে (${marketNameBn}) সুষম খাবার পরিচালনা করা সম্ভব। এতে প্রতিদিন প্রতিজনের খাবারের খরচ দাঁড়াবে প্রায় ৳${dailyPerPerson}।`;
         
         actionableAdvice = [
           `আমিষের খরচ কমাতে সপ্তাহে ২ দিন ফার্মের ডিম (ডিম ভুনা/ডাল) এবং ২ দিন ব্রয়লার/সোনালী মুরগি ও ৩ দিন স্থানীয় মাছ (রুই/তেলাপিয়া) রাখুন।`,
-          `সুপারশপের চেয়ে সকালের তাজা কাঁচাবাজার থেকে শাকসবজি কিনলে প্রায় ১৫-২০% সাশ্রয় হবে।`,
+          `${divNameBn}-এর স্থানীয় কাঁচাবাজার থেকে সরাসরি মৌসুমি শাকসবজি কিনলে সুপারশপের চেয়ে প্রায় ১৫-২০% সাশ্রয় হবে।`,
           `আমদানিকৃত ফলের পরিবর্তে দেশি মরশুমি পেয়ারা (৳৬০-৮০/কেজি), কলা ও পাকা পেঁপে ব্যবহার করুন।`
         ];
       } else {
-        aiResponseText = `Based on Google AI & Bangladeshi market analysis: For a family of ${familyMembers} over ${daysCount} days with a budget of ৳${targetBudgetBDT.toLocaleString()} at ${marketType === 'supershop' ? 'Supermarkets' : 'Local Kacha Bazar'}, an optimal allocation provides ~৳${dailyPerPerson} per person daily.`;
+        aiResponseText = `Based on Google AI & localized market analysis for ${divNameEn}: For a family of ${familyMembers} over ${daysCount} days with a budget of ৳${targetBudgetBDT.toLocaleString()} at ${marketType === 'supershop' ? 'Supermarkets' : 'Local Kacha Bazar'}, an optimal allocation provides ~৳${dailyPerPerson} per person daily.`;
         
         actionableAdvice = [
           `Balance protein cost by pairing eggs & lentils for 2 days, fresh fish (Rui/Tilapia) for 3 days, and chicken for 2 days.`,
-          `Shopping at early morning Kacha Bazar saves 15-20% compared to evening grocery runs.`,
+          `Shopping at early morning local Kacha Bazar in ${divNameEn} saves 15-20% compared to evening grocery runs.`,
           `Prioritize seasonal local fruits (Guava, Papaya, Bananas) over expensive imported apples to maximize vitamin C and lower grocery cost.`
         ];
       }

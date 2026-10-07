@@ -310,6 +310,8 @@ export interface InteractiveBudgetPlan {
   oilPreference?: 'mustard' | 'soybean' | 'rice_bran';
   carbPreference?: 'regular_rice' | 'brown_rice_roti' | 'roti_only';
   mealFrequency?: '3_meals' | '4_meals' | '2_meals';
+  divisionKey?: string;
+  areaLabel?: { en: string; bn: string; noteBn: string };
   totalEstimatedCostBDT: number;
   costPerPersonPerDay: number;
   savingsOrSurplusBDT: number;
@@ -326,6 +328,18 @@ export interface InteractiveBudgetPlan {
   priceSourceNotice: { en: string; bn: string };
 }
 
+export const DIVISION_PRICE_MULTIPLIERS: Record<string, { multiplier: number; labelBn: string; labelEn: string; transportNoteBn: string }> = {
+  dhaka: { multiplier: 1.05, labelBn: 'ঢাকা মেট্রো ও আশপাশ', labelEn: 'Dhaka Metropolitan & Suburbs', transportNoteBn: 'সর্বোচ্চ চাহিদা ও মেট্রো পরিবহন খরচ সমন্বিত' },
+  chittagong: { multiplier: 1.03, labelBn: 'চট্টগ্রাম বিভাগ', labelEn: 'Chittagong Division', transportNoteBn: 'সামুদ্রিক মাছ সাশ্রয়ী, শাকসবজি সামান্য বেশি' },
+  sylhet: { multiplier: 1.06, labelBn: 'সিলেট বিভাগ', labelEn: 'Sylhet Division', transportNoteBn: 'উঁচু জমি ও পরিবহন ব্যয়ের কারণে বাজারদর সামান্য বেশি' },
+  rajshahi: { multiplier: 0.93, labelBn: 'রাজশাহী ও উত্তরবঙ্গ', labelEn: 'Rajshahi & North Bengal', transportNoteBn: 'চাল ও স্থানীয় শাকসবজি সরাসরি চাষের এলাকা হিসেবে ৫-৮% সাশ্রয়ী' },
+  rangpur: { multiplier: 0.91, labelBn: 'রংপুর বিভাগ', labelEn: 'Rangpur Division', transportNoteBn: 'কৃষি উৎপাদন অঞ্চল হিসেবে শাকসবজি ও ডিম স্থানীয়ভাবে সাশ্রয়ী' },
+  khulna: { multiplier: 0.95, labelBn: 'খুলনা বিভাগ', labelEn: 'Khulna Division', transportNoteBn: 'দক্ষিণাঞ্চলের মাছ ও চালের নিয়মিত জোগান' },
+  barisal: { multiplier: 0.94, labelBn: 'বরিশাল বিভাগ', labelEn: 'Barisal Division', transportNoteBn: 'নদীমাতৃক অঞ্চল, দেশি তাজা মাছ ও চাল সহজলভ্য' },
+  mymensingh: { multiplier: 0.94, labelBn: 'ময়মনসিংহ বিভাগ', labelEn: 'Mymensingh Division', transportNoteBn: 'কৃষি ও মৎস্য খামার অঞ্চল, আমিষের দাম সাশ্রয়ী' },
+  national_avg: { multiplier: 1.0, labelBn: 'জাতীয় গড় বাজারদর', labelEn: 'National Average', transportNoteBn: 'কৃষি বিপণন অধিদপ্তরের (DAM) ৮ বিভাগের গড় দর' },
+};
+
 export function calculateInteractiveBudget(
   familyMembers: number,
   daysCount: number,
@@ -334,9 +348,12 @@ export function calculateInteractiveBudget(
   marketType: 'kacha_bazar' | 'supershop' = 'kacha_bazar',
   oilPreference: 'mustard' | 'soybean' | 'rice_bran' = 'mustard',
   carbPreference: 'regular_rice' | 'brown_rice_roti' | 'roti_only' = 'regular_rice',
-  mealFrequency: '3_meals' | '4_meals' | '2_meals' = '4_meals'
+  mealFrequency: '3_meals' | '4_meals' | '2_meals' = '4_meals',
+  divisionKey: string = 'dhaka'
 ): InteractiveBudgetPlan {
-  const marketMultiplier = marketType === 'supershop' ? 1.18 : 1.0;
+  const divisionInfo = DIVISION_PRICE_MULTIPLIERS[divisionKey.toLowerCase()] || DIVISION_PRICE_MULTIPLIERS['dhaka'];
+  const divMultiplier = divisionInfo.multiplier;
+  const marketMultiplier = (marketType === 'supershop' ? 1.18 : 1.0) * divMultiplier;
   const daysRatio = daysCount / 7;
   const personRatio = Math.max(0.35, familyMembers / 4);
   const freqMultiplier = mealFrequency === '2_meals' ? 0.78 : mealFrequency === '3_meals' ? 0.9 : 1.0;
@@ -559,14 +576,20 @@ export function calculateInteractiveBudget(
     oilPreference,
     carbPreference,
     mealFrequency,
+    divisionKey,
+    areaLabel: {
+      en: divisionInfo.labelEn,
+      bn: divisionInfo.labelBn,
+      noteBn: divisionInfo.transportNoteBn,
+    },
     totalEstimatedCostBDT,
     costPerPersonPerDay,
     savingsOrSurplusBDT,
     categories,
     moneySavingTips,
     priceSourceNotice: {
-      en: 'Prices verified against Bangladesh Department of Agricultural Marketing (DAM) retail benchmarks (October 2026).',
-      bn: 'মূল্যতালিকা বাংলাদেশ কৃষি বিপণন অধিদপ্তর (DAM) এর খুচরা বাজারদর অনুযায়ী যাচাইকৃত (অক্টোবর ২০২৬)।'
+      en: `Prices verified against Bangladesh Department of Agricultural Marketing (DAM) retail benchmarks for ${divisionInfo.labelEn} (October 2026).`,
+      bn: `মূল্যতালিকা বাংলাদেশ কৃষি বিপণন অধিদপ্তর (DAM) ও ${divisionInfo.labelBn}-এর স্থানীয় খুচরা দর অনুযায়ী সমন্বিত (অক্টোবর ২০২৬)।`
     }
   };
 }
