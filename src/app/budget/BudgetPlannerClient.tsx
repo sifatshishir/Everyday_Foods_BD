@@ -150,46 +150,46 @@ function BudgetPlannerContent() {
   };
 
   return (
-    <div className="space-y-8 px-4 sm:px-6 lg:px-8 pt-6 max-w-6xl mx-auto pb-16">
-      {/* Header Banner */}
-      <div className="bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-emerald-500/30 shadow-soft space-y-3 relative overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/20">
+    <div className="space-y-6 sm:space-y-8 px-3 sm:px-6 lg:px-8 pt-3 sm:pt-6 max-w-6xl mx-auto pb-16">
+      {/* Header Banner - Responsive padding */}
+      <div className="bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-emerald-500/30 shadow-soft space-y-2.5 sm:space-y-3 relative overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] sm:text-xs font-bold border border-emerald-400/20">
             <PieChart className="w-3.5 h-3.5" />
-            <span>BD Smart Budget Planner + Google AI / বাজেট ও ডায়েট প্ল্যানার</span>
+            <span>BD Smart Budget Planner • Verified Prices</span>
           </div>
 
           <button
             onClick={handleCopyShareLink}
-            className="py-1.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
+            className="py-1 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
           >
             {linkCopied ? <Check className="w-3.5 h-3.5 text-emerald-900" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{linkCopied ? 'Plan Link Copied!' : 'Copy Shareable Link'}</span>
+            <span>{linkCopied ? 'Link Copied!' : 'Copy Link'}</span>
           </button>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white leading-tight">
           {familyMembers === 1 
-            ? (lang === 'bn' ? 'একাকী / ব্যাচেলর খাদ্য বাজেট ও ডায়েট প্ল্যানার' : 'Single Person / Bachelor Food Budget & Diet Planner')
+            ? (lang === 'bn' ? 'একাকী / ব্যাচেলর খাদ্য বাজেট ও ডায়েট' : 'Single Person / Bachelor Food Budget')
             : (lang === 'bn' ? 'পারিবারিক খাবার বাজেট ও ডায়েট প্ল্যানার' : 'Family Food Budget & Diet Optimizer')}
         </h1>
-        <p className="text-sm text-emerald-100/90 max-w-2xl">
+        <p className="text-xs sm:text-sm text-emerald-100/90 max-w-2xl">
           {lang === 'bn'
-            ? 'একাকী ব্যাচেলর থেকে শুরু করে বড় পরিবার, সাধারণ খাবার থেকে জিম/ডায়াবেটিক ডায়েট—সবকিছুর সুষম বাজেট হিসাব পান।'
-            : 'From single bachelors to full families, fitness diets to diabetic nutrition—get instant itemized budget optimization.'}
+            ? 'একাকী ব্যাচেলর থেকে শুরু করে বড় পরিবার—সুষম খাবার ও বাজারদরের সাশ্রয়ী হিসাব।'
+            : 'From single bachelors to full families—get instant itemized budget optimization.'}
         </p>
       </div>
 
       {/* Main Grid: Inputs vs Results */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
         {/* Left Column: Interactive Inputs (5 cols) */}
-        <div className="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-soft space-y-6">
+        <div className="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-soft space-y-4 sm:space-y-6">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-            <h2 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-brand-600" />
               <span>{lang === 'bn' ? '১. আপনার চাহিদা ও খাবারের ধরন' : '1. Enter Budget & Diet Choices'}</span>
             </h2>
-            <span className="text-[11px] text-brand-600 font-bold bg-brand-50 dark:bg-brand-950 px-2 py-0.5 rounded-full">
+            <span className="text-[10px] sm:text-[11px] text-brand-600 font-bold bg-brand-50 dark:bg-brand-950 px-2 py-0.5 rounded-full">
               Live Update
             </span>
           </div>
@@ -428,23 +428,23 @@ function BudgetPlannerContent() {
         </div>
 
         {/* Right Column: Google AI Response, Itemized Plan & Viral Card (7 cols) */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-7 space-y-5 sm:space-y-6">
           {/* Google AI Live Analysis Box */}
-          <div className="bg-gradient-to-br from-blue-950 via-slate-900 to-emerald-950 rounded-3xl p-6 border-2 border-blue-500/40 text-white shadow-soft space-y-4">
+          <div className="bg-gradient-to-br from-blue-950 via-slate-900 to-emerald-950 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border-2 border-blue-500/40 text-white shadow-soft space-y-3.5 sm:space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-blue-500 text-white flex items-center justify-center font-bold">
-                  <Bot className="w-5 h-5" />
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-blue-500 text-white flex items-center justify-center font-bold">
+                  <Bot className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-black text-white flex items-center gap-1.5">
-                    <span>Google AI Household & Diet Insights</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-400/20 text-blue-300 font-bold border border-blue-400/30">
+                  <h3 className="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
+                    <span>Google AI Household Insights</span>
+                    <span className="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded-full bg-blue-400/20 text-blue-300 font-bold border border-blue-400/30">
                       Live AI
                     </span>
                   </h3>
-                  <span className="text-[11px] text-blue-200 block">
-                    {lang === 'bn' ? 'আপনার নির্বাচিত ডায়েট ও তথ্যের উপর ভিত্তি করে গুগলের বিশ্লেষণ' : 'Synthesized using your custom diet & BD market data'}
+                  <span className="text-[10px] sm:text-[11px] text-blue-200 block">
+                    {lang === 'bn' ? 'আপনার নির্বাচিত ডায়েট ও তথ্যের বিশ্লেষণ' : 'Synthesized using your custom diet & BD market data'}
                   </span>
                 </div>
               </div>
@@ -523,21 +523,21 @@ function BudgetPlannerContent() {
           </div>
 
           {/* Key Summary Stat Cards */}
-          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-soft space-y-6">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-soft space-y-4 sm:space-y-6">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-              <h2 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
                 <PieChart className="w-4 h-4 text-emerald-600" />
                 <span>{lang === 'bn' ? '২. আপনার কাস্টম বাজেট ও খাবার হিসাব' : '2. Customized Budget Breakdown'}</span>
               </h2>
-              <span className="text-xs text-slate-500 font-semibold">
-                {familyMembers === 1 ? '1 Person (Bachelor)' : `${familyMembers} Members`} • {daysCount} Days
+              <span className="text-[11px] sm:text-xs text-slate-500 font-semibold">
+                {familyMembers === 1 ? '1 Person' : `${familyMembers} Members`} • {daysCount} Days
               </span>
             </div>
 
             {/* 3 Metric Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
-                <span className="text-[11px] font-bold text-slate-500 block uppercase">Estimated Cost</span>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+              <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+                <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 block uppercase">Estimated Cost</span>
                 <span className="text-2xl font-black text-slate-900 dark:text-white">৳{budgetPlan.totalEstimatedCostBDT.toLocaleString()}</span>
                 <span className="text-[10px] text-slate-400 block mt-0.5">{daysCount} Days Total</span>
               </div>
