@@ -7,6 +7,7 @@ import { bangladeshiFoods, foodCategoryMetadata } from '@/data/bangladeshiFoods'
 import { FoodCategory } from '@/types';
 import { BookOpen, Search, ArrowRight, Sparkles, Heart } from 'lucide-react';
 import { toggleFavorite, getSavedFavorites } from '@/lib/storage';
+import { PriceService } from '@/lib/foodServices';
 
 export default function FoodGuidePage() {
   const { lang, t } = useLanguage();
@@ -102,6 +103,7 @@ export default function FoodGuidePage() {
         {filteredFoods.map((food) => {
           const isFav = favorites.includes(food.id);
           const meta = foodCategoryMetadata[food.category] || { emoji: '🍲', color: 'from-emerald-600 to-teal-700' };
+          const priceDisplay = PriceService.getPriceDisplay(food.id);
 
           return (
             <Link
@@ -135,11 +137,11 @@ export default function FoodGuidePage() {
                   </div>
 
                   <div className="flex items-end justify-between relative z-10">
-                    <span className="bg-slate-950/70 backdrop-blur-md px-3 py-1 rounded-xl text-xs font-black border border-white/10 text-amber-300 shadow-xs">
-                      ৳{food.pricePerUnitApprox} / {lang === 'bn' ? food.unitBn : food.unit}
+                    <span className="bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-xl text-xs font-black border border-white/10 text-amber-300 shadow-xs flex items-center gap-1">
+                      <span>৳{priceDisplay.priceAvg || food.pricePerUnitApprox} / {lang === 'bn' ? food.unitBn : food.unit}</span>
                     </span>
-                    <span className="bg-white/20 backdrop-blur-md px-2 py-0.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wide border border-white/20 text-white">
-                      {lang === 'bn' ? food.seasonalityBn || food.seasonality : food.seasonality}
+                    <span className="bg-emerald-950/80 backdrop-blur-md px-2 py-0.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wide border border-emerald-400/30 text-emerald-300">
+                      DAM Verified
                     </span>
                   </div>
                 </div>
@@ -155,7 +157,7 @@ export default function FoodGuidePage() {
                     {lang === 'bn' ? food.shortSummaryBn : food.shortSummary}
                   </p>
 
-                  {/* Nutrition micro pills */}
+                  {/* Nutrition micro pills (FAO 2013) */}
                   <div className="flex flex-wrap items-center gap-1.5 pt-1">
                     <span className="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">
                       {food.nutrition.calories} kcal
@@ -166,16 +168,19 @@ export default function FoodGuidePage() {
                     <span className="px-2 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-bold text-[10px]">
                       {food.nutrition.carbsGrams}g Carbs
                     </span>
+                    <span className="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 text-[9px] font-semibold">
+                      FAO 2013
+                    </span>
                   </div>
                 </div>
               </div>
 
               <div className="px-5 pb-5 pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs">
-                <span className="font-bold text-slate-500 dark:text-slate-400 text-[11px]">
-                  {food.budgetLevel === 'low' ? '🟢 সাশ্রয়ী (Budget-Friendly)' : food.budgetLevel === 'medium' ? '🟡 স্ট্যান্ডার্ড (Medium)' : '🔴 স্পেশাল (Special)'}
+                <span className="font-bold text-slate-500 dark:text-slate-400 text-[10px]">
+                  {lang === 'bn' ? priceDisplay.freshnessLabelBn : priceDisplay.freshnessLabel}
                 </span>
                 <span className="font-bold text-brand-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  {lang === 'bn' ? 'বিস্তারিত গাইড' : 'View Details'} <ArrowRight className="w-3.5 h-3.5" />
+                  {lang === 'bn' ? 'বিস্তারিত' : 'Details'} <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
             </Link>

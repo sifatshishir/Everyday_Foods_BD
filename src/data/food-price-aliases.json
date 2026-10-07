@@ -1,0 +1,130 @@
+{
+  "mappings": [
+    {
+      "damCommodityName": "Farm-raised Hen",
+      "canonicalFoodId": "chicken-broiler",
+      "canonicalName": "Broiler Chicken",
+      "bengaliName": "ব্রয়লার মুরগি",
+      "unit": "kg",
+      "confidence": "high"
+    },
+    {
+      "damCommodityName": "Egg Farm-Red",
+      "canonicalFoodId": "egg-farm-red",
+      "canonicalName": "Farm Chicken Egg (Red/Brown)",
+      "bengaliName": "ফার্মের লাল ডিম",
+      "unit": "dozen",
+      "confidence": "high"
+    },
+    {
+      "damCommodityName": "Beef",
+      "canonicalFoodId": "beef-meat",
+      "canonicalName": "Beef (with bone)",
+      "bengaliName": "গরুর মাংস",
+      "unit": "kg",
+      "confidence": "high"
+    },
+    {
+      "damCommodityName": "Mutton",
+      "canonicalFoodId": "mutton-meat",
+      "canonicalName": "Mutton (Goat Meat)",
+      "bengaliName": "খাসির মাংস",
+      "unit": "kg",
+      "confidence": "high"
+    },
+    {
+      "damCommodityName": "Aman-Fine",
+      "canonicalFoodId": "rice-aman-fine",
+      "canonicalName": "Aman Rice (Fine / Miniket / Nazirshail)",
+      "bengaliName": "আমন চাল (চিকন / মিনিকেট)",
+      "unit": "kg",
+      "confidence": "high"
+    },
+    {
+      "damCommodityName": "Boro-Medium",
+      "canonicalFoodId": "rice-boro-medium",
+      "canonicalName": "Boro Rice (Medium / BR-28)",
+      "bengaliName": "বোরো চাল (মাঝারি / বিআর-২৮)",
+      "unit": "kg",
+      "confidence": "high"
+    },
+    {
+      "damCommodityName": "Boro-Coarse",
+      "canonicalFoodId": "rice-coarse",
+      "canonicalName": "Coarse Rice (Guti / Swarna)",
+      "bengaliName": "মোটা চাল",
+      "unit": "kg",
+      "confidence": "high"
+    },
+    {
+      "damCommodityName": "Ata (packet)",
+      "canonicalFoodId": "flour-atta",
+      "canonicalName": "Wheat Atta (Packet)",
+      "bengaliName": "আটা (প্যাকেট)",
+      "unit": "kg",
+      "confidence": "high"
+    },
+    {
+      "damCommodityName": "Mung",
+      "canonicalFoodId": "dal-moong",
+      "canonicalName": "Moong Dal (Yellow Split Mung)",
+      "bengaliName": "মুগ ডাল",
+      "unit": "kg",
+      "confidence": "high"
+    },
+    {
+      "damCommodityName": "Gram-Whole",
+      "canonicalFoodId": "dal-chana",
+      "canonicalName": "Chola / Bengal Gram",
+      "bengaliName": "ছোলা / বুট",
+      "unit": "kg",
+      "confidence": "high"
+    },
+    {
+      "damCommodityName": "Onion-local",
+      "canonicalFoodId": "onion-local",
+      "canonicalName": "Deshi Local Onion",
+      "bengaliName": "দেশি পেঁয়াজ",
+      "unit": "kg",
+      "confidence": "high"
+    },
+    {
+      "damCommodityName": "Green Chili",
+      "canonicalFoodId": "green-chili",
+      "canonicalName": "Green Chili",
+      "bengaliName": "কাঁচা মরিচ",
+      "unit": "kg",
+      "confidence": "high"
+    },
+    {
+      "damCommodityName": "Soybean",
+      "canonicalFoodId": "oil-soybean-bottled",
+      "canonicalName": "Bottled Soybean Oil",
+      "bengaliName": "সয়াবিন তেল",
+      "unit": "litre",
+      "confidence": "high"
+    }
+  ],
+  "unmappedItemsReport": [
+    {
+      "damName": "Garlic-Imported",
+      "reason": "Currently mapped to general garlic, no separate imported garlic entry needed in consumer meal planner",
+      "action": "Review when recipe requires distinction"
+    },
+    {
+      "damName": "Ginger-Imported",
+      "reason": "Secondary spice variant, bundled with deshi ginger",
+      "action": "Optional future expansion"
+    },
+    {
+      "damName": "Sugar (Local)",
+      "reason": "Condiment/Sweetener, outside primary meal planning staples",
+      "action": "Tracked in wholesale monitor"
+    },
+    {
+      "damName": "Iodized Salt (Packed)",
+      "reason": "Essential mineral pantry item with fixed regulated price (৳42/kg)",
+      "action": "Included in household overhead allowance"
+    }
+  ]
+}

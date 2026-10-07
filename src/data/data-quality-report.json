@@ -1,0 +1,86 @@
+{
+  "generatedAt": "2026-10-07T05:55:12.611Z",
+  "faoSummary": {
+    "totalRecords": 381,
+    "source": "FAO/INFOODS Food Composition Table for Bangladesh (2013)",
+    "sourceFile": "scripts/FCDB_Bangladesh_2014.xlsx",
+    "macroCompleteCount": 379,
+    "preparationStates": {
+      "raw": 299,
+      "cooked": 52,
+      "dried": 30,
+      "processed": 0
+    },
+    "foodGroupsCount": 15,
+    "foodGroups": [
+      "Cereals and their products",
+      "Pulses, legumes and their products",
+      "Vegetables and their products",
+      "Leafy vegetables",
+      "Starchy roots, tubers and their products",
+      "Nuts, seeds and their products",
+      "Spices, condiments and herbs",
+      "Fruits",
+      "Fish, shellfish and their products",
+      "Meat, poultry and their products",
+      "Eggs and their products",
+      "Milk and its product",
+      "Fat and oils",
+      "Beverages",
+      "Miscellaneous"
+    ],
+    "missingNutrientPolicy": "Strict null (Never coerced to 0)"
+  },
+  "damSummary": {
+    "totalPriceObservations": 35,
+    "source": "Bangladesh Department of Agricultural Marketing (DAM)",
+    "portalUrl": "https://market.dam.gov.bd/retail_price_commodity_report?L=E",
+    "mappedRecords": 13,
+    "unmappedItemsCount": 4,
+    "unmappedItems": [
+      {
+        "damName": "Garlic-Imported",
+        "reason": "Currently mapped to general garlic, no separate imported garlic entry needed in consumer meal planner",
+        "action": "Review when recipe requires distinction"
+      },
+      {
+        "damName": "Ginger-Imported",
+        "reason": "Secondary spice variant, bundled with deshi ginger",
+        "action": "Optional future expansion"
+      },
+      {
+        "damName": "Sugar (Local)",
+        "reason": "Condiment/Sweetener, outside primary meal planning staples",
+        "action": "Tracked in wholesale monitor"
+      },
+      {
+        "damName": "Iodized Salt (Packed)",
+        "reason": "Essential mineral pantry item with fixed regulated price (৳42/kg)",
+        "action": "Included in household overhead allowance"
+      }
+    ],
+    "confidenceBreakdown": {
+      "high": 35,
+      "medium": 0,
+      "estimated": 0
+    },
+    "locationsCovered": [
+      "Dhaka"
+    ],
+    "unitsSupported": [
+      "kg",
+      "dozen",
+      "piece",
+      "bunch",
+      "hali (4 pcs)",
+      "litre"
+    ]
+  },
+  "dataIntegrityRules": {
+    "noAIFillForSourceData": true,
+    "rawVsCookedSeparated": true,
+    "unitsPreserved": true,
+    "priceRangeTracked": true,
+    "fallbackLevelTracked": true
+  }
+}

@@ -17,7 +17,8 @@ import {
   Globe,
   UtensilsCrossed,
   MoreHorizontal,
-  X
+  X,
+  Database
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
@@ -36,6 +37,7 @@ export const Navbar: React.FC = () => {
     { href: '/help-me-choose', label: t('helpChoose'), icon: HelpCircle },
     { href: '/assistant', label: t('aiAssistant'), icon: Bot },
     { href: '/favorites', label: t('favorites'), icon: Heart },
+    { href: '/data-health', label: lang === 'bn' ? 'ডাটাবেস স্বাস্থ্য' : 'Data Health', icon: Database },
   ];
 
   // Primary 4 tabs always visible on mobile
