@@ -1,0 +1,741 @@
+{
+ "foods": {
+  "koi": {
+   "source": "Wikimedia Commons",
+   "file": "Anabas_testudineus.png",
+   "author": "Sahat Ratmuangkhwang",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Anabas_testudineus.png"
+  },
+  "rui": {
+   "source": "Wikimedia Commons",
+   "file": "Rohu_at_Giant_Hypermarket_Kota_Damansara_20230203_105829.jpg",
+   "author": "Wiki Farazi",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Rohu_at_Giant_Hypermarket_Kota_Damansara_20230203_105829.jpg"
+  },
+  "shing": {
+   "source": "Wikimedia Commons",
+   "file": "Heteropneustes_fossilis.jpg",
+   "author": "Maxim Gavrilyuk",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Heteropneustes_fossilis.jpg"
+  },
+  "anchovy-goldspotted-grebadier": {
+   "source": "Wikimedia Commons",
+   "file": "Coilia_dussumieri.jpg",
+   "author": "BEDO (Thailand)",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Coilia_dussumieri.jpg"
+  },
+  "anchovy-scaly-hairfin": {
+   "source": "Wikimedia Commons",
+   "file": "Setipinna_taty.jpg",
+   "author": "BEDO (Thailand)",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Setipinna_taty.jpg"
+  },
+  "sarputi": {
+   "source": "Wikimedia Commons",
+   "file": "Fish_-_Puntius_sarana_from_Kerala_(India).png",
+   "author": "Viswaprabha",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Fish_-_Puntius_sarana_from_Kerala_(India).png"
+  },
+  "puti": {
+   "source": "Wikimedia Commons",
+   "file": "Puntius_sophore_4.png",
+   "author": "Hamid Badar Osmany",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Puntius_sophore_4.png"
+  },
+  "bata": {
+   "source": "Wikimedia Commons",
+   "file": "Black_Line_Shark_(Labeo_bata).JPG",
+   "author": "Priyankar Chakraborty",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Black_Line_Shark_(Labeo_bata).JPG"
+  },
+  "boal": {
+   "source": "Wikimedia Commons",
+   "file": "Wallago_attu_1.jpg",
+   "author": "Reezwan",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Wallago_attu_1.jpg"
+  },
+  "bronze-featherback": {
+   "source": "Wikimedia Commons",
+   "file": "Notopterus_notopterus46.JPG",
+   "author": "Xufanc",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Notopterus_notopterus46.JPG"
+  },
+  "kalibaus": {
+   "source": "Wikimedia Commons",
+   "file": "LabeoCalbasuDay.jpg",
+   "author": "Francis Day (1829–1889)",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:LabeoCalbasuDay.jpg"
+  },
+  "catfish-bacha": {
+   "source": "Wikimedia Commons",
+   "file": "Eutropiichthys_vacha_Day_Suzini_114.jpg",
+   "author": "Francis Day and Suzini",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Eutropiichthys_vacha_Day_Suzini_114.jpg"
+  },
+  "pabda": {
+   "source": "Wikimedia Commons",
+   "file": "Ompok_pabda_20020400.jpg",
+   "author": "Biswarup Ganguly",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ompok_pabda_20020400.jpg"
+  },
+  "katla": {
+   "source": "Wikimedia Commons",
+   "file": "Catla_catla.JPG",
+   "author": "Khalid Mahmood",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Catla_catla.JPG"
+  },
+  "chanda": {
+   "source": "Wikimedia Commons",
+   "file": "Chanda_nama.jpg",
+   "author": "Hamid Badar Osmany",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Chanda_nama.jpg"
+  },
+  "thai-koi": {
+   "source": "Wikimedia Commons",
+   "file": "Anabas_testudineus.png",
+   "author": "Sahat Ratmuangkhwang",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Anabas_testudineus.png"
+  },
+  "chital": {
+   "source": "Wikimedia Commons",
+   "file": "Chitala_chitala.jpg",
+   "author": "Hamid Badar Osmany",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Chitala_chitala.jpg"
+  },
+  "common-carp": {
+   "source": "Wikimedia Commons",
+   "file": "Cyprinus_carpio_2008_G1_(cropped).jpg",
+   "author": "George Chernilevsky",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Cyprinus_carpio_2008_G1_(cropped).jpg"
+  },
+  "poa": {
+   "source": "Wikimedia Commons",
+   "file": "Protonibea.png",
+   "author": "Hamid Badar Osmany",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Protonibea.png"
+  },
+  "tengra": {
+   "source": "Wikimedia Commons",
+   "file": "Macrones_vittatus_Day_99.jpg",
+   "author": "Francis Day",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Macrones_vittatus_Day_99.jpg"
+  },
+  "kachki": {
+   "source": "Wikimedia Commons",
+   "file": "Corica_soborna_Achilles_162.jpg",
+   "author": "C. Achilles",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Corica_soborna_Achilles_162.jpg"
+  },
+  "gangetic-ailia": {
+   "source": "Wikimedia Commons",
+   "file": "Ailia_coila_Day.jpg",
+   "author": "Sir Francis Day",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Ailia_coila_Day.jpg"
+  },
+  "gangetic-mystus": {
+   "source": "Wikimedia Commons",
+   "file": "Macrones_cavasius_Mintern_100.jpg",
+   "author": "Robert Mintern",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Macrones_cavasius_Mintern_100.jpg"
+  },
+  "giant-river-catfish": {
+   "source": "Wikimedia Commons",
+   "file": "Platystoma_seenghala_Sykes.jpg",
+   "author": "J. Swaine (artist)",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Platystoma_seenghala_Sykes.jpg"
+  },
+  "bhetki": {
+   "source": "Wikimedia Commons",
+   "file": "Lates_calcarifer,_2014-09-19a.jpg",
+   "author": "Mitch Ames",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg"
+  },
+  "bele": {
+   "source": "Wikimedia Commons",
+   "file": "Glossogo_giur_160312-57258_rwg.JPG",
+   "author": "Wibowo Djatmiko (Wie146)",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Glossogo_giur_160312-57258_rwg.JPG"
+  },
+  "gourami-banded-gourami-eyes-included": {
+   "source": "Wikimedia Commons",
+   "file": "Colisa_fasciata_Day.png",
+   "author": "Francis Day (1829–1889)",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Colisa_fasciata_Day.png"
+  },
+  "hilsa": {
+   "source": "Wikimedia Commons",
+   "file": "BHilsa123.jpg",
+   "author": "Roddur 123",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:BHilsa123.jpg"
+  },
+  "chapila": {
+   "source": "Wikimedia Commons",
+   "file": "Clupea_chapra_Achilles_161.jpg",
+   "author": "C. Achilles",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Clupea_chapra_Achilles_161.jpg"
+  },
+  "kuria-labeo-without-bones": {
+   "source": "Wikimedia Commons",
+   "file": "Labeo_gonius.jpg",
+   "author": "Hamid Badar Osmany",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Labeo_gonius.jpg"
+  },
+  "aair": {
+   "source": "Wikimedia Commons",
+   "file": "Sperata_aor.jpg",
+   "author": "Sufe",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sperata_aor.jpg"
+  },
+  "minnow-finescale-razorbelly": {
+   "source": "Wikimedia Commons",
+   "file": "Saphu_u2.jpg",
+   "author": "Islam, Md. R.",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Saphu_u2.jpg"
+  },
+  "minnow-largescale-razorbelly": {
+   "source": "Wikimedia Commons",
+   "file": "Chela_bacaila_Day_152.jpg",
+   "author": "Francis Day",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Chela_bacaila_Day_152.jpg"
+  },
+  "mola": {
+   "source": "Wikimedia Commons",
+   "file": "Mourala_(Mola_carplet).jpg",
+   "author": "Salil Kumar Mukherjee",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Mourala_(Mola_carplet).jpg"
+  },
+  "mrigel": {
+   "source": "Wikimedia Commons",
+   "file": "Cirrhina_mrigala_Mintern_129.jpg",
+   "author": "R. Mintern",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Cirrhina_mrigala_Mintern_129.jpg"
+  },
+  "parshe": {
+   "source": "Wikimedia Commons",
+   "file": "Planiliza_parsia.jpg",
+   "author": "Afsar Nayakkan",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Planiliza_parsia.jpg"
+  },
+  "pangas": {
+   "source": "Wikimedia Commons",
+   "file": "Pla_sawai89.jpg",
+   "author": "Xufanc",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Pla_sawai89.jpg"
+  },
+  "perch-mud": {
+   "source": "Wikimedia Commons",
+   "file": "Nandus_nandus_Hamilton_1822.jpg",
+   "author": "Francis Hamilton (formerly Buchanan)",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Nandus_nandus_Hamilton_1822.jpg"
+  },
+  "pomfret-black": {
+   "source": "Wikimedia Commons",
+   "file": "Parastromateus_niger_Pakistan.jpg",
+   "author": "Hamid Badar Osmany",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Parastromateus_niger_Pakistan.jpg"
+  },
+  "rupchanda": {
+   "source": "Wikimedia Commons",
+   "file": "Pampus_argenteus_1.jpg",
+   "author": "Hamid Badar Osmany",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Pampus_argenteus_1.jpg"
+  },
+  "rohu-river": {
+   "source": "Wikimedia Commons",
+   "file": "Rohu_at_Giant_Hypermarket_Kota_Damansara_20230203_105829.jpg",
+   "author": "Wiki Farazi",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Rohu_at_Giant_Hypermarket_Kota_Damansara_20230203_105829.jpg"
+  },
+  "silver-carp": {
+   "source": "Wikimedia Commons",
+   "file": "Silver_Carp_Adult_(Hypophthalmichthys_molitrix).jpg",
+   "author": "USFWS Mountain-Prairie",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Silver_Carp_Adult_(Hypophthalmichthys_molitrix).jpg"
+  },
+  "silver-needle-fish-eyes-included": {
+   "source": "Wikimedia Commons",
+   "file": "Xenentodon_cancila_(Wroclaw_zoo)-1.JPG",
+   "author": "Guérin Nicolas (messages)",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Xenentodon_cancila_(Wroclaw_zoo)-1.JPG"
+  },
+  "taki": {
+   "source": "Wikimedia Commons",
+   "file": "Hamilton_34.jpg",
+   "author": "Francis Hamilton",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Hamilton_34.jpg"
+  },
+  "stone-roller": {
+   "source": "Wikimedia Commons",
+   "file": "Garra_Gotyla+cryptocoryne.jpg",
+   "author": "BACbKA",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Garra_Gotyla%2Bcryptocoryne.jpg"
+  },
+  "shol": {
+   "source": "Wikimedia Commons",
+   "file": "Gabus_070909_0074_rwg.jpg",
+   "author": "Wie146",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Gabus_070909_0074_rwg.jpg"
+  },
+  "tilapia": {
+   "source": "Wikimedia Commons",
+   "file": "Oreochromis_mossambicus.JPG",
+   "author": "Greg Hume",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Oreochromis_mossambicus.JPG"
+  },
+  "tuna": {
+   "source": "Wikimedia Commons",
+   "file": "Katsuwonus_pelamis.png",
+   "author": "Unknown authorUnknown author",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Katsuwonus_pelamis.png"
+  },
+  "magur": {
+   "source": "Wikimedia Commons",
+   "file": "Clarias_batrachus-ZOO.Brno.jpg",
+   "author": "Mistvan",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Clarias_batrachus-ZOO.Brno.jpg"
+  },
+  "fish-shing-farmed": {
+   "source": "Wikimedia Commons",
+   "file": "Heteropneustes_fossilis.jpg",
+   "author": "Maxim Gavrilyuk",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Heteropneustes_fossilis.jpg"
+  },
+  "fish-koral": {
+   "source": "Wikimedia Commons",
+   "file": "Lates_calcarifer,_2014-09-19a.jpg",
+   "author": "Mitch Ames",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Lates_calcarifer,_2014-09-19a.jpg"
+  },
+  "fish-loitta": {
+   "source": "Wikimedia Commons",
+   "file": "Harpodon_nehereus_Griesbach_118.jpg",
+   "author": "C.L. Griesbach",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Harpodon_nehereus_Griesbach_118.jpg"
+  },
+  "fish-chhuri": {
+   "source": "Wikimedia Commons",
+   "file": "Trichiurus_lepturus_Umitamago.jpg",
+   "author": "Totti",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Trichiurus_lepturus_Umitamago.jpg"
+  },
+  "fish-mola-dhela": {
+   "source": "Wikimedia Commons",
+   "file": "Osteobrama_cotio.jpg",
+   "author": "Hamid Badar Osmany",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Osteobrama_cotio.jpg"
+  },
+  "fish-baim": {
+   "source": "Wikimedia Commons",
+   "file": "Tire_Track_Eel.jpg",
+   "author": "Adolsomee",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Tire_Track_Eel.jpg"
+  },
+  "fish-gojar": {
+   "source": "Wikimedia Commons",
+   "file": "Channa_marulia.jpg",
+   "author": "Anup Sadi",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Channa_marulia.jpg"
+  },
+  "fish-kalbaush-farmed": {
+   "source": "Wikimedia Commons",
+   "file": "2x_amur_bílý.jpg",
+   "author": "Dezidor",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:2x_amur_b%C3%ADl%C3%BD.jpg"
+  },
+  "fish-bighead": {
+   "source": "Wikimedia Commons",
+   "file": "Bighead_carp_(March_2012).jpg",
+   "author": "Invasive Carp Regional Coordinating Committee",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bighead_carp_(March_2012).jpg"
+  },
+  "fish-shoil": {
+   "source": "Wikimedia Commons",
+   "file": "Gabus_070909_0074_rwg.jpg",
+   "author": "Wie146",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Gabus_070909_0074_rwg.jpg"
+  },
+  "fish-batashi": {
+   "source": "Wikimedia Commons",
+   "file": "Pseudotropius_atherinoides_Day_109.jpg",
+   "author": "Francis Day",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Pseudotropius_atherinoides_Day_109.jpg"
+  },
+  "fish-kholshe": {
+   "source": "Wikimedia Commons",
+   "file": "Colisa_fasciata_Day.png",
+   "author": "Francis Day (1829–1889)",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Colisa_fasciata_Day.png"
+  },
+  "fish-darkina": {
+   "source": "Wikimedia Commons",
+   "file": "Esomus_danricus.jpg",
+   "author": "Balaram Mahalder",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Esomus_danricus.jpg"
+  },
+  "fish-ilish-small": {
+   "source": "Wikimedia Commons",
+   "file": "BHilsa123.jpg",
+   "author": "Roddur 123",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:BHilsa123.jpg"
+  },
+  "fish-ilish-large": {
+   "source": "Wikimedia Commons",
+   "file": "BHilsa123.jpg",
+   "author": "Roddur 123",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:BHilsa123.jpg"
+  },
+  "fruit-ata-jam": {
+   "source": "Wikimedia Commons",
+   "file": "Fruits of Syzygium cumini.jpg",
+   "author": "Thamizhpparithi Maari",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Fruits_of_Syzygium_cumini.jpg"
+  },
+  "boroi": {
+   "source": "Wikimedia Commons",
+   "file": "Ziziphus mauritiana fruit.jpg",
+   "author": "NoahElhardt",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ziziphus_mauritiana_fruit.jpg"
+  },
+  "monkey-jack-yellowish-orange-flesh": {
+   "source": "Wikimedia Commons",
+   "file": "Artocarpus lacucha fruit Bangladesh 5.jpg",
+   "author": "ALAMIN",
+   "license": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Artocarpus_lacucha_fruit_Bangladesh_5.jpg"
+  },
+  "veg-chalta": {
+   "source": "Wikimedia Commons",
+   "file": "Dillenia indica fruit.jpg",
+   "author": "Hirtes at Portuguese Wikipedia",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Dillenia_indica_fruit.jpg"
+  },
+  "fruit-lotkon": {
+   "source": "Wikimedia Commons",
+   "file": "Baccaurea_ramiflora,_Burmese_Grape.jpg",
+   "author": "Phuong Tran",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Baccaurea_ramiflora,_Burmese_Grape.jpg"
+  },
+  "chalkumra": {
+   "source": "Wikimedia Commons",
+   "file": "Benincasa_hispida_compose.jpg",
+   "author": "Akshay.paramatmuni1987 (left photo), মৌচুমী (bottom right photo), Zhangzhugang (upper right photo), montage by User:RoRo",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Benincasa_hispida_compose.jpg"
+  },
+  "mula": {
+   "source": "Wikimedia Commons",
+   "file": "Different_kinds_of_White_Radish.png",
+   "author": "KimYunmi",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Different_kinds_of_White_Radish.png"
+  },
+  "kachkola": {
+   "source": "Wikimedia Commons",
+   "file": "Mega_racimos_de_guineos.jpg",
+   "author": "J &amp; E",
+   "license": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Mega_racimos_de_guineos.jpg"
+  },
+  "veg-shatkora": {
+   "source": "Wikimedia Commons",
+   "file": "Macroptère.jpg",
+   "author": "Jpbrigand",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Macropt%C3%A8re.jpg"
+  },
+  "lemon-grass": {
+   "source": "Wikimedia Commons",
+   "file": "Gardenology.org-IMG_2892_rbgs11jan.jpg",
+   "author": "Raffi Kojian",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Gardenology.org-IMG_2892_rbgs11jan.jpg"
+  },
+  "amaranth-leaves-spiney": {
+   "source": "Wikimedia Commons",
+   "file": "Amaranthus.spinosus1web.jpg",
+   "author": "Unknown",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Amaranthus.spinosus1web.jpg"
+  },
+  "data-shak": {
+   "source": "Wikimedia Commons",
+   "file": "Starr-121108-0718-Amaranthus tricolor-leaves-Pali o Waipio-Maui (24565322944).jpg",
+   "author": "Forest and Kim Starr",
+   "license": "CC BY 3.0 us",
+   "url": "https://commons.wikimedia.org/wiki/File:Starr-121108-0718-Amaranthus_tricolor-leaves-Pali_o_Waipio-Maui_(24565322944).jpg"
+  },
+  "slender-amaranth-leaves": {
+   "source": "Wikimedia Commons",
+   "file": "Amaranthus_viridis_25042014_1.jpg",
+   "author": "Joydeep",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Amaranthus_viridis_25042014_1.jpg"
+  },
+  "alligator-weed": {
+   "source": "Wikimedia Commons",
+   "file": "Alternanthera_philoxeroides_NRCS-1.jpg",
+   "author": "National Plant Data Center, Baton Rouge, LA 70874-4490 USA.",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Alternanthera_philoxeroides_NRCS-1.jpg"
+  },
+  "sajna-pata": {
+   "source": "Wikimedia Commons",
+   "file": "DrumstickFlower.jpg",
+   "author": "Venkatx5",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:DrumstickFlower.jpg"
+  },
+  "farn-leaves": {
+   "source": "Wikimedia Commons",
+   "file": "Starr_030807-8009_Diplazium_esculentum.jpg",
+   "author": "Forest &amp; Kim Starr",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Starr_030807-8009_Diplazium_esculentum.jpg"
+  },
+  "pui-shak": {
+   "source": "Wikimedia Commons",
+   "file": "Basella_alba-2.JPG",
+   "author": "Unknown",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Basella_alba-2.JPG"
+  },
+  "pat-shak": {
+   "source": "Wikimedia Commons",
+   "file": "Corchorus_olitorius_(2).JPG",
+   "author": "Prenn",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Corchorus_olitorius_(2).JPG"
+  },
+  "palong-shak": {
+   "source": "Wikimedia Commons",
+   "file": "Spinacia_oleracea_Spinazie_bloeiend.jpg",
+   "author": "Rasbak",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_Spinazie_bloeiend.jpg"
+  },
+  "kolmi-shak": {
+   "source": "Wikimedia Commons",
+   "file": "N_Ipoa_D1600.JPG",
+   "author": "Eric Guinther",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:N_Ipoa_D1600.JPG"
+  },
+  "agathi": {
+   "source": "Wikimedia Commons",
+   "file": "Starr-150328-0992-Sesbania grandiflora-leaves-Midway Mall Sand Island-Midway Atoll (25153082002).jpg",
+   "author": "Forest and Kim Starr",
+   "license": "CC BY 3.0 us",
+   "url": "https://commons.wikimedia.org/wiki/File:Starr-150328-0992-Sesbania_grandiflora-leaves-Midway_Mall_Sand_Island-Midway_Atoll_(25153082002).jpg"
+  },
+  "colocasia-leaves-black": {
+   "source": "Wikimedia Commons",
+   "file": "Songe-Réunion.JPG",
+   "author": "No machine-readable author provided. Thierry Caro assumed (based on copyright claims).",
+   "license": "CC BY-SA 2.5",
+   "url": "https://commons.wikimedia.org/wiki/File:Songe-R%C3%A9union.JPG"
+  },
+  "kochu-shak": {
+   "source": "Wikimedia Commons",
+   "file": "Songe-Réunion.JPG",
+   "author": "No machine-readable author provided. Thierry Caro assumed (based on copyright claims).",
+   "license": "CC BY-SA 2.5",
+   "url": "https://commons.wikimedia.org/wiki/File:Songe-R%C3%A9union.JPG"
+  },
+  "anchovy-gangetic-hairfin": {
+   "source": "Wikimedia Commons",
+   "file": "Setipinna phasa.jpg",
+   "author": "Dibakar Bhakta",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Setipinna_phasa.jpg"
+  },
+  "pomfret-chinese-silver": {
+   "source": "Wikimedia Commons",
+   "file": "Pampus_argenteus_1.jpg",
+   "author": "Hamid Badar Osmany",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Pampus_argenteus_1.jpg"
+  },
+  "fish-rita": {
+   "source": "Wikimedia Commons",
+   "file": "Rita rita Day.png",
+   "author": "Sir Francis Day",
+   "license": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Rita_rita_Day.png"
+  },
+  "dima-leaves": {
+   "source": "Wikimedia Commons",
+   "file": "Glinus oppositifolius (2859596597).jpg",
+   "author": "Dinesh Valke from Thane, India",
+   "license": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Glinus_oppositifolius_(2859596597).jpg"
+  },
+  "lakkha": {
+   "source": "Wikimedia Commons",
+   "file": "Eleutheronema_tetradactylum(Shaw,_1804).jpg",
+   "author": "BEDO (Thailand)",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Eleutheronema_tetradactylum(Shaw,_1804).jpg"
+  },
+  "surma": {
+   "source": "Wikimedia Commons",
+   "file": "Sierra_(Scomberomorus_regalis),_Cozumel,_México,_2025-12-20,_DD_143.jpg",
+   "author": "Diego Delso",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sierra_(Scomberomorus_regalis),_Cozumel,_M%C3%A9xico,_2025-12-20,_DD_143.jpg"
+  },
+  "mackerel-narrow-barred-spanish": {
+   "source": "Wikimedia Commons",
+   "file": "Sierra_(Scomberomorus_regalis),_Cozumel,_México,_2025-12-20,_DD_143.jpg",
+   "author": "Diego Delso",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sierra_(Scomberomorus_regalis),_Cozumel,_M%C3%A9xico,_2025-12-20,_DD_143.jpg"
+  },
+  "bitter-gourd-leaves-green": {
+   "source": "Wikimedia Commons",
+   "file": "Starr-030202-0073-Momordica charantia-leaves and flower-Wailea 670-Maui (24511416822).jpg",
+   "author": "Forest and Kim Starr",
+   "license": "CC BY 3.0 us",
+   "url": "https://commons.wikimedia.org/wiki/File:Starr-030202-0073-Momordica_charantia-leaves_and_flower-Wailea_670-Maui_(24511416822).jpg"
+  },
+  "bugleweed": {
+   "source": "Wikimedia Commons",
+   "file": "Ajuga_reptans_LC0138.jpg",
+   "author": "Jörg Hempel",
+   "license": "CC BY-SA 2.0 de",
+   "url": "https://commons.wikimedia.org/wiki/File:Ajuga_reptans_LC0138.jpg"
+  },
+  "kumra-shak": {
+   "source": "Wikimedia Commons",
+   "file": "Pumpkin Leaves or Muboora.jpg",
+   "author": "Shark2025",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Pumpkin_Leaves_or_Muboora.jpg"
+  },
+  "veg-kachu-shak-bhaji": {
+   "source": "Wikimedia Commons",
+   "file": "Starr-090806-3951-Colocasia esculenta-blackish leaves-Maui Community College Kahului-Maui (24878332461).jpg",
+   "author": "Forest and Kim Starr",
+   "license": "CC BY 3.0 us",
+   "url": "https://commons.wikimedia.org/wiki/File:Starr-090806-3951-Colocasia_esculenta-blackish_leaves-Maui_Community_College_Kahului-Maui_(24878332461).jpg"
+  },
+  "kalojam": {
+   "source": "Wikimedia Commons",
+   "file": "Fruits of Syzygium cumini.jpg",
+   "author": "Thamizhpparithi Maari",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Fruits_of_Syzygium_cumini.jpg"
+  }
+ },
+ "recipes": {
+  "jhalmuri": {
+   "source": "Wikimedia Commons",
+   "file": "ঢাকার_ফুটপাতের_ঝালমুড়ি.jpg",
+   "author": "Johirpro",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%B0_%E0%A6%AB%E0%A7%81%E0%A6%9F%E0%A6%AA%E0%A6%BE%E0%A6%A4%E0%A7%87%E0%A6%B0_%E0%A6%9D%E0%A6%BE%E0%A6%B2%E0%A6%AE%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF.jpg"
+  },
+  "panta-bhat": {
+   "source": "Wikimedia Commons",
+   "file": "Panta_Ilish.jpg",
+   "author": "Tahmid Munaz from Dhaka, Bangladesh",
+   "license": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Panta_Ilish.jpg"
+  },
+  "luchi": {
+   "source": "Wikimedia Commons",
+   "file": "Puri_-_Digha_-_East_Midnapore_-_2015-05-03_9778.JPG",
+   "author": "Biswarup Ganguly",
+   "license": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Puri_-_Digha_-_East_Midnapore_-_2015-05-03_9778.JPG"
+  },
+  "tehari": {
+   "source": "Wikimedia Commons",
+   "file": "Tehri_With_Kachumbar_Salad.JPG",
+   "author": "Miansari66",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Tehri_With_Kachumbar_Salad.JPG"
+  },
+  "beguni": {
+   "source": "Wikimedia Commons",
+   "file": "Beguni.jpg",
+   "author": "Ferdous",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Beguni.jpg"
+  },
+  "payesh": {
+   "source": "Wikimedia Commons",
+   "file": "Kheer.jpg",
+   "author": "stu spivack",
+   "license": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Kheer.jpg"
+  }
+ }
+}

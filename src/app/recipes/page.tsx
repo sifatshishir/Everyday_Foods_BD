@@ -154,7 +154,7 @@ function RecipeCard({ m, picked, lang, showKind }: { m: RecipeMatch; picked: str
     <Link href={`/recipes/${r.id}${use}`}
       className="block rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm shadow-slate-900/[0.03] transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md dark:bg-slate-900/70 dark:border-slate-800">
       <div className="flex items-start justify-between gap-3">
-        <Tile {...recipeVisual(r.type)} size="md" />
+        <Tile {...recipeVisual(r)} size="md" />
         <div className="min-w-0 flex-1">
           <div className="font-semibold leading-snug">{bn ? r.nameBn : r.nameEn}</div>
           <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">

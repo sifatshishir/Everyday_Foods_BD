@@ -133,7 +133,7 @@ export default function RecipeDetailPage({ params }: { params: { id: string } })
   return (
     <Page>
       <Link href="/recipes" className="text-sm text-slate-500 hover:text-brand-700 dark:text-slate-400">← {bn ? 'রেসিপি' : 'Recipes'}</Link>
-      <Hero {...recipeVisual(recipe.type)}>
+      <Hero {...recipeVisual(recipe)}>
         <h1 className="text-2xl font-extrabold leading-tight sm:text-3xl">{name}</h1>
         <p className="text-sm text-white/90">{bn ? recipe.nameEn : recipe.nameBn}</p>
         <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-medium">

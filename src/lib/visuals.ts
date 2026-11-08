@@ -4,7 +4,21 @@
  * so Tailwind keeps them (this folder is in tailwind.config content).
  */
 
-export interface Visual { emoji: string; gradient: string }
+import images from '@/data/images.json';
+import credits from '@/data/image-credits.json';
+
+/** `img` / `thumb` are set when an AI-generated photo exists (see scripts/generate-images.mjs). */
+export interface PhotoCredit { author: string; license: string; url: string }
+export interface Visual { emoji: string; gradient: string; img?: string; thumb?: string; credit?: PhotoCredit }
+
+const FOOD_IMAGES = new Set<string>(images.foods);
+const RECIPE_IMAGES = new Set<string>(images.recipes);
+const CREDITS = credits as Record<'foods' | 'recipes', Record<string, PhotoCredit>>;
+const photo = (kind: 'foods' | 'recipes', id: string) => ({
+  img: `/images/${kind}/${id}.webp`,
+  thumb: `/images/${kind}/thumb/${id}.webp`,
+  credit: CREDITS[kind]?.[id],
+});
 
 export const CATEGORY_VISUALS: Record<string, Visual> = {
   rice_grains: { emoji: '🌾', gradient: 'from-amber-400 via-yellow-500 to-orange-500' },
@@ -57,6 +71,9 @@ const ITEM_EMOJI: Record<string, string> = {
 export const categoryVisual = (category: string): Visual => CATEGORY_VISUALS[category] ?? FALLBACK;
 export const itemVisual = (item: { id: string; category: string }): Visual => {
   const v = categoryVisual(item.category);
-  return ITEM_EMOJI[item.id] ? { ...v, emoji: ITEM_EMOJI[item.id] } : v;
+  return { ...v, ...(ITEM_EMOJI[item.id] ? { emoji: ITEM_EMOJI[item.id] } : {}), ...(FOOD_IMAGES.has(item.id) ? photo('foods', item.id) : {}) };
 };
-export const recipeVisual = (type: string): Visual => RECIPE_VISUALS[type] ?? FALLBACK;
+export const recipeVisual = (r: { id: string; type: string }): Visual => ({
+  ...(RECIPE_VISUALS[r.type] ?? FALLBACK),
+  ...(RECIPE_IMAGES.has(r.id) ? photo('recipes', r.id) : {}),
+});

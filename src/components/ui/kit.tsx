@@ -47,12 +47,12 @@ export function Card({ children, className, as: As = 'div', ...rest }: { childre
 }
 
 /** A coloured gradient square with an emoji — the picture for a food or dish. */
-export function Tile({ emoji, gradient, size = 'md', className }: { emoji: string; gradient: string; size?: 'sm' | 'md' | 'lg'; className?: string }) {
+export function Tile({ emoji, gradient, thumb, size = 'md', className }: { emoji: string; gradient: string; img?: string; thumb?: string; credit?: unknown; size?: 'sm' | 'md' | 'lg'; className?: string }) {
   return (
     <span
       aria-hidden
       className={clsx(
-        'grid shrink-0 place-items-center bg-gradient-to-br shadow-sm ring-1 ring-black/5 dark:ring-white/10',
+        'relative grid shrink-0 place-items-center overflow-hidden bg-gradient-to-br shadow-sm ring-1 ring-black/5 dark:ring-white/10',
         gradient,
         size === 'sm' && 'h-10 w-10 rounded-xl text-xl',
         size === 'md' && 'h-14 w-14 rounded-2xl text-3xl',
@@ -61,19 +61,38 @@ export function Tile({ emoji, gradient, size = 'md', className }: { emoji: strin
       )}
     >
       <span className="drop-shadow-[0_2px_2px_rgba(0,0,0,0.25)]">{emoji}</span>
+      {thumb && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={thumb} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" onError={(e) => (e.currentTarget.style.display = 'none')} />
+      )}
     </span>
   );
 }
 
-/** Gradient banner used at the top of food and recipe pages. */
-export function Hero({ emoji, gradient, children }: { emoji: string; gradient: string; children: React.ReactNode }) {
+/** Banner at the top of food and recipe pages: AI photo when available, else gradient + emoji. */
+export function Hero({ emoji, gradient, img, credit, children }: { emoji: string; gradient: string; img?: string; thumb?: string; credit?: { author: string; license: string; url: string }; children: React.ReactNode }) {
   return (
-    <div className={clsx('relative overflow-hidden rounded-3xl bg-gradient-to-br p-5 text-white shadow-lg sm:p-6', gradient)}>
+    <div className={clsx('relative overflow-hidden rounded-3xl bg-gradient-to-br p-5 text-white shadow-lg sm:p-6', gradient, img && 'min-h-[13rem] sm:min-h-[15rem]')}>
       <span aria-hidden className="pointer-events-none absolute -right-3 -bottom-6 select-none text-[7.5rem] leading-none opacity-90 drop-shadow-[0_6px_10px_rgba(0,0,0,0.25)] sm:text-[9rem]">
         {emoji}
       </span>
-      <div aria-hidden className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/20 blur-2xl" />
-      <div className="relative max-w-[70%] space-y-1 [text-shadow:0_1px_2px_rgba(0,0,0,0.25)]">{children}</div>
+      {img ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={img} alt="" className="absolute inset-0 h-full w-full object-cover" onError={(e) => (e.currentTarget.style.display = 'none')} />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent sm:bg-gradient-to-r sm:from-black/70 sm:via-black/35" />
+          {credit ? (
+            <a href={credit.url} target="_blank" rel="noreferrer" className="absolute right-3 top-3 z-10 max-w-[60%] truncate rounded-full bg-black/45 px-2 py-0.5 text-[10px] font-medium text-white/90 backdrop-blur hover:bg-black/60" title={`Photo: ${credit.author} · ${credit.license} · Wikimedia Commons`}>
+              📷 {credit.author} · {credit.license}
+            </a>
+          ) : (
+            <span className="absolute right-3 top-3 rounded-full bg-black/40 px-2 py-0.5 text-[10px] font-medium text-white/85 backdrop-blur" title="AI-generated illustration / এআই দিয়ে তৈরি ছবি">AI</span>
+          )}
+        </>
+      ) : (
+        <div aria-hidden className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/20 blur-2xl" />
+      )}
+      <div className={clsx('relative space-y-1 [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]', img ? 'flex min-h-[10rem] max-w-[90%] flex-col justify-end sm:min-h-[12rem] sm:max-w-[65%]' : 'max-w-[70%]')}>{children}</div>
     </div>
   );
 }
