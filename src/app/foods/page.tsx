@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
+import { usePriceArea } from '@/context/PriceAreaContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { Card, Chip, ChipRow, Empty, Page, PageHeader, SearchBox, SourceBadge, Tile } from '@/components/ui/kit';
 import { categoryVisual, itemVisual } from '@/lib/visuals';
@@ -13,6 +14,7 @@ type OutletFilter = 'all' | 'local' | 'shop' | 'online';
 
 export default function FoodsPage() {
   const { lang } = useLanguage();
+  usePriceArea(); // prices follow the chosen division / own prices
   const bn = lang === 'bn';
   const n = (v: number) => (bn ? toBnDigits(v) : String(v));
   const [q, setQ] = useState('');

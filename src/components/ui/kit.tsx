@@ -181,12 +181,13 @@ export function Segmented<T extends string | number>({ options, value, onChange 
 const SOURCE_STYLE: Record<string, string> = {
   TCB: 'bg-brand-50 text-brand-800 border-brand-200 dark:bg-brand-950/60 dark:text-brand-300 dark:border-brand-800',
   WFP: 'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
+  mine: 'bg-violet-50 text-violet-800 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800',
   estimate: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800',
 };
 
 /** Where a price comes from — always shown next to a price. */
-export function SourceBadge({ source, title, lang }: { source: 'TCB' | 'WFP' | 'estimate'; title?: string; lang: 'bn' | 'en' }) {
-  const label = source === 'TCB' ? (lang === 'bn' ? 'টিসিবি' : 'TCB') : source === 'WFP' ? 'WFP' : lang === 'bn' ? 'আনুমানিক' : 'Estimate';
+export function SourceBadge({ source, title, lang }: { source: 'TCB' | 'WFP' | 'estimate' | 'mine'; title?: string; lang: 'bn' | 'en' }) {
+  const label = source === 'mine' ? (lang === 'bn' ? 'আমার দাম' : 'My price') : source === 'TCB' ? (lang === 'bn' ? 'টিসিবি' : 'TCB') : source === 'WFP' ? 'WFP' : lang === 'bn' ? 'আনুমানিক' : 'Estimate';
   return (
     <span title={title} className={clsx('inline-flex items-center rounded-md border px-1.5 py-0.5 text-[11px] font-medium', SOURCE_STYLE[source])}>
       {label}

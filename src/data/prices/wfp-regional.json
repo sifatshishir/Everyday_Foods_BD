@@ -1,0 +1,1054 @@
+{
+  "source": "WFP",
+  "sourceName": "WFP market monitoring — median retail price per division (HDX open data)",
+  "sourceUrl": "https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh",
+  "license": "CC BY-IGO",
+  "newestMonth": "2026-09",
+  "items": {
+    "chicken-broiler": {
+      "Barisal": {
+        "median": 167,
+        "min": 165,
+        "max": 176,
+        "month": "2026-07",
+        "markets": 3
+      },
+      "Chittagong": {
+        "median": 169,
+        "min": 166,
+        "max": 172,
+        "month": "2026-07",
+        "markets": 2
+      },
+      "Dhaka": {
+        "median": 172,
+        "min": 163,
+        "max": 181,
+        "month": "2026-07",
+        "markets": 8
+      },
+      "Khulna": {
+        "median": 184,
+        "min": 176,
+        "max": 189,
+        "month": "2026-07",
+        "markets": 4
+      },
+      "Mymensingh": {
+        "median": 171,
+        "min": 166,
+        "max": 172,
+        "month": "2026-07",
+        "markets": 3
+      },
+      "Rajshahi": {
+        "median": 169,
+        "min": 165,
+        "max": 182,
+        "month": "2026-07",
+        "markets": 4
+      },
+      "Rangpur": {
+        "median": 172,
+        "min": 168,
+        "max": 178,
+        "month": "2026-07",
+        "markets": 4
+      },
+      "Sylhet": {
+        "median": 178,
+        "min": 173,
+        "max": 184,
+        "month": "2026-07",
+        "markets": 2
+      }
+    },
+    "dal-masoor-imported": {
+      "Barisal": {
+        "median": 88,
+        "min": 81,
+        "max": 89,
+        "month": "2026-07",
+        "markets": 7
+      },
+      "Chittagong": {
+        "median": 94,
+        "min": 88,
+        "max": 125,
+        "month": "2026-07",
+        "markets": 18
+      },
+      "Dhaka": {
+        "median": 93,
+        "min": 88,
+        "max": 125,
+        "month": "2026-07",
+        "markets": 16
+      },
+      "Khulna": {
+        "median": 94,
+        "min": 88,
+        "max": 106,
+        "month": "2026-07",
+        "markets": 8
+      },
+      "Mymensingh": {
+        "median": 100,
+        "min": 87,
+        "max": 120,
+        "month": "2026-07",
+        "markets": 6
+      },
+      "Rajshahi": {
+        "median": 93,
+        "min": 83,
+        "max": 95,
+        "month": "2026-07",
+        "markets": 5
+      },
+      "Rangpur": {
+        "median": 95,
+        "min": 86,
+        "max": 113,
+        "month": "2026-07",
+        "markets": 11
+      },
+      "Sylhet": {
+        "median": 90,
+        "min": 88,
+        "max": 105,
+        "month": "2026-07",
+        "markets": 4
+      }
+    },
+    "egg-farm-red": {
+      "Barisal": {
+        "median": 128,
+        "min": 122,
+        "max": 131,
+        "month": "2026-07",
+        "markets": 7
+      },
+      "Chittagong": {
+        "median": 130,
+        "min": 121,
+        "max": 155,
+        "month": "2026-07",
+        "markets": 18
+      },
+      "Dhaka": {
+        "median": 126,
+        "min": 118,
+        "max": 138,
+        "month": "2026-07",
+        "markets": 15
+      },
+      "Khulna": {
+        "median": 130,
+        "min": 116,
+        "max": 142,
+        "month": "2026-07",
+        "markets": 12
+      },
+      "Mymensingh": {
+        "median": 125,
+        "min": 121,
+        "max": 126,
+        "month": "2026-07",
+        "markets": 6
+      },
+      "Rajshahi": {
+        "median": 126,
+        "min": 118,
+        "max": 132,
+        "month": "2026-07",
+        "markets": 11
+      },
+      "Rangpur": {
+        "median": 122,
+        "min": 118,
+        "max": 126,
+        "month": "2026-07",
+        "markets": 12
+      },
+      "Sylhet": {
+        "median": 140,
+        "min": 132,
+        "max": 148,
+        "month": "2026-07",
+        "markets": 6
+      }
+    },
+    "fish-pangas": {
+      "Barisal": {
+        "median": 215,
+        "min": 195,
+        "max": 260,
+        "month": "2026-07",
+        "markets": 3
+      },
+      "Chittagong": {
+        "median": 190,
+        "min": 165,
+        "max": 230,
+        "month": "2026-07",
+        "markets": 8
+      },
+      "Dhaka": {
+        "median": 230,
+        "min": 206,
+        "max": 235,
+        "month": "2026-07",
+        "markets": 5
+      },
+      "Khulna": {
+        "median": 228,
+        "min": 225,
+        "max": 232,
+        "month": "2026-07",
+        "markets": 2
+      },
+      "Mymensingh": {
+        "median": 195,
+        "min": 195,
+        "max": 195,
+        "month": "2026-07",
+        "markets": 1
+      },
+      "Rajshahi": {
+        "median": 205,
+        "min": 170,
+        "max": 235,
+        "month": "2026-07",
+        "markets": 5
+      },
+      "Rangpur": {
+        "median": 175,
+        "min": 175,
+        "max": 175,
+        "month": "2026-07",
+        "markets": 1
+      },
+      "Sylhet": {
+        "median": 197,
+        "min": 185,
+        "max": 268,
+        "month": "2026-07",
+        "markets": 3
+      }
+    },
+    "flour-atta-loose": {
+      "Barisal": {
+        "median": 59,
+        "min": 53,
+        "max": 60,
+        "month": "2026-08",
+        "markets": 5
+      },
+      "Chittagong": {
+        "median": 57,
+        "min": 52,
+        "max": 183,
+        "month": "2026-08",
+        "markets": 18
+      },
+      "Dhaka": {
+        "median": 57,
+        "min": 54,
+        "max": 63,
+        "month": "2026-08",
+        "markets": 15
+      },
+      "Khulna": {
+        "median": 54,
+        "min": 52,
+        "max": 60,
+        "month": "2026-08",
+        "markets": 9
+      },
+      "Mymensingh": {
+        "median": 56,
+        "min": 54,
+        "max": 56,
+        "month": "2026-08",
+        "markets": 3
+      },
+      "Rajshahi": {
+        "median": 56,
+        "min": 52,
+        "max": 190,
+        "month": "2026-08",
+        "markets": 10
+      },
+      "Rangpur": {
+        "median": 53,
+        "min": 49,
+        "max": 54,
+        "month": "2026-08",
+        "markets": 8
+      },
+      "Sylhet": {
+        "median": 60,
+        "min": 55,
+        "max": 63,
+        "month": "2026-08",
+        "markets": 7
+      }
+    },
+    "fruit-banana-shobri": {
+      "Chittagong": {
+        "median": 131,
+        "min": 107,
+        "max": 150,
+        "month": "2026-07",
+        "markets": 4
+      },
+      "Dhaka": {
+        "median": 76,
+        "min": 67,
+        "max": 136,
+        "month": "2026-07",
+        "markets": 5
+      },
+      "Khulna": {
+        "median": 65,
+        "min": 64,
+        "max": 67,
+        "month": "2026-07",
+        "markets": 2
+      },
+      "Rajshahi": {
+        "median": 90,
+        "min": 67,
+        "max": 113,
+        "month": "2026-07",
+        "markets": 2
+      },
+      "Sylhet": {
+        "median": 76,
+        "min": 76,
+        "max": 76,
+        "month": "2026-07",
+        "markets": 1
+      }
+    },
+    "garlic-imported": {
+      "Barisal": {
+        "median": 137,
+        "min": 125,
+        "max": 154,
+        "month": "2026-07",
+        "markets": 7
+      },
+      "Chittagong": {
+        "median": 129,
+        "min": 121,
+        "max": 147,
+        "month": "2026-07",
+        "markets": 19
+      },
+      "Dhaka": {
+        "median": 148,
+        "min": 129,
+        "max": 175,
+        "month": "2026-07",
+        "markets": 14
+      },
+      "Khulna": {
+        "median": 147,
+        "min": 146,
+        "max": 160,
+        "month": "2026-07",
+        "markets": 3
+      },
+      "Mymensingh": {
+        "median": 132,
+        "min": 131,
+        "max": 138,
+        "month": "2026-07",
+        "markets": 3
+      },
+      "Rajshahi": {
+        "median": 130,
+        "min": 129,
+        "max": 139,
+        "month": "2026-07",
+        "markets": 5
+      },
+      "Rangpur": {
+        "median": 183,
+        "min": 175,
+        "max": 190,
+        "month": "2026-07",
+        "markets": 2
+      },
+      "Sylhet": {
+        "median": 135,
+        "min": 127,
+        "max": 144,
+        "month": "2026-07",
+        "markets": 5
+      }
+    },
+    "green-chili": {
+      "Barisal": {
+        "median": 161,
+        "min": 110,
+        "max": 177,
+        "month": "2026-07",
+        "markets": 6
+      },
+      "Chittagong": {
+        "median": 155,
+        "min": 122,
+        "max": 179,
+        "month": "2026-07",
+        "markets": 17
+      },
+      "Dhaka": {
+        "median": 157,
+        "min": 124,
+        "max": 186,
+        "month": "2026-07",
+        "markets": 20
+      },
+      "Khulna": {
+        "median": 142,
+        "min": 127,
+        "max": 173,
+        "month": "2026-07",
+        "markets": 11
+      },
+      "Mymensingh": {
+        "median": 157,
+        "min": 152,
+        "max": 159,
+        "month": "2026-07",
+        "markets": 6
+      },
+      "Rajshahi": {
+        "median": 139,
+        "min": 116,
+        "max": 179,
+        "month": "2026-07",
+        "markets": 10
+      },
+      "Rangpur": {
+        "median": 142,
+        "min": 132,
+        "max": 170,
+        "month": "2026-07",
+        "markets": 12
+      },
+      "Sylhet": {
+        "median": 182,
+        "min": 156,
+        "max": 213,
+        "month": "2026-07",
+        "markets": 6
+      }
+    },
+    "lau-bottle-gourd": {
+      "Barisal": {
+        "median": 33,
+        "min": 22,
+        "max": 46,
+        "month": "2026-07",
+        "markets": 3
+      },
+      "Chittagong": {
+        "median": 39,
+        "min": 25,
+        "max": 49,
+        "month": "2026-07",
+        "markets": 3
+      },
+      "Dhaka": {
+        "median": 32,
+        "min": 32,
+        "max": 32,
+        "month": "2026-07",
+        "markets": 1
+      },
+      "Khulna": {
+        "median": 34,
+        "min": 21,
+        "max": 47,
+        "month": "2026-07",
+        "markets": 5
+      },
+      "Mymensingh": {
+        "median": 33,
+        "min": 33,
+        "max": 33,
+        "month": "2026-07",
+        "markets": 1
+      },
+      "Rajshahi": {
+        "median": 31,
+        "min": 28,
+        "max": 34,
+        "month": "2026-07",
+        "markets": 2
+      },
+      "Rangpur": {
+        "median": 49,
+        "min": 49,
+        "max": 49,
+        "month": "2026-07",
+        "markets": 1
+      },
+      "Sylhet": {
+        "median": 35,
+        "min": 35,
+        "max": 35,
+        "month": "2026-07",
+        "markets": 1
+      }
+    },
+    "oil-palm-loose": {
+      "Barisal": {
+        "median": 165,
+        "min": 165,
+        "max": 165,
+        "month": "2026-09",
+        "markets": 1
+      },
+      "Chittagong": {
+        "median": 168,
+        "min": 168,
+        "max": 168,
+        "month": "2026-09",
+        "markets": 1
+      },
+      "Dhaka": {
+        "median": 177,
+        "min": 177,
+        "max": 177,
+        "month": "2026-09",
+        "markets": 1
+      },
+      "Khulna": {
+        "median": 169,
+        "min": 164,
+        "max": 173,
+        "month": "2026-09",
+        "markets": 4
+      },
+      "Mymensingh": {
+        "median": 171,
+        "min": 171,
+        "max": 171,
+        "month": "2026-09",
+        "markets": 1
+      },
+      "Rajshahi": {
+        "median": 169,
+        "min": 169,
+        "max": 169,
+        "month": "2026-09",
+        "markets": 1
+      },
+      "Rangpur": {
+        "median": 171,
+        "min": 163,
+        "max": 182,
+        "month": "2026-07",
+        "markets": 10
+      },
+      "Sylhet": {
+        "median": 169,
+        "min": 165,
+        "max": 189,
+        "month": "2026-07",
+        "markets": 5
+      }
+    },
+    "oil-soybean-loose": {
+      "Barisal": {
+        "median": 189,
+        "min": 189,
+        "max": 189,
+        "month": "2026-09",
+        "markets": 1
+      },
+      "Chittagong": {
+        "median": 190,
+        "min": 183,
+        "max": 192,
+        "month": "2026-09",
+        "markets": 3
+      },
+      "Dhaka": {
+        "median": 189,
+        "min": 183,
+        "max": 208,
+        "month": "2026-09",
+        "markets": 3
+      },
+      "Khulna": {
+        "median": 184,
+        "min": 180,
+        "max": 192,
+        "month": "2026-09",
+        "markets": 4
+      },
+      "Mymensingh": {
+        "median": 189,
+        "min": 189,
+        "max": 189,
+        "month": "2026-09",
+        "markets": 1
+      },
+      "Rajshahi": {
+        "median": 189,
+        "min": 189,
+        "max": 189,
+        "month": "2026-09",
+        "markets": 1
+      },
+      "Rangpur": {
+        "median": 195,
+        "min": 195,
+        "max": 195,
+        "month": "2026-09",
+        "markets": 1
+      },
+      "Sylhet": {
+        "median": 173,
+        "min": 150,
+        "max": 185,
+        "month": "2026-07",
+        "markets": 3
+      }
+    },
+    "onion-imported": {
+      "Chittagong": {
+        "median": 68,
+        "min": 68,
+        "max": 68,
+        "month": "2026-07",
+        "markets": 1
+      },
+      "Rajshahi": {
+        "median": 70,
+        "min": 70,
+        "max": 70,
+        "month": "2026-07",
+        "markets": 1
+      },
+      "Sylhet": {
+        "median": 29,
+        "min": 29,
+        "max": 29,
+        "month": "2026-07",
+        "markets": 1
+      }
+    },
+    "potato-regular": {
+      "Chittagong": {
+        "median": 23,
+        "min": 22,
+        "max": 25,
+        "month": "2026-05",
+        "markets": 4
+      },
+      "Khulna": {
+        "median": 26,
+        "min": 26,
+        "max": 26,
+        "month": "2026-07",
+        "markets": 1
+      },
+      "Rajshahi": {
+        "median": 63,
+        "min": 63,
+        "max": 63,
+        "month": "2026-07",
+        "markets": 1
+      },
+      "Sylhet": {
+        "median": 44,
+        "min": 44,
+        "max": 44,
+        "month": "2026-07",
+        "markets": 1
+      }
+    },
+    "rice-coarse": {
+      "Barisal": {
+        "median": 51,
+        "min": 48,
+        "max": 57,
+        "month": "2026-07",
+        "markets": 4
+      },
+      "Chittagong": {
+        "median": 51,
+        "min": 45,
+        "max": 63,
+        "month": "2026-07",
+        "markets": 7
+      },
+      "Dhaka": {
+        "median": 50,
+        "min": 47,
+        "max": 58,
+        "month": "2026-07",
+        "markets": 12
+      },
+      "Khulna": {
+        "median": 48,
+        "min": 42,
+        "max": 51,
+        "month": "2026-07",
+        "markets": 8
+      },
+      "Mymensingh": {
+        "median": 52,
+        "min": 51,
+        "max": 54,
+        "month": "2026-07",
+        "markets": 3
+      },
+      "Rajshahi": {
+        "median": 49,
+        "min": 48,
+        "max": 49,
+        "month": "2026-07",
+        "markets": 4
+      },
+      "Rangpur": {
+        "median": 45,
+        "min": 43,
+        "max": 47,
+        "month": "2026-07",
+        "markets": 5
+      },
+      "Sylhet": {
+        "median": 47,
+        "min": 45,
+        "max": 54,
+        "month": "2026-07",
+        "markets": 3
+      }
+    },
+    "shak-laal-palong": {
+      "Barisal": {
+        "median": 31,
+        "min": 31,
+        "max": 31,
+        "month": "2026-07",
+        "markets": 1
+      },
+      "Chittagong": {
+        "median": 31,
+        "min": 23,
+        "max": 38,
+        "month": "2026-07",
+        "markets": 3
+      },
+      "Dhaka": {
+        "median": 33,
+        "min": 23,
+        "max": 51,
+        "month": "2026-07",
+        "markets": 11
+      },
+      "Khulna": {
+        "median": 37,
+        "min": 28,
+        "max": 48,
+        "month": "2026-07",
+        "markets": 7
+      },
+      "Mymensingh": {
+        "median": 31,
+        "min": 31,
+        "max": 31,
+        "month": "2026-07",
+        "markets": 1
+      },
+      "Rajshahi": {
+        "median": 33,
+        "min": 28,
+        "max": 51,
+        "month": "2026-07",
+        "markets": 9
+      },
+      "Rangpur": {
+        "median": 29,
+        "min": 24,
+        "max": 39,
+        "month": "2026-07",
+        "markets": 3
+      },
+      "Sylhet": {
+        "median": 45,
+        "min": 45,
+        "max": 45,
+        "month": "2026-07",
+        "markets": 2
+      }
+    },
+    "shak-pui": {
+      "Barisal": {
+        "median": 33,
+        "min": 30,
+        "max": 39,
+        "month": "2026-07",
+        "markets": 3
+      },
+      "Chittagong": {
+        "median": 35,
+        "min": 33,
+        "max": 41,
+        "month": "2026-07",
+        "markets": 3
+      },
+      "Dhaka": {
+        "median": 33,
+        "min": 23,
+        "max": 39,
+        "month": "2026-07",
+        "markets": 11
+      },
+      "Khulna": {
+        "median": 23,
+        "min": 18,
+        "max": 35,
+        "month": "2026-07",
+        "markets": 9
+      },
+      "Rajshahi": {
+        "median": 24,
+        "min": 18,
+        "max": 33,
+        "month": "2026-07",
+        "markets": 8
+      },
+      "Rangpur": {
+        "median": 23,
+        "min": 20,
+        "max": 54,
+        "month": "2026-07",
+        "markets": 4
+      },
+      "Sylhet": {
+        "median": 45,
+        "min": 45,
+        "max": 47,
+        "month": "2026-07",
+        "markets": 3
+      }
+    },
+    "sugar": {
+      "Barisal": {
+        "median": 103,
+        "min": 100,
+        "max": 108,
+        "month": "2026-07",
+        "markets": 6
+      },
+      "Chittagong": {
+        "median": 104,
+        "min": 98,
+        "max": 109,
+        "month": "2026-07",
+        "markets": 19
+      },
+      "Dhaka": {
+        "median": 106,
+        "min": 101,
+        "max": 109,
+        "month": "2026-07",
+        "markets": 17
+      },
+      "Khulna": {
+        "median": 105,
+        "min": 103,
+        "max": 108,
+        "month": "2026-07",
+        "markets": 12
+      },
+      "Mymensingh": {
+        "median": 104,
+        "min": 103,
+        "max": 109,
+        "month": "2026-07",
+        "markets": 5
+      },
+      "Rajshahi": {
+        "median": 104,
+        "min": 103,
+        "max": 108,
+        "month": "2026-07",
+        "markets": 11
+      },
+      "Rangpur": {
+        "median": 105,
+        "min": 101,
+        "max": 108,
+        "month": "2026-07",
+        "markets": 10
+      },
+      "Sylhet": {
+        "median": 106,
+        "min": 103,
+        "max": 110,
+        "month": "2026-07",
+        "markets": 4
+      }
+    },
+    "veg-papaya-green": {
+      "Barisal": {
+        "median": 30,
+        "min": 25,
+        "max": 44,
+        "month": "2026-07",
+        "markets": 7
+      },
+      "Chittagong": {
+        "median": 36,
+        "min": 28,
+        "max": 47,
+        "month": "2026-07",
+        "markets": 17
+      },
+      "Dhaka": {
+        "median": 33,
+        "min": 27,
+        "max": 45,
+        "month": "2026-07",
+        "markets": 19
+      },
+      "Khulna": {
+        "median": 32,
+        "min": 24,
+        "max": 43,
+        "month": "2026-07",
+        "markets": 12
+      },
+      "Mymensingh": {
+        "median": 28,
+        "min": 26,
+        "max": 42,
+        "month": "2026-07",
+        "markets": 6
+      },
+      "Rajshahi": {
+        "median": 30,
+        "min": 21,
+        "max": 33,
+        "month": "2026-07",
+        "markets": 10
+      },
+      "Rangpur": {
+        "median": 30,
+        "min": 21,
+        "max": 38,
+        "month": "2026-07",
+        "markets": 12
+      },
+      "Sylhet": {
+        "median": 33,
+        "min": 33,
+        "max": 42,
+        "month": "2026-07",
+        "markets": 5
+      }
+    },
+    "veg-snake-gourd": {
+      "Barisal": {
+        "median": 45,
+        "min": 34,
+        "max": 54,
+        "month": "2026-07",
+        "markets": 6
+      },
+      "Chittagong": {
+        "median": 51,
+        "min": 35,
+        "max": 69,
+        "month": "2026-07",
+        "markets": 17
+      },
+      "Dhaka": {
+        "median": 51,
+        "min": 43,
+        "max": 63,
+        "month": "2026-07",
+        "markets": 16
+      },
+      "Khulna": {
+        "median": 37,
+        "min": 30,
+        "max": 54,
+        "month": "2026-07",
+        "markets": 9
+      },
+      "Mymensingh": {
+        "median": 54,
+        "min": 50,
+        "max": 58,
+        "month": "2026-07",
+        "markets": 3
+      },
+      "Rajshahi": {
+        "median": 37,
+        "min": 27,
+        "max": 40,
+        "month": "2026-07",
+        "markets": 6
+      },
+      "Rangpur": {
+        "median": 33,
+        "min": 25,
+        "max": 55,
+        "month": "2026-07",
+        "markets": 9
+      },
+      "Sylhet": {
+        "median": 49,
+        "min": 42,
+        "max": 65,
+        "month": "2026-07",
+        "markets": 6
+      }
+    }
+  },
+  "factors": {
+    "Barisal": {
+      "factor": 0.993,
+      "basedOn": 16
+    },
+    "Chittagong": {
+      "factor": 1.005,
+      "basedOn": 17
+    },
+    "Dhaka": {
+      "factor": 1.009,
+      "basedOn": 17
+    },
+    "Khulna": {
+      "factor": 1.005,
+      "basedOn": 17
+    },
+    "Mymensingh": {
+      "factor": 0.995,
+      "basedOn": 15
+    },
+    "Rajshahi": {
+      "factor": 0.991,
+      "basedOn": 17
+    },
+    "Rangpur": {
+      "factor": 0.961,
+      "basedOn": 15
+    },
+    "Sylhet": {
+      "factor": 1.043,
+      "basedOn": 15
+    }
+  }
+}

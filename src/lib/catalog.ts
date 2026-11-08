@@ -1,5 +1,6 @@
 import catalogData from '@/data/catalog.json';
 import { PriceService, tcbReport, TcbPriceItem } from '@/lib/prices';
+import regionalData from '@/data/prices/wfp-regional.json';
 import { TextIndex } from '@/lib/search';
 
 export type OutletType =
@@ -76,7 +77,11 @@ export interface ItemPrice {
   max: number;
   avg: number;
   unit: string;
-  source: 'TCB' | 'WFP' | 'estimate';
+  source: PriceSource;
+  /** Division the price was localised to (only set when it was changed for the area). */
+  area?: string;
+  /** The national/Dhaka price before localising or before the user's own price. */
+  base?: { avg: number; source: PriceSource };
   /** true when no price exists for this food and we use the median of similar foods. */
   fromSimilar: boolean;
   date: string;
@@ -84,6 +89,8 @@ export interface ItemPrice {
   labelBn: string;
   tcb?: TcbPriceItem;
 }
+
+export type PriceSource = 'TCB' | 'WFP' | 'estimate' | 'mine';
 
 function directPrice(item: CatalogItem): ItemPrice | null {
   if (!item.priceId) return null;
@@ -132,7 +139,7 @@ const similarMedians = (() => {
  * With `allowSimilar`, a food with no price of its own gets the median per-kg price
  * of officially priced foods of the same kind (clearly marked as such).
  */
-export function getItemPrice(item: CatalogItem, allowSimilar = true): ItemPrice | null {
+function basePrice(item: CatalogItem, allowSimilar: boolean): ItemPrice | null {
   const direct = directPrice(item);
   if (direct || !allowSimilar || item.isBranded || ['spices', 'packaged', 'sweets', 'baby_food', 'beverages', 'bakery_snacks'].includes(item.category)) return direct;
   // Same subcategory first (e.g. other gourds). Whole-category medians only where
@@ -157,6 +164,92 @@ export function getItemPrice(item: CatalogItem, allowSimilar = true): ItemPrice 
     labelBn: `একই ধরনের খাবারের দাম থেকে আনুমানিক (${namesBn})`,
   };
 }
+
+// ── Local prices ────────────────────────────────────────────────────────────
+// TCB only surveys Dhaka city markets. WFP surveys ~110 markets in all 8 divisions,
+// so for the staples it covers we can say how a division differs from Dhaka.
+
+export const DIVISIONS = [
+  { id: 'Dhaka', en: 'Dhaka', bn: 'ঢাকা' },
+  { id: 'Chittagong', en: 'Chattogram', bn: 'চট্টগ্রাম' },
+  { id: 'Rajshahi', en: 'Rajshahi', bn: 'রাজশাহী' },
+  { id: 'Khulna', en: 'Khulna', bn: 'খুলনা' },
+  { id: 'Barisal', en: 'Barishal', bn: 'বরিশাল' },
+  { id: 'Sylhet', en: 'Sylhet', bn: 'সিলেট' },
+  { id: 'Rangpur', en: 'Rangpur', bn: 'রংপুর' },
+  { id: 'Mymensingh', en: 'Mymensingh', bn: 'ময়মনসিংহ' },
+] as const;
+export type DivisionId = (typeof DIVISIONS)[number]['id'];
+
+interface RegionalCell { median: number; min: number; max: number; month: string; markets: number }
+const regional = regionalData as unknown as { newestMonth: string; items: Record<string, Partial<Record<string, RegionalCell>>> };
+export const regionalPriceIds = new Set(Object.keys(regional.items));
+
+/** A price the user typed for their own bazar (kept in their browser only). */
+export interface MyPrice { price: number; unit: string; date: string }
+
+let priceArea: DivisionId | null = null;
+let myPrices: Record<string, MyPrice> = {};
+
+/** Called by PriceAreaProvider; getItemPrice reads these. */
+export function setPriceContext(area: DivisionId | null, mine: Record<string, MyPrice>) {
+  priceArea = area;
+  myPrices = mine;
+}
+
+const divisionName = (id: string, bn: boolean) => {
+  const d = DIVISIONS.find((x) => x.id === id);
+  return d ? (bn ? d.bn : d.en) : id;
+};
+
+function localise(item: CatalogItem, p: ItemPrice | null): ItemPrice | null {
+  if (!p || !priceArea || !item.priceId || p.fromSimilar) return p;
+  const cells = regional.items[item.priceId];
+  const here = cells?.[priceArea];
+  if (!here) return p;
+  const nameEn = divisionName(priceArea, false), nameBn = divisionName(priceArea, true);
+  const base = { avg: p.avg, source: p.source };
+  if (p.source === 'WFP') {
+    return {
+      ...p, min: here.min, max: here.max, avg: here.median, date: here.month, area: priceArea, base,
+      labelEn: `WFP median for ${nameEn} division, ${here.month} (${here.markets} markets)`,
+      labelBn: `${nameBn} বিভাগের WFP মধ্যম দর, ${toBnDigits(here.month)} (${toBnDigits(here.markets)}টি বাজার)`,
+    };
+  }
+  // TCB (Dhaka, today) × the gap WFP measured between this division and Dhaka in the same month.
+  const dhaka = cells?.Dhaka;
+  if (p.source !== 'TCB' || !dhaka || dhaka.month !== here.month || priceArea === 'Dhaka') return p;
+  const ratio = here.median / dhaka.median;
+  if (Math.abs(ratio - 1) < 0.02) return p; // no real difference
+  const pct = Math.round(Math.abs(ratio - 1) * 100);
+  const cheaper = ratio < 1;
+  return {
+    ...p, min: Math.round(p.min * ratio), max: Math.round(p.max * ratio), avg: Math.round(p.avg * ratio), area: priceArea, base,
+    labelEn: `TCB Dhaka price adjusted for ${nameEn}: WFP found it ${pct}% ${cheaper ? 'cheaper' : 'dearer'} there than in Dhaka (${here.month})`,
+    labelBn: `টিসিবির ঢাকার দাম ${nameBn}র জন্য সমন্বয় করা: WFP-র হিসাবে সেখানে ঢাকার চেয়ে ${toBnDigits(pct)}% ${cheaper ? 'কম' : 'বেশি'} (${toBnDigits(here.month)})`,
+  };
+}
+
+/**
+ * Price for a catalog item, in order: the user's own bazar price → TCB daily list
+ * (localised to their division where WFP data allows) → WFP monthly → labelled estimate.
+ * With `allowSimilar`, a food with no price of its own gets the median per-kg price
+ * of officially priced foods of the same kind (clearly marked as such).
+ */
+export function getItemPrice(item: CatalogItem, allowSimilar = true): ItemPrice | null {
+  const p = localise(item, basePrice(item, allowSimilar));
+  const mine = myPrices[item.id];
+  if (!mine || !(mine.price > 0)) return p;
+  return {
+    min: mine.price, max: mine.price, avg: mine.price, unit: mine.unit, source: 'mine', fromSimilar: false, date: mine.date,
+    base: p ? { avg: p.avg, source: p.source } : undefined,
+    labelEn: `Your own bazar price, saved on this device (${mine.date})`,
+    labelBn: `আপনার নিজের বাজারের দাম, এই ডিভাইসে রাখা (${toBnDigits(mine.date)})`,
+  };
+}
+
+/** The price without the user's own value (to show what TCB/WFP say next to it). */
+export const getOfficialPrice = (item: CatalogItem) => localise(item, basePrice(item, true));
 
 export const UNIT_LABELS: Record<string, { en: string; bn: string }> = {
   kg: { en: 'kg', bn: 'কেজি' },

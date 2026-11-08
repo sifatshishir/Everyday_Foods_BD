@@ -1,4 +1,4 @@
-import { CatalogItem, OutletType, OUTLET_LABELS, formatTaka, getItemPrice, toBnDigits } from '@/lib/catalog';
+import { CatalogItem, PriceSource, OutletType, OUTLET_LABELS, formatTaka, getItemPrice, toBnDigits } from '@/lib/catalog';
 import { tcbReport } from '@/lib/prices';
 import { Recipe, costOf, ingredientCandidates, recipeCost, recipes } from '@/lib/recipes';
 
@@ -131,7 +131,7 @@ export interface GroceryLine {
   item: CatalogItem;
   grams: number;
   cost: number | null;
-  source: 'TCB' | 'WFP' | 'estimate' | null;
+  source: PriceSource | null;
   outlet: OutletType;
 }
 

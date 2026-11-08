@@ -14,6 +14,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'src/data/prices/wfp.json');
+const OUT_REGIONAL = path.join(ROOT, 'src/data/prices/wfp-regional.json');
+const REGIONAL_MAX_LAG_DAYS = 120; // a division's figure must be within ~4 months of the newest WFP month
 const PACKAGE_API = 'https://data.humdata.org/api/3/action/package_show?id=wfp-food-prices-for-bangladesh';
 const USER_AGENT = 'EverydayFoodsBD/1.0 (+https://github.com/sifatshishir/Everyday_Foods_BD; open data reader)';
 const MAX_AGE_DAYS = 210; // ignore commodities with no data in ~7 months
@@ -53,6 +55,69 @@ export const WFP_MAP = [
   { c: 'Onions (imported, India)', u: 'KG', id: 'onion-imported', unit: 'kg', en: 'Onion (imported)', bn: 'আমদানি পেঁয়াজ' },
 ];
 
+/**
+ * Extra WFP commodities used only for per-division prices (TCB already gives the
+ * Dhaka price for these, but TCB is Dhaka-only and prices differ by area).
+ */
+export const REGIONAL_EXTRA = [
+  { c: 'Rice (coarse)', u: 'KG', id: 'rice-coarse' },
+  { c: 'Lentils (masur)', u: 'KG', id: 'dal-masoor-imported' },
+  { c: 'Oil (soybean, fortified)', u: 'L', id: 'oil-soybean-loose' },
+  { c: 'Oil (palm)', u: 'L', id: 'oil-palm-loose' },
+  { c: 'Sugar', u: 'KG', id: 'sugar' },
+  { c: 'Wheat flour', u: 'KG', id: 'flour-atta-loose' },
+  { c: 'Meat (chicken, broiler)', u: 'KG', id: 'chicken-broiler' },
+  { c: 'Eggs (brown)', u: '1 piece', id: 'egg-farm-red', factor: 12 },
+  { c: 'Garlic (imported, China)', u: 'KG', id: 'garlic-imported' },
+];
+
+/** Per-division medians + an "area factor" per division (median of division ÷ national price). */
+function buildRegional(rows, I) {
+  const maps = [...WFP_MAP, ...REGIONAL_EXTRA];
+  const key = (r) => `${r[I.commodity]}|${r[I.unit]}`;
+  const wanted = new Map(maps.map((m) => [`${m.c}|${m.u}`, m]));
+  const cells = new Map(); // id → division → month → {prices, markets}
+  let newest = '';
+  for (const r of rows) {
+    const m = wanted.get(key(r));
+    if (!m) continue;
+    const div = r[I.admin1], month = r[I.date].slice(0, 7), price = Number(r[I.price]) * (m.factor ?? 1);
+    if (!div || !(price > 0)) continue;
+    if (month > newest) newest = month;
+    const byDiv = cells.get(m.id) ?? new Map(); cells.set(m.id, byDiv);
+    const byMonth = byDiv.get(div) ?? new Map(); byDiv.set(div, byMonth);
+    const c = byMonth.get(month) ?? { prices: [], markets: new Set() }; byMonth.set(month, c);
+    c.prices.push(price); c.markets.add(`${r[I.admin2]}/${r[I.market]}`);
+  }
+  const lagCutoff = new Date(new Date(newest + '-01').getTime() - REGIONAL_MAX_LAG_DAYS * 86400000).toISOString().slice(0, 7);
+  const items = {};
+  const ratios = new Map(); // division → ratios to national median of the same month
+  for (const [id, byDiv] of [...cells].sort(([a], [b]) => a.localeCompare(b))) {
+    const out = {};
+    for (const [div, byMonth] of [...byDiv].sort(([a], [b]) => a.localeCompare(b))) {
+      const month = [...byMonth.keys()].sort().pop();
+      if (month < lagCutoff) continue;
+      const { prices, markets } = byMonth.get(month);
+      out[div] = { median: Math.round(median(prices)), min: Math.round(Math.min(...prices)), max: Math.round(Math.max(...prices)), month, markets: markets.size };
+    }
+    if (Object.keys(out).length < 3) continue; // need several divisions to say anything about area
+    items[id] = out;
+    // ratio per division vs. the all-division median, using the same month only
+    const months = new Map();
+    for (const [div, v] of Object.entries(out)) { const a = months.get(v.month) ?? []; a.push([div, v.median]); months.set(v.month, a); }
+    for (const list of months.values()) {
+      if (list.length < 4) continue;
+      const nat = median(list.map(([, p]) => p));
+      for (const [div, p] of list) { const a = ratios.get(div) ?? []; a.push(p / nat); ratios.set(div, a); }
+    }
+  }
+  const factors = {};
+  for (const [div, rs] of [...ratios].sort(([a], [b]) => a.localeCompare(b))) {
+    if (rs.length >= 4) factors[div] = { factor: Math.round(median(rs) * 1000) / 1000, basedOn: rs.length };
+  }
+  return { newestMonth: newest, items, factors };
+}
+
 function parseCsvLine(line) {
   const out = [];
   let cur = '', quoted = false;
@@ -85,15 +150,17 @@ async function main() {
   const [header, , ...rows] = csv.split('\n'); // 2nd line is HXL tags
   const cols = parseCsvLine(header);
   const idx = (name) => cols.indexOf(name);
-  const I = { date: idx('date'), market: idx('market'), commodity: idx('commodity'), unit: idx('unit'), type: idx('pricetype'), price: idx('price') };
+  const I = { date: idx('date'), admin1: idx('admin1'), admin2: idx('admin2'), market: idx('market'), commodity: idx('commodity'), unit: idx('unit'), type: idx('pricetype'), price: idx('price') };
   if (Object.values(I).some((i) => i < 0)) throw new Error('WFP CSV columns changed: ' + header);
 
   const cutoff = new Date(Date.now() - MAX_AGE_DAYS * 86400000).toISOString().slice(0, 10);
   const byKey = new Map(); // "commodity|unit" → Map(month → prices[])
+  const recent = [];
   for (const line of rows) {
     if (!line.trim()) continue;
     const r = parseCsvLine(line);
     if (r[I.type] !== 'Retail' || r[I.date] < cutoff) continue;
+    recent.push(r);
     const key = `${r[I.commodity]}|${r[I.unit]}`;
     const price = Number(r[I.price]);
     if (!(price > 0)) continue;
@@ -140,6 +207,20 @@ async function main() {
     items: items.sort((a, b) => a.priceId.localeCompare(b.priceId)),
   };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  const regional = buildRegional(recent, I);
+  const regionalOut = {
+    source: 'WFP',
+    sourceName: 'WFP market monitoring — median retail price per division (HDX open data)',
+    sourceUrl: out.sourceUrl,
+    license: 'CC BY-IGO',
+    ...regional,
+  };
+  const prevR = fs.existsSync(OUT_REGIONAL) ? fs.readFileSync(OUT_REGIONAL, 'utf8') : '';
+  const nextR = JSON.stringify(regionalOut, null, 2) + '\n';
+  if (prevR !== nextR) {
+    fs.writeFileSync(OUT_REGIONAL, nextR);
+    console.log(`WFP regional: ${Object.keys(regional.items).length} items, factors ${Object.entries(regional.factors).map(([d, f]) => `${d} ${f.factor}`).join(', ')}`);
+  }
   // Keep the old timestamp when nothing changed, so scheduled runs don't create empty commits.
   const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
   if (prev && JSON.stringify({ ...out, fetchedAt: prev.fetchedAt }) === JSON.stringify(prev)) {

@@ -8,6 +8,9 @@ import {
   OUTLET_LABELS, getCatalogItem, getCategory, getItemPrice, isInSeason, subcategories, toBnDigits, UNIT_LABELS,
 } from '@/lib/catalog';
 import { recipesForIngredients } from '@/lib/recipes';
+import { usePriceArea } from '@/context/PriceAreaContext';
+import { AreaPicker } from '@/components/AreaPicker';
+import { MyPriceEditor } from '@/components/MyPriceEditor';
 
 const MONTHS_BN = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -31,6 +34,7 @@ const NUTRIENTS: { key: string; en: string; bn: string; unit: string }[] = [
 export default function FoodDetailPage({ params }: { params: { id: string } }) {
   const { lang } = useLanguage();
   const bn = lang === 'bn';
+  usePriceArea(); // re-render when the area or own price changes
   const n = (v: number | string) => (bn ? toBnDigits(v) : String(v));
   const item = getCatalogItem(decodeURIComponent(params.id));
 
@@ -73,7 +77,11 @@ export default function FoodDetailPage({ params }: { params: { id: string } }) {
               {price.min !== price.max && <span className="text-sm text-slate-500">(৳{n(price.min)}–{n(price.max)})</span>}
               <SourceBadge source={price.source} lang={lang} />
             </div>
-            <div className="text-xs text-slate-500">{bn ? price.labelBn : price.labelEn}</div>
+            <div className="text-xs text-slate-500">
+              {price.area && '📍 '}
+              {bn ? price.labelBn : price.labelEn}
+              {price.base && price.base.avg !== price.avg && (bn ? ` • ঢাকা/জাতীয় দর ৳${n(price.base.avg)}` : ` • Dhaka/national ৳${n(price.base.avg)}`)}
+            </div>
             {tcb && (
               <div className="grid grid-cols-3 gap-2 pt-2 text-center text-sm">
                 {([['weekAgo', bn ? '১ সপ্তাহ আগে' : '1 week ago'], ['monthAgo', bn ? '১ মাস আগে' : '1 month ago'], ['yearAgo', bn ? '১ বছর আগে' : '1 year ago']] as const).map(([k, label]) => {
@@ -93,6 +101,8 @@ export default function FoodDetailPage({ params }: { params: { id: string } }) {
             {bn ? 'এই পণ্যের নির্ভরযোগ্য দাম এখনো পাওয়া যায়নি।' : 'No reliable price for this item yet.'}
           </div>
         )}
+        <AreaPicker />
+        <MyPriceEditor item={item} />
       </Card>
 
       <Section title={bn ? 'কোথায় পাবেন' : 'Where to buy'}>

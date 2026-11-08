@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
+import { usePriceArea } from '@/context/PriceAreaContext';
 import { Clock, ExternalLink, Share2 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { Card, Hero, Page, PageHeader, Section, SourceBadge, Stepper, btnPrimary, btnSecondary } from '@/components/ui/kit';
@@ -52,7 +53,9 @@ export default function RecipeDetailPage({ params }: { params: { id: string } })
     return ids;
   }, [recipe, useIds, choice]);
 
-  const cost = useMemo(() => (recipe ? recipeCost(recipe, servings, picked) : null), [recipe, servings, picked]);
+  const { area, myPrices } = usePriceArea();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- costs read area/own prices from the price module
+  const cost = useMemo(() => (recipe ? recipeCost(recipe, servings, picked) : null), [recipe, servings, picked, area, myPrices]);
 
   if (!recipe || !cost) {
     return (

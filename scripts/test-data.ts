@@ -3,7 +3,7 @@
  * Fails (exit 1) if any guarantee is broken.
  */
 import assert from 'node:assert/strict';
-import { shoppableItems, searchFoods, getItemPrice, getCatalogItem } from '@/lib/catalog';
+import { shoppableItems, searchFoods, getItemPrice, getCatalogItem, setPriceContext, getOfficialPrice } from '@/lib/catalog';
 import { recipes, recipesForIngredients, searchRecipes, recipeCost } from '@/lib/recipes';
 import { DEFAULT_PLAN, buildMealPlan, planFromQuery, planToQuery } from '@/lib/mealPlan';
 
@@ -174,6 +174,35 @@ test('vegetarian and no-beef plans contain no excluded dishes', () => {
   const nb = buildMealPlan({ ...DEFAULT_PLAN, noBeef: true, style: 'comfortable', days: 30, start: '2026-11-08' });
   const ids = nb.grocery.map((g) => g.item.id);
   assert.ok(!ids.some((id) => id.startsWith('beef')), `beef found: ${ids.filter((id) => id.startsWith('beef'))}`);
+});
+
+console.log('Local prices');
+
+test('division localises WFP and TCB staples, own price wins, reset restores', () => {
+  const byPriceId = (pid: string) => shoppableItems.find((i) => i.priceId === pid)!;
+  const pangas = byPriceId('fish-pangas');
+  const chicken = byPriceId('chicken-broiler');
+  assert.ok(pangas && chicken, 'test items exist');
+  const natPangas = getItemPrice(pangas)!;
+  const natChicken = getItemPrice(chicken)!;
+  setPriceContext('Rangpur', {});
+  const rp = getItemPrice(pangas)!;
+  assert.equal(rp.area, 'Rangpur');
+  assert.equal(rp.source, 'WFP');
+  assert.equal(rp.base?.avg, natPangas.avg);
+  const rc = getItemPrice(chicken)!;
+  assert.equal(rc.source, 'TCB');
+  if (rc.area) assert.ok(Math.abs(rc.avg / natChicken.avg - 1) < 0.3, 'adjustment stays within 30%');
+  // a food WFP does not track keeps its national price
+  const rui = byPriceId('fish-rui-medium');
+  assert.equal(getItemPrice(rui)!.avg, (setPriceContext(null, {}), getItemPrice(rui)!.avg));
+  setPriceContext('Rangpur', { [pangas.id]: { price: 199, unit: 'kg', date: '2026-11-08' } });
+  const mine = getItemPrice(pangas)!;
+  assert.equal(mine.source, 'mine');
+  assert.equal(mine.avg, 199);
+  assert.equal(getOfficialPrice(pangas)!.avg, rp.avg);
+  setPriceContext(null, {});
+  assert.equal(getItemPrice(pangas)!.avg, natPangas.avg);
 });
 
 if (failures) {

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
+import { PriceAreaProvider } from '@/context/PriceAreaContext';
 import { ThemeProvider, THEME_INIT_SCRIPT } from '@/context/ThemeContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -49,6 +50,7 @@ export default function RootLayout({
       <body className="notranslate app-backdrop min-h-screen flex flex-col font-sans antialiased text-slate-900 dark:text-slate-100">
         <ThemeProvider>
           <LanguageProvider>
+          <PriceAreaProvider>
             <Analytics />
             <div className="flex flex-1">
               <Navbar />
@@ -60,6 +62,7 @@ export default function RootLayout({
             <div className="md:ml-64 mb-16 md:mb-0">
               <Footer />
             </div>
+          </PriceAreaProvider>
           </LanguageProvider>
         </ThemeProvider>
       </body>

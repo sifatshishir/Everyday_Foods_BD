@@ -1,6 +1,6 @@
 import recipeData from '@/data/recipes.json';
 import {
-  CatalogItem, getCatalogItem, getItemPrice, searchFoods, shoppableItems, subcategories, toBnDigits,
+  CatalogItem, PriceSource, getCatalogItem, getItemPrice, searchFoods, shoppableItems, subcategories, toBnDigits,
 } from '@/lib/catalog';
 import { TextIndex } from '@/lib/search';
 
@@ -79,7 +79,7 @@ export function amountLabel(item: CatalogItem | null, grams: number, lang: 'bn' 
 }
 
 /** Taka cost of `grams` of an item, or null if we have no price for it. */
-export function costOf(item: CatalogItem, grams: number): { taka: number; source: 'TCB' | 'WFP' | 'estimate' } | null {
+export function costOf(item: CatalogItem, grams: number): { taka: number; source: PriceSource } | null {
   const p = getItemPrice(item);
   if (!p) return null;
   let taka: number;
@@ -99,7 +99,7 @@ export interface CostLine {
   ingredient: RecipeIngredient;
   item: CatalogItem | null;
   taka: number | null;
-  source: 'TCB' | 'WFP' | 'estimate' | null;
+  source: PriceSource | null;
 }
 
 export interface RecipeCost {

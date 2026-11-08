@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
+import { usePriceArea } from '@/context/PriceAreaContext';
+import { AreaPicker } from '@/components/AreaPicker';
 import { Check, Copy, RefreshCw, Share2 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { Card, Chip, ChipRow, Page, PageHeader, Section, Segmented, SourceBadge, Stepper, btnPrimary, btnSecondary } from '@/components/ui/kit';
@@ -67,12 +69,14 @@ export default function PlanPage() {
     if (input) window.history.replaceState(null, '', `/plan?${planToQuery(input)}`);
   }, [input]);
 
-  const plan = useMemo(() => (input && peopleCount(input) > 0 ? buildMealPlan(input) : null), [input]);
+  const { area, myPrices } = usePriceArea();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- prices read area/own prices from the price module
+  const plan = useMemo(() => (input && peopleCount(input) > 0 ? buildMealPlan(input) : null), [input, area, myPrices]);
   const shares = useMemo(() => {
     if (!plan) return null;
     const total = plan.grocery.reduce((s, g) => s + (g.cost ?? 0), 0) || 1;
     const by = (src: GroceryLine['source']) => Math.round((plan.grocery.filter((g) => g.source === src).reduce((s, g) => s + (g.cost ?? 0), 0) / total) * 100);
-    return { tcb: by('TCB'), wfp: by('WFP'), est: by('estimate') };
+    return { tcb: by('TCB'), wfp: by('WFP'), est: by('estimate'), mine: by('mine') };
   }, [plan]);
 
   if (!input) return <Page><div className="h-64 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800" /></Page>;
@@ -182,12 +186,14 @@ export default function PlanPage() {
                   <div className="bg-brand-500" style={{ width: `${shares.tcb}%` }} />
                   <div className="bg-sky-400" style={{ width: `${shares.wfp}%` }} />
                   <div className="bg-amber-400" style={{ width: `${shares.est}%` }} />
+                  <div className="bg-violet-400" style={{ width: `${shares.mine}%` }} />
                 </div>
                 <p className="text-xs text-slate-500">
                   {bn
-                    ? `খরচের ${d(shares.tcb)}% টিসিবির ${d(plan.priceDate)} তারিখের ঢাকা বাজারদরে, ${d(shares.wfp)}% WFP মাসিক দরে, ${d(shares.est)}% আনুমানিক। চাল, ডাল, তেল, মসলা সহ — রান্নার গ্যাস বাদে।`
-                    : `${shares.tcb}% of cost at TCB Dhaka prices of ${plan.priceDate}, ${shares.wfp}% WFP monthly, ${shares.est}% estimated. Includes rice, dal, oil and spices — not cooking gas.`}
+                    ? `খরচের ${d(shares.tcb)}% টিসিবির ${d(plan.priceDate)} তারিখের ঢাকা বাজারদরে, ${d(shares.wfp)}% WFP মাসিক দরে, ${d(shares.est)}% আনুমানিক${shares.mine ? `, ${d(shares.mine)}% আপনার নিজের দামে` : ''}। চাল, ডাল, তেল, মসলা সহ — রান্নার গ্যাস বাদে।`
+                    : `${shares.tcb}% of cost at TCB Dhaka prices of ${plan.priceDate}, ${shares.wfp}% WFP monthly, ${shares.est}% estimated${shares.mine ? `, ${shares.mine}% your own prices` : ''}. Includes rice, dal, oil and spices — not cooking gas.`}
                 </p>
+                <AreaPicker className="pt-1" />
               </div>
             )}
           </Card>
