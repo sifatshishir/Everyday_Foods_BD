@@ -73,6 +73,26 @@ export const itemVisual = (item: { id: string; category: string }): Visual => {
   const v = categoryVisual(item.category);
   return { ...v, ...(ITEM_EMOJI[item.id] ? { emoji: ITEM_EMOJI[item.id] } : {}), ...(FOOD_IMAGES.has(item.id) ? photo('foods', item.id) : {}) };
 };
+/** Food-guide entries (src/data/bangladeshiFoods.ts) → the catalog photo that shows the same food. */
+const GUIDE_PHOTO: Record<string, string> = {
+  chicken: 'chicken-broiler', beef: 'beef', mutton: 'mutton', duck_meat: 'duck', beef_liver: 'beef-liver',
+  ilish: 'hilsa', rui_fish: 'rui', katla_fish: 'katla', pangas_tilapia: 'pangas', chingri: 'chingri', pabda: 'pabda',
+  shing_magur: 'shing', kaski_mola: 'kachki', eggs: 'egg', deshi_duck_eggs: 'egg-deshi-duck', lau_gourd: 'lau',
+  alu_potato: 'potato', begun: 'brinjal', potol: 'potol', dherosh: 'dherosh', korola: 'korola', laal_palong_shak: 'lal-shak',
+  pui_shak: 'pui-shak', masoor_dal: 'masoor-dal', moong_dal: 'moong-dal', chola_chickpeas: 'chola', miniket_rice: 'rice-br28',
+  lal_atta: 'atta-brown', muri_chira: 'chira', mango: 'mango-langra', jackfruit: 'jackfruit', lychee: 'lychee', guava: 'guava',
+  banana: 'banana', paka_pepe: 'papaya', blackberry_jam: 'kalojam', watermelon: 'watermelon', pineapple: 'pineapple',
+  green_coconut_dab: 'fruit-green-coconut', pomegranate_dalim: 'pomegranate', dragon_fruit: 'fruit-dragon', malta_orange: 'malta',
+  boroi_jujube: 'boroi', amloki: 'amloki', starfruit_kamranga: 'kamranga', olive_jolpai: 'fruit-olive', dates_khejur: 'dates',
+  apple_grapes: 'apple', cow_milk: 'milk', tok_mishti_doi: 'mishti-doi', mustard_oil: 'mustard-oil', peanuts: 'peanut',
+};
+/** Catalog foods that already have a hand-written guide profile. */
+export const guideCatalogIds = new Set(Object.values(GUIDE_PHOTO));
+export const guidePhoto = (guideId: string) => {
+  const id = GUIDE_PHOTO[guideId];
+  return id && (FOOD_IMAGES.has(id) || CREDITS.foods?.[id]) ? photo('foods', id) : null;
+};
+
 export const recipeVisual = (r: { id: string; type: string }): Visual => ({
   ...(RECIPE_VISUALS[r.type] ?? FALLBACK),
   ...(RECIPE_IMAGES.has(r.id) ? photo('recipes', r.id) : {}),
