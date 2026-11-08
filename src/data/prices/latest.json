@@ -3,9 +3,9 @@
   "sourceName": "Trading Corporation of Bangladesh (TCB) — Dhaka daily retail market price",
   "sourceNameBn": "টিসিবি — ঢাকা মহানগরীর দৈনিক খুচরা বাজারদর",
   "sourceUrl": "https://tcb.gov.bd/pages/daily-rmps",
-  "fileUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-tcb/2026/10/4684b96b-a17a-4147-97b6-7d050c0e1b0a.xlsx",
-  "reportDate": "2026-11-05",
-  "fetchedAt": "2026-11-08T04:50:38.500Z",
+  "fileUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-tcb/2026/10/c4b28a81-c9e1-49d6-9a2f-6ba34a6652c3.xlsx",
+  "reportDate": "2026-11-08",
+  "fetchedAt": "2026-11-08T16:12:38.039Z",
   "location": "Dhaka",
   "markets": [
     "মিরপুর-6",
@@ -38,7 +38,7 @@
         "min": 750,
         "max": 800
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -55,14 +55,14 @@
         "max": 190
       },
       "monthAgo": {
-        "min": 175,
-        "max": 190
+        "min": 180,
+        "max": 200
       },
       "yearAgo": {
         "min": 170,
-        "max": 185
+        "max": 190
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -86,7 +86,7 @@
         "min": 550,
         "max": 650
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -110,7 +110,7 @@
         "min": 300,
         "max": 350
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -134,7 +134,7 @@
         "min": 200,
         "max": 320
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -144,8 +144,8 @@
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
       "priceMin": 60,
-      "priceMax": 100,
-      "priceAvg": 80,
+      "priceMax": 80,
+      "priceAvg": 70,
       "weekAgo": {
         "min": 60,
         "max": 100
@@ -158,7 +158,7 @@
         "min": 40,
         "max": 80
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -182,7 +182,7 @@
         "min": 60,
         "max": 80
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -206,7 +206,7 @@
         "min": 100,
         "max": 110
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -230,7 +230,7 @@
         "min": 150,
         "max": 160
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -254,7 +254,7 @@
         "min": 90,
         "max": 110
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -278,7 +278,7 @@
         "min": 125,
         "max": 140
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -302,7 +302,7 @@
         "min": 120,
         "max": 180
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -312,8 +312,8 @@
       "unit": "dozen",
       "unitBn": "প্রতি হালি",
       "priceMin": 126,
-      "priceMax": 150,
-      "priceAvg": 138,
+      "priceMax": 144,
+      "priceAvg": 135,
       "weekAgo": {
         "min": 135,
         "max": 150
@@ -326,7 +326,7 @@
         "min": 129,
         "max": 150
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -335,22 +335,22 @@
       "nameEn": "Brinjal (begun)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 70,
+      "priceMin": 60,
       "priceMax": 100,
-      "priceAvg": 85,
+      "priceAvg": 80,
       "weekAgo": {
-        "min": 70,
-        "max": 120
+        "min": 60,
+        "max": 100
       },
       "monthAgo": {
         "min": 80,
-        "max": 130
+        "max": 120
       },
       "yearAgo": {
         "min": 70,
         "max": 110
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -374,7 +374,7 @@
         "min": 300,
         "max": 450
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -398,7 +398,7 @@
         "min": 55,
         "max": 62
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -422,7 +422,7 @@
         "min": 45,
         "max": 50
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -446,7 +446,7 @@
         "min": 55,
         "max": 65
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -470,7 +470,7 @@
         "min": 65,
         "max": 75
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -494,7 +494,7 @@
         "min": 200,
         "max": 550
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -507,7 +507,7 @@
       "priceMax": 230,
       "priceAvg": 200,
       "weekAgo": {
-        "min": 170,
+        "min": 180,
         "max": 230
       },
       "monthAgo": {
@@ -515,10 +515,10 @@
         "max": 200
       },
       "yearAgo": {
-        "min": 160,
+        "min": 150,
         "max": 200
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -527,9 +527,9 @@
       "nameEn": "Garlic (local)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 100,
+      "priceMin": 110,
       "priceMax": 120,
-      "priceAvg": 110,
+      "priceAvg": 115,
       "weekAgo": {
         "min": 100,
         "max": 120
@@ -542,7 +542,7 @@
         "min": 100,
         "max": 140
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -555,7 +555,7 @@
       "priceMax": 200,
       "priceAvg": 180,
       "weekAgo": {
-        "min": 170,
+        "min": 180,
         "max": 220
       },
       "monthAgo": {
@@ -566,7 +566,7 @@
         "min": 150,
         "max": 220
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -583,11 +583,11 @@
         "max": 160
       },
       "monthAgo": {
-        "min": 120,
+        "min": 100,
         "max": 140
       },
       "yearAgo": null,
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -600,8 +600,8 @@
       "priceMax": 160,
       "priceAvg": 120,
       "weekAgo": {
-        "min": 120,
-        "max": 180
+        "min": 100,
+        "max": 160
       },
       "monthAgo": {
         "min": 100,
@@ -611,7 +611,7 @@
         "min": 200,
         "max": 220
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -632,7 +632,7 @@
         "max": 30
       },
       "yearAgo": null,
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -656,7 +656,7 @@
         "min": 720,
         "max": 860
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -680,7 +680,7 @@
         "min": 850,
         "max": 920
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -704,7 +704,7 @@
         "min": 830,
         "max": 890
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -728,7 +728,7 @@
         "min": 830,
         "max": 900
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -752,7 +752,7 @@
         "min": 1000,
         "max": 1200
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -776,7 +776,7 @@
         "min": 152,
         "max": 162
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -800,7 +800,7 @@
         "min": 206,
         "max": 216
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -821,10 +821,10 @@
         "max": 200
       },
       "yearAgo": {
-        "min": 180,
-        "max": 186
+        "min": 182,
+        "max": 184
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -848,7 +848,7 @@
         "min": 189,
         "max": 195
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -865,14 +865,14 @@
         "max": 200
       },
       "monthAgo": {
-        "min": 190,
+        "min": 189,
         "max": 200
       },
       "yearAgo": {
         "min": 170,
         "max": 180
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -896,7 +896,7 @@
         "min": 155,
         "max": 165
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -917,10 +917,10 @@
         "max": 60
       },
       "yearAgo": {
-        "min": 100,
-        "max": 120
+        "min": 110,
+        "max": 125
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -941,10 +941,10 @@
         "max": 30
       },
       "yearAgo": {
-        "min": 18,
+        "min": 20,
         "max": 25
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -961,14 +961,14 @@
         "max": 90
       },
       "monthAgo": {
-        "min": 72,
+        "min": 70,
         "max": 85
       },
       "yearAgo": {
         "min": 72,
         "max": 85
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -989,7 +989,7 @@
         "max": 215
       },
       "yearAgo": null,
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -1010,7 +1010,7 @@
         "max": 230
       },
       "yearAgo": null,
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -1034,7 +1034,7 @@
         "min": 58,
         "max": 70
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -1058,7 +1058,7 @@
         "min": 54,
         "max": 60
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -1082,7 +1082,7 @@
         "min": 38,
         "max": 42
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -1106,7 +1106,7 @@
         "min": 160,
         "max": 225
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -1130,7 +1130,7 @@
         "min": 4800,
         "max": 5500
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -1154,7 +1154,7 @@
         "min": 480,
         "max": 600
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -1178,7 +1178,7 @@
         "min": 1350,
         "max": 1600
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -1202,7 +1202,7 @@
         "min": 190,
         "max": 280
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -1226,7 +1226,7 @@
         "min": 600,
         "max": 750
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -1250,7 +1250,7 @@
         "min": 100,
         "max": 110
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -1274,7 +1274,7 @@
         "min": 300,
         "max": 420
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     },
     {
@@ -1298,7 +1298,7 @@
         "min": 300,
         "max": 400
       },
-      "reportDate": "2026-11-05",
+      "reportDate": "2026-11-08",
       "status": "fresh"
     }
   ],
