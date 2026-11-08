@@ -7,11 +7,9 @@ import { bangladeshiFoods, foodCategoryMetadata } from '@/data/bangladeshiFoods'
 import { BookOpen, Search, ArrowRight, Heart } from 'lucide-react';
 import { toggleFavorite, getSavedFavorites } from '@/lib/storage';
 import { PriceService } from '@/lib/foodServices';
-import { categoryVisual, guideCatalogIds, guidePhoto, itemVisual } from '@/lib/visuals';
-import { categories as catalogCategories, getItemPrice, searchFoods, shoppableItems, subcategories, toBnDigits, UNIT_LABELS } from '@/lib/catalog';
+import { categoryVisual, guideCatalogId, guideCatalogIds, guidePhoto, itemVisual } from '@/lib/visuals';
+import { CatalogItem, categories as catalogCategories, getCatalogItem, getItemPrice, searchFoods, shoppableItems, subcategories, toBnDigits, UNIT_LABELS } from '@/lib/catalog';
 import { usePriceArea } from '@/context/PriceAreaContext';
-
-type CardStyle = 'banner' | 'full';
 
 /** Guide categories → catalog categories, so every food of that kind is listed. */
 const GUIDE_TO_CATALOG: Record<string, string[]> = {
@@ -40,7 +38,8 @@ interface CardData {
   fav?: { on: boolean; toggle: (e: React.MouseEvent) => void };
 }
 
-function GuideCard({ c, style, bn }: { c: CardData; style: CardStyle; bn: boolean }) {
+/** Full-photo card: the food's photo is the background, text sits on a dark fade at the bottom. */
+function GuideCard({ c, bn }: { c: CardData; bn: boolean }) {
   const chip = (
     <span className="bg-black/35 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold border border-white/20 flex items-center gap-1.5 shadow-xs">
       <span>{c.emoji}</span>
@@ -87,54 +86,25 @@ function GuideCard({ c, style, bn }: { c: CardData; style: CardStyle; bn: boolea
     </span>
   );
 
-  if (style === 'full') {
-    return (
-      <Link
-        href={c.href}
-        className={`group relative isolate flex min-h-[340px] flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br ${c.gradient} text-white shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-card-hover`}
-      >
-        {photo}
-        {/* category tint, light at the top, dark at the bottom where the text sits */}
-        <div className={`absolute inset-0 -z-10 bg-gradient-to-br ${c.gradient} opacity-25 mix-blend-multiply`} />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-slate-950/10" />
-        <div className="flex items-center justify-between p-4">{chip}{fav}</div>
-        <div className="space-y-2.5 p-5">
-          {price && <div className="flex flex-wrap items-center gap-2">{price}</div>}
-          <h3 className="text-xl font-extrabold leading-snug drop-shadow">{c.name}</h3>
-          <p className="text-xs leading-relaxed text-white/85 line-clamp-2">{c.summary}</p>
-          <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[10px] font-bold">
-            {nut('rounded-lg bg-white/15 px-2 py-0.5 backdrop-blur-md')}
-            <span className="ml-auto text-xs text-white/90">{details}</span>
-          </div>
-        </div>
-      </Link>
-    );
-  }
-
   return (
     <Link
       href={c.href}
-      className="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-soft hover:shadow-card-hover hover:-translate-y-0.5 transition-all flex flex-col justify-between"
+      className={`group relative isolate flex min-h-[340px] flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br ${c.gradient} text-white shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-card-hover`}
     >
-      <div>
-        <div className={`relative isolate h-44 w-full bg-gradient-to-br ${c.gradient} p-4 flex flex-col justify-between text-white overflow-hidden`}>
-          {photo}
-          {/* dark at top and bottom so the chips stay readable on any photo */}
-          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/45 via-transparent to-black/60" />
-          <div className="flex items-center justify-between">{chip}{fav}</div>
-          <div className="flex items-end justify-between">{price}</div>
+      {photo}
+      {/* category tint, light at the top, dark at the bottom where the text sits */}
+      <div className={`absolute inset-0 -z-10 bg-gradient-to-br ${c.gradient} opacity-25 mix-blend-multiply`} />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-slate-950/10" />
+      <div className="flex items-center justify-between p-4">{chip}{fav}</div>
+      <div className="space-y-2.5 p-5">
+        {price && <div className="flex flex-wrap items-center gap-2">{price}</div>}
+        <h3 className="text-xl font-extrabold leading-snug drop-shadow">{c.name}</h3>
+        <p className="text-xs leading-relaxed text-white/85 line-clamp-2">{c.summary}</p>
+        <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[10px] font-bold">
+          {nut('rounded-lg bg-white/15 px-2 py-0.5 backdrop-blur-md')}
+          {c.footer && !c.price && <span className="rounded-lg bg-white/15 px-2 py-0.5 backdrop-blur-md">{c.footer}</span>}
+          <span className="ml-auto text-xs text-white/90">{details}</span>
         </div>
-        <div className="p-5 space-y-2.5">
-          <h3 className="font-extrabold text-lg text-slate-900 dark:text-white group-hover:text-brand-600 transition-colors leading-snug">{c.name}</h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">{c.summary}</p>
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            {nut('px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]')}
-          </div>
-        </div>
-      </div>
-      <div className="px-5 pb-5 pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/60 text-xs">
-        <span className="font-bold text-slate-500 dark:text-slate-400 text-[10px]">{c.footer}</span>
-        <span className="font-bold text-brand-600">{details}</span>
       </div>
     </Link>
   );
@@ -148,8 +118,6 @@ export default function FoodGuidePage() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [favorites, setFavorites] = useState<string[]>([]);
   const [shown, setShown] = useState(PAGE);
-  // Preview switch so both designs can be compared; one will be kept.
-  const [cardStyle, setCardStyle] = useState<CardStyle>('banner');
 
   React.useEffect(() => {
     setFavorites(getSavedFavorites());
@@ -195,9 +163,26 @@ export default function FoodGuidePage() {
     setFavorites(toggleFavorite(foodId));
   };
 
+  const n = (x: number) => (bn ? toBnDigits(x) : String(x));
+  /** The same price the rest of the app shows (TCB → WFP → report → estimate, area, own price). */
+  const catalogPrice = (item: CatalogItem): CardData['price'] => {
+    const p = getItemPrice(item);
+    const unit = p ? UNIT_LABELS[p.unit] ?? { en: p.unit, bn: p.unit } : null;
+    if (!p || !unit) return undefined;
+    return {
+      text: `৳${n(p.avg)} / ${bn ? unit.bn : unit.en}`,
+      badge: p.source === 'TCB' ? (bn ? 'টিসিবি' : 'TCB') : p.source === 'WFP' ? 'WFP' : p.source === 'mine' ? (bn ? 'আমার দাম' : 'My price') : bn ? 'আনুমানিক' : 'Estimate',
+      title: bn ? p.labelBn : p.labelEn,
+      official: p.source === 'TCB' || p.source === 'WFP',
+    };
+  };
+
   const guideCards: CardData[] = guideFoods.map((food) => {
     const meta = foodCategoryMetadata[food.category] || { emoji: '🍲', color: 'from-emerald-600 to-teal-700', label: '', labelBn: '' };
     const pd = PriceService.getPriceDisplay(food.id);
+    const linked = guideCatalogId(food.id);
+    const linkedItem = linked ? getCatalogItem(linked) : undefined;
+    const current = linkedItem ? catalogPrice(linkedItem) : undefined;
     return {
       key: food.id,
       href: `/guide/${food.id}`,
@@ -207,7 +192,7 @@ export default function FoodGuidePage() {
       emoji: meta.emoji,
       catLabel: bn ? meta.labelBn : meta.label,
       img: guidePhoto(food.id)?.img,
-      price: {
+      price: current ?? {
         text: `৳${pd.priceAvg || food.pricePerUnitApprox} / ${bn ? food.unitBn : food.unit}`,
         badge: pd.isEstimated ? (bn ? 'আনুমানিক' : 'Estimate') : bn ? `টিসিবি ${pd.dateStr}` : `TCB ${pd.dateStr}`,
         title: pd.dateStr ? `${pd.sourceName} — ${pd.dateStr}` : pd.sourceName,
@@ -224,11 +209,9 @@ export default function FoodGuidePage() {
   const catalogCards: CardData[] = catalogFoods.slice(0, shown).map((item) => {
     const v = itemVisual(item);
     const cat = catalogCat(item.category);
-    const p = getItemPrice(item);
-    const unit = p ? UNIT_LABELS[p.unit] ?? { en: p.unit, bn: p.unit } : null;
+    const price = catalogPrice(item);
     const sub = subcategories[item.subcategory];
     const nut = item.nutrition as { kcal?: number; protein?: number; carbs?: number } | undefined;
-    const n = (x: number) => (bn ? toBnDigits(x) : String(x));
     return {
       key: item.id,
       href: `/foods/${item.id}`,
@@ -238,18 +221,11 @@ export default function FoodGuidePage() {
       emoji: v.emoji,
       catLabel: cat ? (bn ? cat.bn : cat.en) : '',
       img: v.img,
-      price: p && unit
-        ? {
-            text: `৳${n(p.avg)} / ${bn ? unit.bn : unit.en}`,
-            badge: p.source === 'TCB' ? (bn ? 'টিসিবি' : 'TCB') : p.source === 'WFP' ? 'WFP' : p.source === 'mine' ? (bn ? 'আমার দাম' : 'My price') : bn ? 'আনুমানিক' : 'Estimate',
-            title: bn ? p.labelBn : p.labelEn,
-            official: p.source === 'TCB' || p.source === 'WFP',
-          }
-        : undefined,
+      price,
       kcal: nut?.kcal,
       protein: nut?.protein,
       carbs: nut?.carbs,
-      footer: p ? undefined : bn ? 'দাম জানা নেই' : 'No price yet',
+      footer: price ? undefined : bn ? 'দাম জানা নেই' : 'No price yet',
     };
   });
 
@@ -301,23 +277,9 @@ export default function FoodGuidePage() {
         ))}
       </div>
 
-      {/* Card style preview switch */}
-      <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-        <span className="text-slate-500">{bn ? 'কার্ডের ধরন (পরীক্ষা):' : 'Card style (preview):'}</span>
-        {([['banner', bn ? 'ক · ছবি উপরে' : 'A · Photo on top'], ['full', bn ? 'খ · পুরো কার্ডে ছবি' : 'B · Full-photo card']] as const).map(([id, label]) => (
-          <button
-            key={id}
-            onClick={() => setCardStyle(id)}
-            className={`rounded-xl border px-3 py-1.5 ${cardStyle === id ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'}`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
       {guideCards.length > 0 && (
         <div className={grid}>
-          {guideCards.map((c) => <GuideCard key={c.key} c={c} style={cardStyle} bn={bn} />)}
+          {guideCards.map((c) => <GuideCard key={c.key} c={c} bn={bn} />)}
         </div>
       )}
 
@@ -328,7 +290,7 @@ export default function FoodGuidePage() {
             <span className="text-sm font-bold text-slate-500">({bn ? toBnDigits(catalogFoods.length) : catalogFoods.length})</span>
           </h2>
           <div className={grid}>
-            {catalogCards.map((c) => <GuideCard key={c.key} c={c} style={cardStyle} bn={bn} />)}
+            {catalogCards.map((c) => <GuideCard key={c.key} c={c} bn={bn} />)}
           </div>
           {catalogFoods.length > shown && (
             <div className="text-center">

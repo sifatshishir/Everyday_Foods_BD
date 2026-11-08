@@ -86,6 +86,8 @@ const GUIDE_PHOTO: Record<string, string> = {
   boroi_jujube: 'boroi', amloki: 'amloki', starfruit_kamranga: 'kamranga', olive_jolpai: 'fruit-olive', dates_khejur: 'dates',
   apple_grapes: 'apple', cow_milk: 'milk', tok_mishti_doi: 'mishti-doi', mustard_oil: 'mustard-oil', peanuts: 'peanut',
 };
+/** The catalog food a guide profile describes (for its photo and its price). */
+export const guideCatalogId = (guideId: string): string | undefined => GUIDE_PHOTO[guideId];
 /** Catalog foods that already have a hand-written guide profile. */
 export const guideCatalogIds = new Set(Object.values(GUIDE_PHOTO));
 export const guidePhoto = (guideId: string) => {
