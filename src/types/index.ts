@@ -241,7 +241,7 @@ export interface PriceObservation {
   district?: string;
   upazila?: string;
   market?: string;
-  source: 'Department of Agricultural Marketing (DAM)' | 'TCB' | 'Market Survey' | 'Supermarket';
+  source: 'Department of Agricultural Marketing (DAM)' | 'TCB' | 'Market Survey' | 'Supermarket' | 'Market Estimate' | 'WFP';
   sourceUrl?: string;
   fetchedAt: string; // ISO date 'YYYY-MM-DD'
   confidence: PriceConfidence;

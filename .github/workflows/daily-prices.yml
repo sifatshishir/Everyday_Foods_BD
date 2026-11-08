@@ -1,0 +1,64 @@
+# Fetches public market prices and commits them when they change.
+# TCB (Trading Corporation of Bangladesh) publishes Dhaka retail prices on working days;
+# WFP monthly prices (via HDX) change about once a month, so they are checked weekly.
+# Requests identify themselves honestly and run at most a few times a day.
+name: Daily prices
+
+on:
+  schedule:
+    - cron: '30 4 * * *'   # 10:30 Dhaka time — after TCB usually publishes
+    - cron: '30 9 * * *'   # 15:30 Dhaka time — retry if the morning list was late
+    - cron: '0 5 * * 1'    # Mondays — WFP monthly prices
+  workflow_dispatch:
+    inputs:
+      wfp:
+        description: 'Also refresh WFP monthly prices'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fetch TCB daily prices
+        run: npm run fetch:tcb
+
+      - name: Fetch WFP monthly prices
+        if: github.event.schedule == '0 5 * * 1' || inputs.wfp
+        run: npm run fetch:wfp
+
+      - name: Rebuild catalog and recipes
+        run: npm run build:data
+
+      - name: Check data
+        run: npm test
+
+      - name: Commit if prices changed
+        run: |
+          git add src/data
+          if git diff --cached --quiet; then
+            echo "No price changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          date=$(node -p "require('./src/data/prices/latest.json').reportDate")
+          git commit -m "data: market prices for $date"
+          git push

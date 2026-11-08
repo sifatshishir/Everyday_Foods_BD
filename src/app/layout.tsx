@@ -6,12 +6,12 @@ import { Footer } from '@/components/layout/Footer';
 import { Analytics } from "@vercel/analytics/next"
 
 export const metadata: Metadata = {
-  title: 'Everyday Food BD — Know Your Food, Plan Meals & Shop Smarter',
-  description: 'Practical food guidance for everyday Bangladeshi life. Plan weekly family meals, understand food choices like Deshi vs Broiler, and shop within budget.',
+  title: 'Everyday Food BD — আজকের বাজারদর, রেসিপি ও খাবার পরিকল্পনা',
+  description: "Daily official Bangladeshi market prices, recipes from what you have at home, and family meal & grocery plans costed at today's prices.",
   metadataBase: new URL('https://everydayfoodbd.vercel.app'),
   openGraph: {
-    title: 'Everyday Food BD — পারিবারিক খাবার রুটিন ও বাজেট প্ল্যানার',
-    description: 'Build a practical family food plan using everyday Bangladeshi foods. 100% Free.',
+    title: 'Everyday Food BD — আজকের বাজারদরে খাবার ও বাজার পরিকল্পনা',
+    description: 'Daily market prices, recipes and family meal plans for Bangladesh. Free.',
     url: 'https://everydayfoodbd.vercel.app',
     siteName: 'Everyday Food BD',
     images: [
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Everyday Food BD — পারিবারিক খাবার রুটিন ও বাজেট প্ল্যানার',
-    description: 'Build a practical family food plan using everyday Bangladeshi foods. 100% Free.',
+    title: 'Everyday Food BD — আজকের বাজারদরে খাবার ও বাজার পরিকল্পনা',
+    description: 'Daily market prices, recipes and family meal plans for Bangladesh. Free.',
     images: ['https://everydayfoodbd.vercel.app/api/og?members=4&budget=5000&days=7'],
   },
 };

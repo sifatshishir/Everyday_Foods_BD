@@ -140,8 +140,17 @@ export default function FoodGuidePage() {
                     <span className="bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-xl text-xs font-black border border-white/10 text-amber-300 shadow-xs flex items-center gap-1">
                       <span>৳{priceDisplay.priceAvg || food.pricePerUnitApprox} / {lang === 'bn' ? food.unitBn : food.unit}</span>
                     </span>
-                    <span className="bg-emerald-950/80 backdrop-blur-md px-2 py-0.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wide border border-emerald-400/30 text-emerald-300">
-                      DAM Verified
+                    <span
+                      title={priceDisplay.dateStr ? `${priceDisplay.sourceName} — ${priceDisplay.dateStr}` : priceDisplay.sourceName}
+                      className={`backdrop-blur-md px-2 py-0.5 rounded-lg text-[10px] font-extrabold uppercase tracking-wide border ${
+                        priceDisplay.isEstimated
+                          ? 'bg-slate-900/80 border-white/20 text-slate-200'
+                          : 'bg-emerald-950/80 border-emerald-400/30 text-emerald-300'
+                      }`}
+                    >
+                      {priceDisplay.isEstimated
+                        ? (lang === 'bn' ? 'আনুমানিক' : 'Estimate')
+                        : (lang === 'bn' ? `টিসিবি ${priceDisplay.dateStr}` : `TCB ${priceDisplay.dateStr}`)}
                     </span>
                   </div>
                 </div>

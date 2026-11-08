@@ -1,0 +1,156 @@
+#!/usr/bin/env node
+/**
+ * Monthly retail prices from WFP market monitoring (open data on HDX, CC BY-IGO):
+ * https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh
+ *
+ * Fills gaps TCB's daily list does not cover (most vegetables, pangas, tilapia…).
+ * For each commodity it takes the most recent month with data and the median
+ * price across markets. Writes src/data/prices/wfp.json.
+ *   node scripts/fetch-wfp-prices.mjs
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.join(ROOT, 'src/data/prices/wfp.json');
+const PACKAGE_API = 'https://data.humdata.org/api/3/action/package_show?id=wfp-food-prices-for-bangladesh';
+const USER_AGENT = 'EverydayFoodsBD/1.0 (+https://github.com/sifatshishir/Everyday_Foods_BD; open data reader)';
+const MAX_AGE_DAYS = 210; // ignore commodities with no data in ~7 months
+
+/** WFP commodity|unit → app price id. factor converts WFP unit into ours. */
+export const WFP_MAP = [
+  { c: 'Papaya (green)', u: 'KG', id: 'veg-papaya-green', unit: 'kg', en: 'Green papaya', bn: 'কাঁচা পেঁপে' },
+  { c: 'Snake gourd', u: 'KG', id: 'veg-snake-gourd', unit: 'kg', en: 'Snake gourd (chichinga)', bn: 'চিচিঙ্গা' },
+  { c: 'Spinach (malabar)', u: 'KG', id: 'shak-pui', unit: 'kg', en: 'Pui shak', bn: 'পুঁই শাক' },
+  { c: 'Spinach (red)', u: 'KG', id: 'shak-laal-palong', unit: 'kg', en: 'Lal shak', bn: 'লাল শাক' },
+  { c: 'Gourd (bottle)', u: 'KG', id: 'lau-bottle-gourd', unit: 'kg', en: 'Lau (bottle gourd)', bn: 'লাউ' },
+  { c: 'Gourd (bitter)', u: 'KG', id: 'bitter-gourd-korola', unit: 'kg', en: 'Korola', bn: 'করলা' },
+  { c: 'Carrots', u: 'KG', id: 'veg-carrot', unit: 'kg', en: 'Carrot', bn: 'গাজর' },
+  { c: 'Tomatoes (red)', u: 'KG', id: 'veg-tomato', unit: 'kg', en: 'Tomato', bn: 'টমেটো' },
+  { c: 'Cabbage', u: 'KG', id: 'veg-cabbage', unit: 'kg', en: 'Cabbage', bn: 'বাঁধাকপি' },
+  { c: 'Pumpkin', u: 'KG', id: 'veg-pumpkin', unit: 'kg', en: 'Pumpkin', bn: 'মিষ্টি কুমড়া' },
+  { c: 'Cauliflower', u: 'KG', id: 'veg-cauliflower', unit: 'kg', en: 'Cauliflower', bn: 'ফুলকপি' },
+  { c: 'Hyacinth (sim)', u: 'KG', id: 'veg-shim', unit: 'kg', en: 'Shim (beans)', bn: 'শিম' },
+  { c: 'Eggplants', u: 'KG', id: 'eggplant-begun', unit: 'kg', en: 'Brinjal', bn: 'বেগুন' },
+  { c: 'Cucumber (short, khira)', u: 'KG', id: 'cucumber', unit: 'kg', en: 'Cucumber', bn: 'শসা' },
+  { c: 'Chili (green)', u: 'KG', id: 'green-chili', unit: 'kg', en: 'Green chilli', bn: 'কাঁচা মরিচ' },
+  { c: 'Potatoes (Holland, white)', u: 'KG', id: 'potato-regular', unit: 'kg', en: 'Potato', bn: 'আলু' },
+  { c: 'Fish (live, pangasius)', u: 'KG', id: 'fish-pangas', unit: 'kg', en: 'Pangas', bn: 'পাঙাশ' },
+  { c: 'Fish (live, tilapia)', u: 'KG', id: 'fish-tilapia', unit: 'kg', en: 'Tilapia', bn: 'তেলাপিয়া' },
+  { c: 'Fish (dry, belt 10-12)', u: 'KG', id: 'shutki-chhuri', unit: 'kg', en: 'Chhuri shutki', bn: 'ছুরি শুঁটকি' },
+  { c: 'Meat (chicken, sonali)', u: 'KG', id: 'chicken-sonali', unit: 'kg', en: 'Sonali chicken', bn: 'সোনালী মুরগি' },
+  { c: 'Oil (mustard)', u: 'L', id: 'oil-mustard-pure', unit: 'litre', en: 'Mustard oil', bn: 'সরিষার তেল' },
+  { c: 'Milk (cow, pasteurized)', u: 'L', id: 'milk-liquid-cow', unit: 'litre', en: 'Milk (pasteurised)', bn: 'গরুর দুধ' },
+  { c: 'Milk', u: 'L', id: 'milk-liquid-cow', unit: 'litre', en: 'Milk', bn: 'গরুর দুধ' },
+  { c: 'Bananas (ripe)', u: '1 piece', id: 'fruit-banana-shobri', unit: 'dozen', factor: 12, en: 'Banana', bn: 'কলা' },
+  { c: 'Bananas (green)', u: '1 piece', id: 'veg-kachkola', unit: 'hali', factor: 4, en: 'Green banana (kachkola)', bn: 'কাঁচকলা' },
+  { c: 'Oranges (malta)', u: 'KG', id: 'fruit-malta', unit: 'kg', en: 'Malta', bn: 'মাল্টা' },
+  { c: 'Apples (royal gala)', u: 'KG', id: 'fruit-apple', unit: 'kg', en: 'Apple', bn: 'আপেল' },
+  { c: 'Turmeric (powder, Fresh)', u: 'KG', id: 'spice-turmeric-powder', unit: 'kg', en: 'Turmeric powder (packet)', bn: 'হলুদ গুঁড়া' },
+  { c: 'Beans (mung, large grain)', u: 'KG', id: 'dal-moong-whole', unit: 'kg', en: 'Whole moong', bn: 'আস্ত মুগ' },
+];
+
+function parseCsvLine(line) {
+  const out = [];
+  let cur = '', quoted = false;
+  for (const ch of line) {
+    if (ch === '"') quoted = !quoted;
+    else if (ch === ',' && !quoted) { out.push(cur); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur);
+  return out;
+}
+
+const median = (xs) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+
+async function get(url) {
+  const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  return res;
+}
+
+async function main() {
+  const pkg = await (await get(PACKAGE_API)).json();
+  const resource = pkg.result.resources.find((r) => /food prices/i.test(r.name) && r.url.endsWith('.csv'));
+  if (!resource) throw new Error('WFP price CSV not found in HDX package');
+  const csv = await (await get(resource.url)).text();
+  const [header, , ...rows] = csv.split('\n'); // 2nd line is HXL tags
+  const cols = parseCsvLine(header);
+  const idx = (name) => cols.indexOf(name);
+  const I = { date: idx('date'), market: idx('market'), commodity: idx('commodity'), unit: idx('unit'), type: idx('pricetype'), price: idx('price') };
+  if (Object.values(I).some((i) => i < 0)) throw new Error('WFP CSV columns changed: ' + header);
+
+  const cutoff = new Date(Date.now() - MAX_AGE_DAYS * 86400000).toISOString().slice(0, 10);
+  const byKey = new Map(); // "commodity|unit" → Map(month → prices[])
+  for (const line of rows) {
+    if (!line.trim()) continue;
+    const r = parseCsvLine(line);
+    if (r[I.type] !== 'Retail' || r[I.date] < cutoff) continue;
+    const key = `${r[I.commodity]}|${r[I.unit]}`;
+    const price = Number(r[I.price]);
+    if (!(price > 0)) continue;
+    const month = r[I.date].slice(0, 7);
+    if (!byKey.has(key)) byKey.set(key, new Map());
+    const months = byKey.get(key);
+    if (!months.has(month)) months.set(month, { prices: [], markets: new Set() });
+    months.get(month).prices.push(price);
+    months.get(month).markets.add(r[I.market]);
+  }
+
+  const items = [];
+  const seen = new Set();
+  for (const m of WFP_MAP) {
+    if (seen.has(m.id)) continue;
+    const months = byKey.get(`${m.c}|${m.u}`);
+    if (!months?.size) continue;
+    const latest = [...months.keys()].sort().pop();
+    const { prices, markets } = months.get(latest);
+    const f = m.factor ?? 1;
+    seen.add(m.id);
+    items.push({
+      priceId: m.id,
+      nameEn: m.en,
+      nameBn: m.bn,
+      unit: m.unit,
+      priceMedian: Math.round(median(prices) * f),
+      priceMin: Math.round(Math.min(...prices) * f),
+      priceMax: Math.round(Math.max(...prices) * f),
+      month: latest,
+      markets: markets.size,
+      wfpCommodity: m.c,
+    });
+  }
+  if (items.length < 8) throw new Error(`Only ${items.length} WFP items matched — refusing to overwrite`);
+
+  const out = {
+    source: 'WFP',
+    sourceName: 'WFP market monitoring — national median retail price (HDX open data)',
+    sourceNameBn: 'বিশ্ব খাদ্য কর্মসূচি (WFP) বাজার পর্যবেক্ষণ — জাতীয় মধ্যম খুচরা দর',
+    sourceUrl: 'https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh',
+    license: 'CC BY-IGO',
+    fetchedAt: new Date().toISOString(),
+    items: items.sort((a, b) => a.priceId.localeCompare(b.priceId)),
+  };
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  // Keep the old timestamp when nothing changed, so scheduled runs don't create empty commits.
+  const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
+  if (prev && JSON.stringify({ ...out, fetchedAt: prev.fetchedAt }) === JSON.stringify(prev)) {
+    console.log('WFP prices unchanged since the last run.');
+    return;
+  }
+  fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
+  console.log(`WFP: ${items.length} items (${items.map((i) => `${i.priceId} ${i.month}`).join(', ')})`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(`WFP price fetch failed: ${err.message}`);
+    process.exit(1);
+  });
+}

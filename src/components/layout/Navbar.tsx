@@ -4,48 +4,32 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
-import { 
-  Home, 
-  CalendarDays, 
-  BookOpen, 
-  Scale, 
-  ShoppingBag, 
-  PieChart, 
-  Bot, 
-  Heart, 
-  HelpCircle,
-  Globe,
-  UtensilsCrossed,
-  MoreHorizontal,
-  X,
-  Database
-} from 'lucide-react';
+import { Home, CalendarDays, BookOpen, Scale, Heart, Globe, UtensilsCrossed, MoreHorizontal, X, Database, Tag, ShoppingBasket } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
   const { lang, setLang, t } = useLanguage();
   const [moreOpen, setMoreOpen] = useState(false);
 
+  const bn = lang === 'bn';
   const navItems = [
     { href: '/', label: t('home'), icon: Home },
-    { href: '/what-to-cook', label: t('whatToCook'), icon: UtensilsCrossed },
-    { href: '/planner', label: t('myWeek'), icon: CalendarDays },
-    { href: '/budget', label: t('budgetPlanner'), icon: PieChart },
+    { href: '/prices', label: bn ? 'আজকের বাজারদর' : "Today's prices", icon: Tag },
+    { href: '/recipes', label: bn ? 'কী রান্না করবেন' : 'What to cook', icon: UtensilsCrossed },
+    { href: '/plan', label: bn ? 'খাবার ও বাজার পরিকল্পনা' : 'Meal & grocery plan', icon: CalendarDays },
+    { href: '/foods', label: bn ? 'সব খাবার' : 'All foods', icon: ShoppingBasket },
     { href: '/guide', label: t('foodGuide'), icon: BookOpen },
     { href: '/compare', label: t('compareFoods'), icon: Scale },
-    { href: '/grocery', label: t('groceryList'), icon: ShoppingBag },
-    { href: '/help-me-choose', label: t('helpChoose'), icon: HelpCircle },
-    { href: '/assistant', label: t('aiAssistant'), icon: Bot },
     { href: '/favorites', label: t('favorites'), icon: Heart },
-    { href: '/data-health', label: lang === 'bn' ? 'ডাটাবেস স্বাস্থ্য' : 'Data Health', icon: Database },
+    { href: '/data-health', label: bn ? 'তথ্যের উৎস' : 'Data sources', icon: Database },
   ];
 
-  // Primary 4 tabs always visible on mobile
+  // Primary tabs always visible on mobile
   const primaryMobileItems = [
     { href: '/', label: t('home'), icon: Home },
-    { href: '/what-to-cook', label: lang === 'bn' ? 'রান্না' : 'Cook', icon: UtensilsCrossed },
-    { href: '/budget', label: lang === 'bn' ? 'বাজেট' : 'Budget', icon: PieChart },
-    { href: '/planner', label: lang === 'bn' ? 'প্ল্যান' : 'Plan', icon: CalendarDays },
+    { href: '/prices', label: bn ? 'বাজারদর' : 'Prices', icon: Tag },
+    { href: '/recipes', label: bn ? 'রান্না' : 'Cook', icon: UtensilsCrossed },
+    { href: '/plan', label: bn ? 'পরিকল্পনা' : 'Plan', icon: CalendarDays },
   ];
 
   // Extra items shown in "More" drawer
@@ -106,7 +90,7 @@ export const Navbar: React.FC = () => {
         <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = pathname === item.href;
+            const isActive = item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
             return (
               <Link
                 key={item.href}
@@ -164,7 +148,7 @@ export const Navbar: React.FC = () => {
         <div className="flex items-stretch h-16">
           {primaryMobileItems.map((item) => {
             const Icon = item.icon;
-            const isActive = pathname === item.href;
+            const isActive = item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
             return (
               <Link
                 key={item.href}
@@ -220,7 +204,7 @@ export const Navbar: React.FC = () => {
             <div className="grid grid-cols-3 gap-2">
               {extraMobileItems.map((item) => {
                 const Icon = item.icon;
-                const isActive = pathname === item.href;
+                const isActive = item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
                 return (
                   <Link
                     key={item.href}
