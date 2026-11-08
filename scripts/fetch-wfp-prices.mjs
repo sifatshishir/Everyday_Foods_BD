@@ -49,6 +49,8 @@ export const WFP_MAP = [
   { c: 'Apples (royal gala)', u: 'KG', id: 'fruit-apple', unit: 'kg', en: 'Apple', bn: 'আপেল' },
   { c: 'Turmeric (powder, Fresh)', u: 'KG', id: 'spice-turmeric-powder', unit: 'kg', en: 'Turmeric powder (packet)', bn: 'হলুদ গুঁড়া' },
   { c: 'Beans (mung, large grain)', u: 'KG', id: 'dal-moong-whole', unit: 'kg', en: 'Whole moong', bn: 'আস্ত মুগ' },
+  { c: 'Onions (imported, China)', u: 'KG', id: 'onion-imported', unit: 'kg', en: 'Onion (imported)', bn: 'আমদানি পেঁয়াজ' },
+  { c: 'Onions (imported, India)', u: 'KG', id: 'onion-imported', unit: 'kg', en: 'Onion (imported)', bn: 'আমদানি পেঁয়াজ' },
 ];
 
 function parseCsvLine(line) {

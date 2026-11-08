@@ -4,7 +4,7 @@
   "sourceNameBn": "বিশ্ব খাদ্য কর্মসূচি (WFP) বাজার পর্যবেক্ষণ — জাতীয় মধ্যম খুচরা দর",
   "sourceUrl": "https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh",
   "license": "CC BY-IGO",
-  "fetchedAt": "2026-11-08T05:21:49.658Z",
+  "fetchedAt": "2026-11-08T15:09:20.142Z",
   "items": [
     {
       "priceId": "bitter-gourd-korola",
@@ -173,6 +173,18 @@
       "month": "2026-05",
       "markets": 3,
       "wfpCommodity": "Oil (mustard)"
+    },
+    {
+      "priceId": "onion-imported",
+      "nameEn": "Onion (imported)",
+      "nameBn": "আমদানি পেঁয়াজ",
+      "unit": "kg",
+      "priceMedian": 68,
+      "priceMin": 29,
+      "priceMax": 70,
+      "month": "2026-07",
+      "markets": 3,
+      "wfpCommodity": "Onions (imported, China)"
     },
     {
       "priceId": "potato-regular",
