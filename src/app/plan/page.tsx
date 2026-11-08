@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, RefreshCw, Share2 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
-import { Card, Chip, ChipRow, Page, PageHeader, Section, Segmented, SourceBadge, Stepper } from '@/components/ui/kit';
+import { Card, Chip, ChipRow, Page, PageHeader, Section, Segmented, SourceBadge, Stepper, btnPrimary, btnSecondary } from '@/components/ui/kit';
 import { OUTLET_LABELS, formatTaka, toBnDigits } from '@/lib/catalog';
 import {
   DEFAULT_PLAN, GroceryLine, MealPlan, PlanInput, PlanStyle, SLOT_LABELS, buildMealPlan, buyQuantity, dayName, peopleCount, planFromQuery, planShareText, planToQuery, todayISO,
@@ -152,15 +152,15 @@ export default function PlanPage() {
             <div className="grid grid-cols-3 gap-2 text-center">
               <div>
                 <div className="text-xs text-slate-500">{bn ? `মোট (${d(input.days)} দিন)` : `Total (${input.days} d)`}</div>
-                <div className="text-xl font-bold tabular-nums sm:text-2xl">{formatTaka(plan.total, lang)}</div>
+                <div className="text-gradient text-xl font-extrabold tabular-nums sm:text-2xl">{formatTaka(plan.total, lang)}</div>
               </div>
               <div>
                 <div className="text-xs text-slate-500">{bn ? 'প্রতিদিন' : 'Per day'}</div>
-                <div className="text-xl font-bold tabular-nums sm:text-2xl">{formatTaka(plan.perDay, lang)}</div>
+                <div className="text-gradient text-xl font-extrabold tabular-nums sm:text-2xl">{formatTaka(plan.perDay, lang)}</div>
               </div>
               <div>
                 <div className="text-xs text-slate-500">{bn ? 'জনপ্রতি দিনে' : 'Per person/day'}</div>
-                <div className="text-xl font-bold tabular-nums sm:text-2xl">{formatTaka(plan.perPersonPerDay, lang)}</div>
+                <div className="text-gradient text-xl font-extrabold tabular-nums sm:text-2xl">{formatTaka(plan.perPersonPerDay, lang)}</div>
               </div>
             </div>
             {input.budget ? (
@@ -194,15 +194,15 @@ export default function PlanPage() {
 
           <div className="grid grid-cols-3 gap-2">
             <button type="button" onClick={() => shareWhatsApp(planShareText(plan, lang, url()))}
-              className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-brand-600 px-3 py-3 text-sm font-medium text-white hover:bg-brand-700">
+              className={`inline-flex items-center justify-center gap-1.5 rounded-2xl px-3 py-3 text-sm font-medium ${btnPrimary}`}>
               <Share2 className="h-4 w-4" /> WhatsApp
             </button>
             <button type="button" onClick={() => shareNative(planShareText(plan, lang, url()))}
-              className="rounded-2xl border border-slate-200 px-3 py-3 text-sm font-medium hover:border-brand-400 dark:border-slate-700">
+              className={`rounded-2xl px-3 py-3 text-sm font-medium ${btnSecondary}`}>
               {bn ? 'অন্যভাবে শেয়ার' : 'Share…'}
             </button>
             <button type="button" onClick={() => copy(url(), 'link')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-slate-200 px-3 py-3 text-sm font-medium hover:border-brand-400 dark:border-slate-700">
+              className={`inline-flex items-center justify-center gap-1.5 rounded-2xl px-3 py-3 text-sm font-medium ${btnSecondary}`}>
               {copied === 'link' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {bn ? 'লিংক' : 'Link'}
             </button>
           </div>
@@ -221,7 +221,7 @@ export default function PlanPage() {
           {view === 'menu' ? (
             <div className="space-y-2">
               {plan.days.map((day) => (
-                <details key={day.index} open={day.index === 0} className="group rounded-2xl border border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-800">
+                <details key={day.index} open={day.index === 0} className="group rounded-2xl border border-slate-200/80 bg-white/90 shadow-sm shadow-slate-900/[0.03] dark:bg-slate-900/70 dark:border-slate-800">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3">
                     <span className="font-medium">
                       {dayName(day.date, lang)}
@@ -289,11 +289,11 @@ export default function PlanPage() {
               })}
               <div className="grid grid-cols-2 gap-2">
                 <button type="button" onClick={() => shareWhatsApp(groceryText(plan, lang, url()))}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-brand-600 px-3 py-3 text-sm font-medium text-white hover:bg-brand-700">
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-2xl px-3 py-3 text-sm font-medium ${btnPrimary}`}>
                   <Share2 className="h-4 w-4" /> {bn ? 'তালিকা WhatsApp-এ' : 'List to WhatsApp'}
                 </button>
                 <button type="button" onClick={() => copy(groceryText(plan, lang, url()), 'list')}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-slate-200 px-3 py-3 text-sm font-medium hover:border-brand-400 dark:border-slate-700">
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-2xl px-3 py-3 text-sm font-medium ${btnSecondary}`}>
                   {copied === 'list' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {bn ? 'তালিকা কপি' : 'Copy list'}
                 </button>
               </div>

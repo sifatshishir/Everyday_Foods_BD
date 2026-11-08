@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { Clock, ExternalLink, Share2 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
-import { Card, Page, PageHeader, Section, SourceBadge, Stepper } from '@/components/ui/kit';
+import { Card, Hero, Page, PageHeader, Section, SourceBadge, Stepper, btnPrimary, btnSecondary } from '@/components/ui/kit';
+import { recipeVisual } from '@/lib/visuals';
 import { formatTaka, getItemPrice, toBnDigits } from '@/lib/catalog';
 import { amountLabel, getRecipe, ingredientCandidates, ingredientLabel, recipeCost, webSearchLink } from '@/lib/recipes';
 import { tcbReport } from '@/lib/prices';
@@ -131,17 +132,15 @@ export default function RecipeDetailPage({ params }: { params: { id: string } })
 
   return (
     <Page>
-      <PageHeader
-        back={{ href: '/recipes', label: bn ? 'রেসিপি' : 'Recipes' }}
-        title={name}
-        subtitle={
-          <span className="inline-flex flex-wrap items-center gap-x-3">
-            <span className="inline-flex items-center gap-1"><Clock className="h-4 w-4" />{bn ? `${d(recipe.timeMin)} মিনিট` : `${recipe.timeMin} min`}</span>
-            <span>{bn ? DIFF[recipe.difficulty].bn : DIFF[recipe.difficulty].en}</span>
-            <span>{bn ? recipe.nameEn : recipe.nameBn}</span>
-          </span>
-        }
-      />
+      <Link href="/recipes" className="text-sm text-slate-500 hover:text-brand-700 dark:text-slate-400">← {bn ? 'রেসিপি' : 'Recipes'}</Link>
+      <Hero {...recipeVisual(recipe.type)}>
+        <h1 className="text-2xl font-extrabold leading-tight sm:text-3xl">{name}</h1>
+        <p className="text-sm text-white/90">{bn ? recipe.nameEn : recipe.nameBn}</p>
+        <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-medium">
+          <span className="inline-flex items-center gap-1 rounded-full bg-black/20 px-2.5 py-1 backdrop-blur"><Clock className="h-3.5 w-3.5" />{bn ? `${d(recipe.timeMin)} মিনিট` : `${recipe.timeMin} min`}</span>
+          <span className="rounded-full bg-black/20 px-2.5 py-1 backdrop-blur">{bn ? DIFF[recipe.difficulty].bn : DIFF[recipe.difficulty].en}</span>
+        </div>
+      </Hero>
 
       <Card className="space-y-3">
         <Stepper label={bn ? 'কতজনের জন্য' : 'Servings'} value={servings} onChange={setServings} min={1} max={30} format={d} />
@@ -191,7 +190,7 @@ export default function RecipeDetailPage({ params }: { params: { id: string } })
         <ol className="space-y-3">
           {steps.map((s, i) => (
             <li key={i} className="flex gap-3">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-50 text-sm font-semibold text-brand-800">{d(i + 1)}</span>
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-gradient text-sm font-semibold text-white shadow-sm">{d(i + 1)}</span>
               <p className="pt-0.5 leading-relaxed">{s}</p>
             </li>
           ))}
@@ -216,10 +215,10 @@ export default function RecipeDetailPage({ params }: { params: { id: string } })
       </Section>
 
       <div className="grid grid-cols-2 gap-3">
-        <button type="button" onClick={share} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-600 px-4 py-3 font-medium text-white hover:bg-brand-700">
+        <button type="button" onClick={share} className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 font-medium ${btnPrimary}`}>
           <Share2 className="h-4 w-4" /> {bn ? 'শেয়ার করুন' : 'Share'}
         </button>
-        <button type="button" onClick={copy} className="rounded-2xl border border-slate-200 px-4 py-3 font-medium hover:border-brand-400 dark:border-slate-700">
+        <button type="button" onClick={copy} className={`rounded-2xl px-4 py-3 font-medium ${btnSecondary}`}>
           {copied ? (bn ? 'কপি হয়েছে ✓' : 'Copied ✓') : bn ? 'বাজারের তালিকা কপি' : 'Copy shopping list'}
         </button>
       </div>

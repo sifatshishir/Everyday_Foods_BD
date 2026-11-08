@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
-import { Card, Chip, ChipRow, Empty, Page, PageHeader, SearchBox, SourceBadge } from '@/components/ui/kit';
+import { Card, Chip, ChipRow, Empty, Page, PageHeader, SearchBox, SourceBadge, Tile } from '@/components/ui/kit';
+import { categoryVisual, itemVisual } from '@/lib/visuals';
 import {
   CatalogItem, OUTLET_LABELS, categories, getItemPrice, isInSeason, searchFoods, shoppableItems, subcategories, toBnDigits, UNIT_LABELS,
 } from '@/lib/catalog';
@@ -59,8 +60,8 @@ export default function FoodsPage() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {categories.filter((c) => counts[c.id]).map((c) => (
             <button key={c.id} type="button" onClick={() => setCat(c.id)}
-              className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 text-left hover:border-brand-400 dark:bg-slate-900 dark:border-slate-800">
-              <span className="text-2xl" aria-hidden>{c.emoji}</span>
+              className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-3 text-left shadow-sm shadow-slate-900/[0.03] transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md dark:bg-slate-900/70 dark:border-slate-800">
+              <Tile emoji={c.emoji} gradient={categoryVisual(c.id).gradient} size="sm" />
               <span className="min-w-0">
                 <span className="block font-medium leading-tight">{bn ? c.bn : c.en}</span>
                 <span className="text-xs text-slate-500">{n(counts[c.id])}{bn ? 'টি' : ' items'}</span>
@@ -107,12 +108,15 @@ function FoodRow({ item, lang }: { item: CatalogItem; lang: 'bn' | 'en' }) {
     .join(' · ');
   return (
     <Link href={`/foods/${item.id}`} className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50">
+      <div className="flex min-w-0 items-center gap-3">
+      <Tile {...itemVisual(item)} size="sm" />
       <div className="min-w-0">
         <div className="font-medium truncate">{bn ? item.nameBn : item.nameEn}</div>
         <div className="text-xs text-slate-500 truncate">
           {bn ? item.nameEn : item.nameBn} · {where}
           {!isInSeason(item) && <span className="text-amber-700">{bn ? ' · মৌসুম নয়' : ' · off season'}</span>}
         </div>
+      </div>
       </div>
       {p && unit && (
         <div className="flex shrink-0 items-center gap-1.5">

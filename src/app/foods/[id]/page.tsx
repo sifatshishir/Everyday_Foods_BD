@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
-import { Card, Empty, Page, PageHeader, Section, SourceBadge } from '@/components/ui/kit';
+import { Card, Empty, Hero, Page, PageHeader, Section, SourceBadge } from '@/components/ui/kit';
+import { itemVisual } from '@/lib/visuals';
 import {
   OUTLET_LABELS, getCatalogItem, getCategory, getItemPrice, isInSeason, subcategories, toBnDigits, UNIT_LABELS,
 } from '@/lib/catalog';
@@ -50,16 +51,17 @@ export default function FoodDetailPage({ params }: { params: { id: string } }) {
 
   return (
     <Page>
-      <PageHeader
-        back={{ href: `/foods?c=${item.category}`, label: cat ? (bn ? cat.bn : cat.en) : bn ? 'সব খাবার' : 'All foods' }}
-        title={bn ? item.nameBn : item.nameEn}
-        subtitle={
-          <>
-            {bn ? item.nameEn : item.nameBn} · {bn ? subcategories[item.subcategory]?.bn : subcategories[item.subcategory]?.en}
-            {item.regions.length > 0 && <> · {bn ? 'অঞ্চল: ' : 'Region: '}{item.regions.join(', ')}</>}
-          </>
-        }
-      />
+      <Link href={`/foods?c=${item.category}`} className="text-sm text-slate-500 hover:text-brand-700 dark:text-slate-400">
+        ← {cat ? (bn ? cat.bn : cat.en) : bn ? 'সব খাবার' : 'All foods'}
+      </Link>
+      <Hero {...itemVisual(item)}>
+        <div className="text-xs font-semibold uppercase tracking-wide text-white/85">{bn ? subcategories[item.subcategory]?.bn : subcategories[item.subcategory]?.en}</div>
+        <h1 className="text-2xl font-extrabold leading-tight sm:text-3xl">{bn ? item.nameBn : item.nameEn}</h1>
+        <p className="text-sm text-white/90">
+          {bn ? item.nameEn : item.nameBn}
+          {item.regions.length > 0 && <> · {bn ? 'অঞ্চল: ' : 'Region: '}{item.regions.join(', ')}</>}
+        </p>
+      </Hero>
 
       <Card className="space-y-2">
         <div className="text-sm text-slate-500">{bn ? 'দাম' : 'Price'}</div>

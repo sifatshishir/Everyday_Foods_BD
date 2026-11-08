@@ -105,9 +105,14 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   }, []);
 
+  // Keep <html lang> in sync so screen readers and browsers know which language is shown.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const setLang = (newLang: Language) => {
     setLangState(newLang);
-    localStorage.setItem('ef_lang', newLang);
+    try { localStorage.setItem('ef_lang', newLang); } catch { /* private mode */ }
   };
 
   const t = (key: string): string => {

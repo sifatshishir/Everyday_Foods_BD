@@ -1,0 +1,62 @@
+/**
+ * Colour + emoji for each food category and recipe type, used as the "picture" for
+ * foods and dishes until licensed photos are added. Full class names are written out
+ * so Tailwind keeps them (this folder is in tailwind.config content).
+ */
+
+export interface Visual { emoji: string; gradient: string }
+
+export const CATEGORY_VISUALS: Record<string, Visual> = {
+  rice_grains: { emoji: '🌾', gradient: 'from-amber-400 via-yellow-500 to-orange-500' },
+  pulses: { emoji: '🫘', gradient: 'from-orange-400 via-amber-500 to-yellow-600' },
+  vegetables: { emoji: '🥦', gradient: 'from-lime-400 via-green-500 to-emerald-600' },
+  leafy_greens: { emoji: '🥬', gradient: 'from-green-400 via-emerald-500 to-teal-600' },
+  roots_tubers: { emoji: '🥔', gradient: 'from-amber-500 via-orange-500 to-stone-600' },
+  fish: { emoji: '🐟', gradient: 'from-sky-400 via-cyan-500 to-blue-600' },
+  dry_fish: { emoji: '🐠', gradient: 'from-orange-300 via-amber-500 to-yellow-700' },
+  meat: { emoji: '🥩', gradient: 'from-rose-400 via-red-500 to-red-700' },
+  poultry: { emoji: '🍗', gradient: 'from-orange-400 via-amber-500 to-red-500' },
+  eggs: { emoji: '🥚', gradient: 'from-yellow-300 via-amber-400 to-orange-400' },
+  dairy: { emoji: '🥛', gradient: 'from-sky-300 via-indigo-400 to-violet-500' },
+  fruits: { emoji: '🥭', gradient: 'from-yellow-400 via-orange-500 to-rose-500' },
+  nuts_seeds: { emoji: '🥜', gradient: 'from-amber-500 via-orange-600 to-amber-800' },
+  spices: { emoji: '🌶️', gradient: 'from-red-500 via-orange-500 to-amber-500' },
+  oils_fats: { emoji: '🫒', gradient: 'from-yellow-400 via-lime-500 to-green-600' },
+  sweeteners: { emoji: '🍯', gradient: 'from-amber-300 via-orange-400 to-amber-600' },
+  bakery_snacks: { emoji: '🍞', gradient: 'from-amber-400 via-orange-400 to-rose-400' },
+  sweets: { emoji: '🍮', gradient: 'from-pink-400 via-rose-500 to-fuchsia-600' },
+  beverages: { emoji: '🍵', gradient: 'from-emerald-400 via-teal-500 to-cyan-600' },
+  packaged: { emoji: '🥫', gradient: 'from-slate-400 via-slate-500 to-indigo-500' },
+  baby_food: { emoji: '🍼', gradient: 'from-pink-300 via-sky-400 to-indigo-400' },
+  prepared: { emoji: '🍛', gradient: 'from-orange-400 via-red-500 to-rose-600' },
+};
+
+export const RECIPE_VISUALS: Record<string, Visual> = {
+  veg: { emoji: '🥘', gradient: 'from-lime-400 via-green-500 to-emerald-600' },
+  egg: { emoji: '🍳', gradient: 'from-yellow-300 via-amber-400 to-orange-500' },
+  fish: { emoji: '🐟', gradient: 'from-sky-400 via-cyan-500 to-blue-600' },
+  chicken: { emoji: '🍗', gradient: 'from-orange-400 via-amber-500 to-red-500' },
+  meat: { emoji: '🍖', gradient: 'from-rose-400 via-red-500 to-red-700' },
+  sweet: { emoji: '🍮', gradient: 'from-pink-400 via-rose-500 to-fuchsia-600' },
+  drink: { emoji: '🍵', gradient: 'from-emerald-400 via-teal-500 to-cyan-600' },
+};
+
+const FALLBACK: Visual = { emoji: '🍽️', gradient: 'from-emerald-400 via-teal-500 to-cyan-600' };
+
+/** Specific emoji for well-known items, so a potato looks like a potato and not a generic root. */
+const ITEM_EMOJI: Record<string, string> = {
+  potato: '🥔', 'sweet-potato': '🍠', tomato: '🍅', brinjal: '🍆', onion: '🧅', garlic: '🧄', ginger: '🫚', carrot: '🥕',
+  cucumber: '🥒', 'green-chili': '🌶️', 'chili-dry': '🌶️', corn: '🌽', cabbage: '🥬', cauliflower: '🥦', mushroom: '🍄',
+  egg: '🥚', 'egg-duck': '🥚', 'egg-deshi': '🥚', chingri: '🦐', 'golda-chingri': '🦐', 'bagda-chingri': '🦐', crab: '🦀',
+  banana: '🍌', mango: '🥭', pineapple: '🍍', watermelon: '🍉', apple: '🍎', orange: '🍊', lemon: '🍋', grapes: '🍇',
+  coconut: '🥥', jackfruit: '🍈', papaya: '🍈', guava: '🍐', 'rice-fine': '🍚', 'rice-coarse': '🍚', muri: '🍿',
+  milk: '🥛', ghee: '🧈', butter: '🧈', honey: '🍯', sugar: '🧂', salt: '🧂', tea: '🍵', 'bread-sliced': '🍞',
+  peanut: '🥜', 'chicken-broiler': '🍗', 'chicken-sonali': '🍗', 'chicken-deshi': '🍗', beef: '🥩', mutton: '🥩', duck: '🦆',
+};
+
+export const categoryVisual = (category: string): Visual => CATEGORY_VISUALS[category] ?? FALLBACK;
+export const itemVisual = (item: { id: string; category: string }): Visual => {
+  const v = categoryVisual(item.category);
+  return ITEM_EMOJI[item.id] ? { ...v, emoji: ITEM_EMOJI[item.id] } : v;
+};
+export const recipeVisual = (type: string): Visual => RECIPE_VISUALS[type] ?? FALLBACK;

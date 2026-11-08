@@ -10,12 +10,65 @@
 }
 
 body {
-  color: #0f172a;
-  background-color: #faf8f5;
   font-family: var(--font-inter), var(--font-hind), sans-serif;
   /* Prevent horizontal scroll on mobile */
   overflow-x: hidden;
 }
+
+/* Soft gradient backdrop — green & warm in light mode, deep slate with an emerald glow in dark mode. */
+.app-backdrop {
+  background-color: #f7faf7;
+  background-image:
+    radial-gradient(60rem 30rem at 100% -10%, rgba(16, 185, 129, 0.12), transparent 60%),
+    radial-gradient(40rem 24rem at -10% 10%, rgba(251, 191, 36, 0.10), transparent 60%),
+    linear-gradient(180deg, #f7faf7 0%, #f3f6f4 100%);
+  background-attachment: fixed;
+}
+.dark .app-backdrop {
+  background-color: #070b14;
+  background-image:
+    radial-gradient(60rem 30rem at 100% -10%, rgba(16, 185, 129, 0.16), transparent 60%),
+    radial-gradient(40rem 24rem at -10% 10%, rgba(99, 102, 241, 0.12), transparent 60%),
+    linear-gradient(180deg, #070b14 0%, #0b1220 100%);
+}
+
+/* Brand gradient helpers */
+.text-gradient {
+  background-image: linear-gradient(90deg, #15803d, #10b981 55%, #0d9488);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .text-gradient {
+  background-image: linear-gradient(90deg, #4ade80, #34d399 55%, #2dd4bf);
+}
+.bg-brand-gradient {
+  background-image: linear-gradient(135deg, #16a34a 0%, #10b981 55%, #0d9488 100%);
+}
+
+/*
+ * Dark-mode fallbacks for light-only utility classes.
+ * :where() keeps specificity equal to the plain utility, so any explicit `dark:` class still wins.
+ */
+.dark :where(.bg-white) { background-color: rgb(15 23 42 / 0.85); }
+.dark :where(.bg-slate-50) { background-color: rgb(30 41 59 / 0.6); }
+.dark :where(.bg-slate-100) { background-color: rgb(30 41 59); }
+.dark :where(.border-slate-100, .border-slate-200, .border-slate-200\/80, .border-slate-300) { border-color: rgb(51 65 85 / 0.7); }
+.dark :where(.divide-slate-100) > :not([hidden]) ~ :not([hidden]) { border-color: rgb(51 65 85 / 0.6); }
+.dark :where(.text-slate-900, .text-slate-800) { color: rgb(241 245 249); }
+.dark :where(.text-slate-700, .text-slate-600) { color: rgb(203 213 225); }
+.dark :where(.text-slate-500) { color: rgb(148 163 184); }
+.dark :where(.bg-brand-50) { background-color: rgb(5 46 22 / 0.55); }
+.dark :where(.text-brand-800, .text-brand-700) { color: rgb(134 239 172); }
+.dark :where(.bg-sky-50) { background-color: rgb(12 74 110 / 0.4); }
+.dark :where(.text-sky-800) { color: rgb(125 211 252); }
+.dark :where(.bg-amber-50) { background-color: rgb(120 53 15 / 0.35); }
+.dark :where(.text-amber-800, .text-amber-700) { color: rgb(252 211 77); }
+.dark :where(.bg-rose-50) { background-color: rgb(136 19 55 / 0.35); }
+.dark :where(.text-rose-800) { color: rgb(253 164 175); }
+.dark :where(.hover\:bg-slate-50:hover) { background-color: rgb(30 41 59 / 0.6); }
+.dark ::-webkit-scrollbar-thumb { background: #334155; }
+.dark select, .dark option { background-color: #0f172a; color: #e2e8f0; }
 
 html {
   overflow-x: hidden;

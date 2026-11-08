@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
+import { ThemeToggle } from '@/context/ThemeContext';
 import { Home, CalendarDays, BookOpen, Scale, Heart, Globe, UtensilsCrossed, MoreHorizontal, X, Database, Tag, ShoppingBasket } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
@@ -40,7 +41,7 @@ export const Navbar: React.FC = () => {
   return (
     <>
       {/* ─── Desktop Sidebar ─────────────────────────────────── */}
-      <aside className="hidden md:flex flex-col w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 min-h-screen fixed left-0 top-0 z-30 shadow-sm">
+      <aside className="hidden md:flex flex-col w-64 bg-white/85 dark:bg-slate-950/80 backdrop-blur-xl border-r border-slate-200 dark:border-slate-800 min-h-screen fixed left-0 top-0 z-30 shadow-sm">
         <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <Link href="/" className="flex items-center space-x-2 group">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
@@ -57,34 +58,33 @@ export const Navbar: React.FC = () => {
           </Link>
         </div>
 
-        {/* Language Switcher */}
-        <div className="px-4 py-3 bg-brand-50/50 dark:bg-slate-800/50 mx-3 my-3 rounded-xl flex items-center justify-between">
-          <span className="text-xs text-slate-600 dark:text-slate-300 font-medium flex items-center gap-1.5">
-            <Globe className="w-3.5 h-3.5 text-brand-600" />
-            Language / ভাষা:
-          </span>
-          <div className="flex bg-white dark:bg-slate-700 p-0.5 rounded-lg border border-slate-200 dark:border-slate-600">
+        {/* Language + theme */}
+        <div className="px-3 py-2.5 bg-brand-50/60 dark:bg-slate-800/60 mx-3 my-3 rounded-xl flex items-center justify-between gap-2">
+          <span className="sr-only">Language / ভাষা</span>
+          <Globe className="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0" aria-hidden />
+          <div className="flex flex-1 bg-white dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
             <button
               onClick={() => setLang('bn')}
-              className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-all ${
+              className={`flex-1 px-2 py-1 text-xs font-semibold rounded-md transition-all ${
                 lang === 'bn'
-                  ? 'bg-brand-600 text-white shadow-xs'
+                  ? 'bg-brand-gradient text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-brand-600'
               }`}
             >
-              বাংলা 🇧🇩
+              বাংলা
             </button>
             <button
               onClick={() => setLang('en')}
-              className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-all ${
+              className={`flex-1 px-2 py-1 text-xs font-semibold rounded-md transition-all ${
                 lang === 'en'
-                  ? 'bg-brand-600 text-white shadow-xs'
+                  ? 'bg-brand-gradient text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-brand-600'
               }`}
             >
-              EN 🇬🇧
+              English
             </button>
           </div>
+          <ThemeToggle />
         </div>
 
         <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
@@ -97,7 +97,7 @@ export const Navbar: React.FC = () => {
                 href={item.href}
                 className={`flex items-center space-x-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all ${
                   isActive
-                    ? 'bg-brand-50 dark:bg-brand-950/50 text-brand-700 dark:text-brand-400 font-semibold shadow-xs border border-brand-200 dark:border-brand-800'
+                    ? 'bg-gradient-to-r from-brand-50 to-emerald-50/40 dark:from-brand-950/70 dark:to-slate-900 text-brand-700 dark:text-brand-300 font-semibold shadow-xs border border-brand-200 dark:border-brand-800'
                     : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -120,7 +120,7 @@ export const Navbar: React.FC = () => {
       </aside>
 
       {/* ─── Mobile Top Header ───────────────────────────────── */}
-      <header className="md:hidden fixed top-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 h-14 flex items-center justify-between shadow-sm">
+      <header className="md:hidden fixed top-0 left-0 right-0 z-40 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 h-14 flex items-center justify-between shadow-sm">
         <Link href="/" className="flex items-center space-x-2">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center text-white font-bold text-base shadow-sm">
             🌾
@@ -134,17 +134,20 @@ export const Navbar: React.FC = () => {
             </span>
           </div>
         </Link>
+        <div className="flex items-center gap-2">
+        <ThemeToggle />
         <button
           onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
           className="px-3 py-1.5 text-xs font-bold bg-brand-50 text-brand-700 dark:bg-slate-800 dark:text-brand-300 rounded-xl border border-brand-200 dark:border-slate-700 flex items-center gap-1.5"
         >
           <Globe className="w-3 h-3" />
-          {lang === 'bn' ? 'EN 🇬🇧' : 'বাংলা 🇧🇩'}
+          {lang === 'bn' ? 'English' : 'বাংলা'}
         </button>
+        </div>
       </header>
 
       {/* ─── Mobile Bottom Navigation Bar ───────────────────── */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/97 dark:bg-slate-900/97 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 shadow-2xl">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 shadow-2xl">
         <div className="flex items-stretch h-16">
           {primaryMobileItems.map((item) => {
             const Icon = item.icon;

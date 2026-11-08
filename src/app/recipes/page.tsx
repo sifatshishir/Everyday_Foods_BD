@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { Clock, ExternalLink, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
-import { Chip, ChipRow, Empty, Page, PageHeader, SearchBox, Segmented } from '@/components/ui/kit';
+import { Chip, ChipRow, Empty, Page, PageHeader, SearchBox, Segmented, Tile } from '@/components/ui/kit';
+import { recipeVisual } from '@/lib/visuals';
 import { CatalogItem, formatTaka, getCatalogItem, searchFoods, toBnDigits } from '@/lib/catalog';
 import { Recipe, RecipeMatch, ingredientLabel, recipeCost, recipesForIngredients, searchRecipes, webSearchLink } from '@/lib/recipes';
 
@@ -97,7 +98,7 @@ export default function RecipesPage() {
                 const f = getCatalogItem(id)!;
                 return (
                   <button key={id} type="button" onClick={() => remove(id)}
-                    className="inline-flex items-center gap-1 rounded-full bg-brand-600 px-3 py-1.5 text-sm text-white">
+                    className="inline-flex items-center gap-1 rounded-full bg-brand-gradient px-3 py-1.5 text-sm text-white shadow-sm">
                     {bn ? f.nameBn : f.nameEn} <X className="h-3.5 w-3.5" aria-label={bn ? 'সরান' : 'remove'} />
                   </button>
                 );
@@ -151,9 +152,10 @@ function RecipeCard({ m, picked, lang, showKind }: { m: RecipeMatch; picked: str
   const use = picked.length ? `?use=${picked.join(',')}` : '';
   return (
     <Link href={`/recipes/${r.id}${use}`}
-      className="block rounded-2xl border border-slate-200 bg-white p-4 hover:border-brand-400 dark:bg-slate-900 dark:border-slate-800">
+      className="block rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm shadow-slate-900/[0.03] transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md dark:bg-slate-900/70 dark:border-slate-800">
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
+        <Tile {...recipeVisual(r.type)} size="md" />
+        <div className="min-w-0 flex-1">
           <div className="font-semibold leading-snug">{bn ? r.nameBn : r.nameEn}</div>
           <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
             <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{bn ? `${toBnDigits(r.timeMin)} মিনিট` : `${r.timeMin} min`}</span>

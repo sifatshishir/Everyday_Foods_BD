@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { ArrowDownRight, ArrowUpRight, CalendarDays, ShoppingBasket, Tag, UtensilsCrossed } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
-import { Card, Page } from '@/components/ui/kit';
+import { Card, Page, Tile } from '@/components/ui/kit';
+import { itemVisual } from '@/lib/visuals';
 import { tcbReport } from '@/lib/prices';
 import { getCatalogItem, shoppableItems, toBnDigits, UNIT_LABELS } from '@/lib/catalog';
 import { recipes } from '@/lib/recipes';
@@ -19,19 +20,28 @@ export default function HomePage() {
   const staples = STAPLES.map((id) => tcbReport.items.find((i) => i.foodId === id)).filter((x): x is (typeof tcbReport.items)[number] => !!x);
 
   const tiles = [
-    { href: '/prices', icon: Tag, title: bn ? 'আজকের বাজারদর' : "Today's prices", text: bn ? `${d(tcbReport.items.length)}টি পণ্যের সরকারি দর, প্রতিদিন হালনাগাদ` : `${tcbReport.items.length} official prices, updated daily` },
-    { href: '/recipes', icon: UtensilsCrossed, title: bn ? 'কী রান্না করবেন' : 'What to cook', text: bn ? `ঘরে যা আছে তা দিয়ে ${d(recipes.length)}টি রেসিপি থেকে` : `From ${recipes.length} recipes, using what you have` },
-    { href: '/plan', icon: CalendarDays, title: bn ? 'খাবার ও বাজার পরিকল্পনা' : 'Meal & grocery plan', text: bn ? 'একা বা পরিবার — সপ্তাহ/মাসের মেনু ও খরচ' : 'Single or family — weekly/monthly menu and cost' },
-    { href: '/foods', icon: ShoppingBasket, title: bn ? 'সব খাবার' : 'All foods', text: bn ? `${d(shoppableItems.length)}টি খাবার — পুষ্টি ও কোথায় পাবেন` : `${shoppableItems.length} foods — nutrition and where to buy` },
+    { href: '/prices', icon: Tag, grad: 'from-emerald-400 to-green-600', title: bn ? 'আজকের বাজারদর' : "Today's prices", text: bn ? `${d(tcbReport.items.length)}টি পণ্যের সরকারি দর, প্রতিদিন হালনাগাদ` : `${tcbReport.items.length} official prices, updated daily` },
+    { href: '/recipes', icon: UtensilsCrossed, grad: 'from-orange-400 to-rose-500', title: bn ? 'কী রান্না করবেন' : 'What to cook', text: bn ? `ঘরে যা আছে তা দিয়ে ${d(recipes.length)}টি রেসিপি থেকে` : `From ${recipes.length} recipes, using what you have` },
+    { href: '/plan', icon: CalendarDays, grad: 'from-sky-400 to-indigo-500', title: bn ? 'খাবার ও বাজার পরিকল্পনা' : 'Meal & grocery plan', text: bn ? 'একা বা পরিবার — সপ্তাহ/মাসের মেনু ও খরচ' : 'Single or family — weekly/monthly menu and cost' },
+    { href: '/foods', icon: ShoppingBasket, grad: 'from-amber-400 to-orange-500', title: bn ? 'সব খাবার' : 'All foods', text: bn ? `${d(shoppableItems.length)}টি খাবার — পুষ্টি ও কোথায় পাবেন` : `${shoppableItems.length} foods — nutrition and where to buy` },
   ];
 
   return (
     <Page>
-      <header className="space-y-2 pt-2">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{bn ? 'প্রতিদিনের খাবার, আজকের দামে' : "Everyday food, at today's prices"}</h1>
-        <p className="text-slate-600 dark:text-slate-400">
-          {bn ? 'কী রান্না করবেন, কত খরচ হবে আর কোথায় কিনবেন — সরকারি বাজারদর ও বাংলাদেশি খাদ্য তালিকা থেকে।' : 'What to cook, what it costs and where to buy — from official market prices and the Bangladesh food table.'}
-        </p>
+      <header className="relative overflow-hidden rounded-3xl bg-brand-gradient p-6 text-white shadow-xl shadow-emerald-700/20 sm:p-8">
+        <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amber-300/30 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-teal-300/30 blur-3xl" />
+        <span aria-hidden className="pointer-events-none absolute -bottom-4 right-3 select-none text-7xl opacity-90 drop-shadow-lg sm:text-8xl">🍛</span>
+        <div className="relative max-w-[78%] space-y-2">
+          <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{bn ? 'প্রতিদিনের খাবার, আজকের দামে' : "Everyday food, at today's prices"}</h1>
+          <p className="text-sm text-white/90 sm:text-base">
+            {bn ? 'কী রান্না করবেন, কত খরচ হবে আর কোথায় কিনবেন — সরকারি বাজারদর ও বাংলাদেশি খাদ্য তালিকা থেকে।' : 'What to cook, what it costs and where to buy — from official market prices and the Bangladesh food table.'}
+          </p>
+          <div className="flex flex-wrap gap-2 pt-2">
+            <Link href="/recipes" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-emerald-700 shadow-sm hover:bg-emerald-50 dark:bg-white dark:text-emerald-700">{bn ? 'আজ কী রান্না করবেন?' : 'What to cook today?'}</Link>
+            <Link href="/plan" className="rounded-xl bg-white/15 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/40 backdrop-blur hover:bg-white/25">{bn ? 'সপ্তাহের পরিকল্পনা' : 'Plan the week'}</Link>
+          </div>
+        </div>
       </header>
 
       <Card className="p-0">
@@ -69,9 +79,9 @@ export default function HomePage() {
       </Card>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        {tiles.map(({ href, icon: Icon, title, text }) => (
-          <Link key={href} href={href} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 hover:border-brand-400 dark:bg-slate-900 dark:border-slate-800">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-950/40"><Icon className="h-5 w-5" /></span>
+        {tiles.map(({ href, icon: Icon, title, text, grad }) => (
+          <Link key={href} href={href} className="group flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm shadow-slate-900/[0.03] transition hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md dark:bg-slate-900/70 dark:border-slate-800">
+            <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${grad} text-white shadow-md transition group-hover:scale-105`}><Icon className="h-5 w-5" /></span>
             <span>
               <span className="block font-semibold">{title}</span>
               <span className="text-sm text-slate-600 dark:text-slate-400">{text}</span>
@@ -84,7 +94,8 @@ export default function HomePage() {
         <h2 className="font-semibold">{bn ? 'ঘরে কী আছে?' : 'What do you have at home?'}</h2>
         <div className="flex flex-wrap gap-2">
           {PANTRY.map((id) => getCatalogItem(id)).filter(Boolean).map((f) => (
-            <Link key={f!.id} href={`/recipes?i=${f!.id}`} className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm hover:border-brand-400 dark:bg-slate-900 dark:border-slate-700">
+            <Link key={f!.id} href={`/recipes?i=${f!.id}`} className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 py-1 pl-1 pr-3 text-sm shadow-sm hover:border-brand-400 dark:bg-slate-900/70 dark:border-slate-700">
+              <Tile {...itemVisual(f!)} size="sm" className="!h-7 !w-7 !rounded-full !text-sm" />
               {bn ? f!.nameBn : f!.nameEn}
             </Link>
           ))}
@@ -99,7 +110,7 @@ export default function HomePage() {
             { q: 'a=2&c=2&e=0&d=7&m=balanced', bn: '৪ জনের পরিবার, সপ্তাহ', en: 'Family of 4, week' },
             { q: 'a=2&c=2&e=1&d=30&m=balanced', bn: '৫ জন, পুরো মাস', en: '5 people, month' },
           ].map((p) => (
-            <Link key={p.q} href={`/plan?${p.q}`} className="rounded-2xl border border-slate-200 bg-white px-2 py-3 hover:border-brand-400 dark:bg-slate-900 dark:border-slate-800">
+            <Link key={p.q} href={`/plan?${p.q}`} className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-emerald-50/70 px-2 py-3 font-medium shadow-sm transition hover:-translate-y-0.5 hover:border-brand-400 dark:from-slate-900 dark:to-emerald-950/40 dark:border-slate-800">
               {bn ? p.bn : p.en}
             </Link>
           ))}
