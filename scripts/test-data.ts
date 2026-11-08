@@ -4,6 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { shoppableItems, searchFoods, getItemPrice, getCatalogItem, setPriceContext, getOfficialPrice } from '@/lib/catalog';
+import researchedJson from '@/data/prices/researched.json';
 import { recipes, recipesForIngredients, searchRecipes, recipeCost } from '@/lib/recipes';
 import { DEFAULT_PLAN, buildMealPlan, planFromQuery, planToQuery } from '@/lib/mealPlan';
 
@@ -203,6 +204,19 @@ test('division localises WFP and TCB staples, own price wins, reset restores', (
   assert.equal(getOfficialPrice(pangas)!.avg, rp.avg);
   setPriceContext(null, {});
   assert.equal(getItemPrice(pangas)!.avg, natPangas.avg);
+});
+
+test('researched prices: every id, source and unit is valid, and beats hand estimates', () => {
+  const r = researchedJson as { sources: Record<string, unknown>; items: Record<string, { min: number; max: number; unit: string; src: string }> };
+  for (const [id, v] of Object.entries(r.items)) {
+    assert.ok(getCatalogItem(id), 'unknown catalog id ' + id);
+    assert.ok(r.sources[v.src], 'unknown source for ' + id);
+    assert.ok(['kg', 'litre', 'dozen', 'hali', 'piece', 'bunch'].includes(v.unit), 'bad unit for ' + id);
+    assert.ok(v.min > 0 && v.max >= v.min, 'bad range for ' + id);
+  }
+  const hilsa = getItemPrice(getCatalogItem('hilsa')!)!;
+  assert.equal(hilsa.source, 'estimate');
+  assert.ok(hilsa.sourceUrl, 'hilsa uses the dated report');
 });
 
 if (failures) {

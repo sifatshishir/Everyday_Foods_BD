@@ -81,6 +81,9 @@ export default function FoodDetailPage({ params }: { params: { id: string } }) {
               {price.area && '📍 '}
               {bn ? price.labelBn : price.labelEn}
               {price.base && price.base.avg !== price.avg && (bn ? ` • ঢাকা/জাতীয় দর ৳${n(price.base.avg)}` : ` • Dhaka/national ৳${n(price.base.avg)}`)}
+              {price.sourceUrl && (
+                <> • <a href={price.sourceUrl} target="_blank" rel="noreferrer" className="underline">{bn ? 'উৎস' : 'source'}</a></>
+              )}
             </div>
             {tcb && (
               <div className="grid grid-cols-3 gap-2 pt-2 text-center text-sm">

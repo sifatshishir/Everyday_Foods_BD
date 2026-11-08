@@ -139,7 +139,7 @@ export default function PricesPage() {
                   <div className="truncate font-medium">{bn ? item.nameBn : item.nameEn}</div>
                   <div className="truncate text-xs text-slate-500">
                     {unit ? (bn ? `প্রতি ${unit.bn}` : `per ${unit.en}`) : meta ? (bn ? meta.bn : meta.en) : ''}
-                    {price?.source === 'WFP' && price.date && ` • ${bn ? toBnDigits(price.date) : price.date}`}
+                    {(price?.source === 'WFP' || price?.sourceUrl) && price.date && ` • ${bn ? toBnDigits(price.date) : price.date}`}
                     {price?.area && <span className="ml-1" title={bn ? price.labelBn : price.labelEn}>📍</span>}
                     {price?.base && price.base.avg !== price.avg && (
                       <span className="ml-1 text-slate-400">{bn ? `(ঢাকা/জাতীয় ৳${n(price.base.avg)})` : `(Dhaka/national ৳${n(price.base.avg)})`}</span>

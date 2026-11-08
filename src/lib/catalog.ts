@@ -1,6 +1,7 @@
 import catalogData from '@/data/catalog.json';
 import { PriceService, tcbReport, TcbPriceItem } from '@/lib/prices';
 import regionalData from '@/data/prices/wfp-regional.json';
+import researchedData from '@/data/prices/researched.json';
 import { TextIndex } from '@/lib/search';
 
 export type OutletType =
@@ -82,6 +83,8 @@ export interface ItemPrice {
   area?: string;
   /** The national/Dhaka price before localising or before the user's own price. */
   base?: { avg: number; source: PriceSource };
+  /** Link to the public report a researched estimate was read from. */
+  sourceUrl?: string;
   /** true when no price exists for this food and we use the median of similar foods. */
   fromSimilar: boolean;
   date: string;
@@ -139,8 +142,30 @@ const similarMedians = (() => {
  * With `allowSimilar`, a food with no price of its own gets the median per-kg price
  * of officially priced foods of the same kind (clearly marked as such).
  */
+interface ResearchedSource { name: string; nameBn: string; date: string; url: string }
+const researched = researchedData as unknown as {
+  sources: Record<string, ResearchedSource>;
+  items: Record<string, { min: number; max: number; unit: string; src: string; note?: string }>;
+};
+
+/** A price read by hand from a dated newspaper market report (see researched.json). */
+function researchedPrice(item: CatalogItem): ItemPrice | null {
+  const r = researched.items[item.id];
+  const src = r && researched.sources[r.src];
+  if (!r || !src) return null;
+  const note = r.note ? ` — ${r.note}` : '';
+  return {
+    min: r.min, max: r.max, avg: Math.round((r.min + r.max) / 2), unit: r.unit, source: 'estimate', fromSimilar: false,
+    date: src.date, sourceUrl: src.url,
+    labelEn: `Estimate from ${src.name}, ${src.date}${note}`,
+    labelBn: `${src.nameBn} থেকে আনুমানিক, ${toBnDigits(src.date)}${note}`,
+  };
+}
+
 function basePrice(item: CatalogItem, allowSimilar: boolean): ItemPrice | null {
-  const direct = directPrice(item);
+  // Official daily/monthly prices first; a dated, sourced report beats an undated hand estimate.
+  const official = directPrice(item);
+  const direct = official && official.source !== 'estimate' ? official : researchedPrice(item) ?? official;
   if (direct || !allowSimilar || item.isBranded || ['spices', 'packaged', 'sweets', 'baby_food', 'beverages', 'bakery_snacks'].includes(item.category)) return direct;
   // Same subcategory first (e.g. other gourds). Whole-category medians only where
   // prices are similar enough (vegetables, greens…) — never for fish or meat.
