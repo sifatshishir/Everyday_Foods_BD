@@ -8,15 +8,15 @@ import { Analytics } from "@vercel/analytics/next"
 export const metadata: Metadata = {
   title: 'Everyday Food BD — আজকের বাজারদর, রেসিপি ও খাবার পরিকল্পনা',
   description: "Daily official Bangladeshi market prices, recipes from what you have at home, and family meal & grocery plans costed at today's prices.",
-  metadataBase: new URL('https://everydayfoodbd.vercel.app'),
+  metadataBase: new URL('https://everyday-foods-bd.vercel.app'),
   openGraph: {
     title: 'Everyday Food BD — আজকের বাজারদরে খাবার ও বাজার পরিকল্পনা',
     description: 'Daily market prices, recipes and family meal plans for Bangladesh. Free.',
-    url: 'https://everydayfoodbd.vercel.app',
+    url: 'https://everyday-foods-bd.vercel.app',
     siteName: 'Everyday Food BD',
     images: [
       {
-        url: 'https://everydayfoodbd.vercel.app/api/og?members=4&budget=5000&days=7',
+        url: 'https://everyday-foods-bd.vercel.app/api/og?members=4&budget=5000&days=7',
         width: 1200,
         height: 630,
         alt: 'Everyday Food BD - Family Food & Budget Planner',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Everyday Food BD — আজকের বাজারদরে খাবার ও বাজার পরিকল্পনা',
     description: 'Daily market prices, recipes and family meal plans for Bangladesh. Free.',
-    images: ['https://everydayfoodbd.vercel.app/api/og?members=4&budget=5000&days=7'],
+    images: ['https://everyday-foods-bd.vercel.app/api/og?members=4&budget=5000&days=7'],
   },
 };
 

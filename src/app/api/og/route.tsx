@@ -183,7 +183,7 @@ export async function GET(req: NextRequest) {
               border: '1px solid rgba(245,158,11,0.3)',
             }}>
               <span style={{ fontSize: '16px', fontWeight: 900, color: '#fbbf24' }}>
-                everydayfoodbd.vercel.app
+                everyday-foods-bd.vercel.app
               </span>
             </div>
           </div>
@@ -205,7 +205,7 @@ export async function GET(req: NextRequest) {
           color: '#ffffff', fontSize: '40px', fontWeight: 900,
           fontFamily: 'system-ui',
         }}>
-          Everyday Food BD — everydayfoodbd.vercel.app
+          Everyday Food BD — everyday-foods-bd.vercel.app
         </div>
       ),
       { width: 1200, height: 630 }

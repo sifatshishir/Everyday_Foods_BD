@@ -58,7 +58,7 @@ export const ViralCardGenerator: React.FC<ViralCardProps> = ({
 
   // Detect live origin (Always guarantee public domain for localhost so Facebook & WhatsApp crawlers can render the image card)
   const getShareUrl = (): string => {
-    let base = 'https://everydayfoodbd.vercel.app';
+    let base = 'https://everyday-foods-bd.vercel.app';
     if (typeof window !== 'undefined') {
       const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
       if (!isLocal) {
