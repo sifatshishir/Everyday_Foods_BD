@@ -3,11 +3,12 @@
   "sourceName": "Trading Corporation of Bangladesh (TCB) — Dhaka daily retail market price",
   "sourceNameBn": "টিসিবি — ঢাকা মহানগরীর দৈনিক খুচরা বাজারদর",
   "sourceUrl": "https://tcb.gov.bd/pages/daily-rmps",
-  "fileUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-tcb/2026/10/8440d17e-4d70-44c3-8a6e-1270de76d91e.xlsx",
-  "reportDate": "2026-11-11",
-  "fetchedAt": "2026-11-11T12:05:04.813Z",
+  "fileUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-tcb/2026/11/b310e7ec-de57-471f-b60a-da64a843e39d.xlsx",
+  "reportDate": "2026-12-06",
+  "fetchedAt": "2026-12-14T15:39:15.300Z",
   "location": "Dhaka",
   "markets": [
+    "মিরপুর-1",
     "মিরপুর-6",
     "মোহাম্মদপুর টাউন হল",
     "মালিবাগ",
@@ -38,31 +39,31 @@
         "min": 750,
         "max": 800
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
       "foodId": "chicken-broiler",
-      "nameBn": "মুরগী(ব্রয়লার)",
+      "nameBn": "মুরগী (ব্রয়লার)",
       "nameEn": "Chicken (broiler)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 180,
-      "priceMax": 190,
-      "priceAvg": 185,
+      "priceMin": 165,
+      "priceMax": 180,
+      "priceAvg": 173,
       "weekAgo": {
-        "min": 180,
+        "min": 170,
         "max": 190
       },
       "monthAgo": {
         "min": 180,
-        "max": 200
-      },
-      "yearAgo": {
-        "min": 170,
         "max": 190
       },
-      "reportDate": "2026-11-11",
+      "yearAgo": {
+        "min": 150,
+        "max": 180
+      },
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -86,7 +87,22 @@
         "min": 550,
         "max": 650
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
+      "status": "fresh"
+    },
+    {
+      "foodId": "chicken-sonali",
+      "nameBn": "মুরগী (সোনালী)",
+      "nameEn": "Chicken (sonali)",
+      "unit": "kg",
+      "unitBn": "প্রতি কেজি",
+      "priceMin": 310,
+      "priceMax": 350,
+      "priceAvg": 330,
+      "weekAgo": null,
+      "monthAgo": null,
+      "yearAgo": null,
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -110,7 +126,7 @@
         "min": 300,
         "max": 350
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -134,7 +150,7 @@
         "min": 200,
         "max": 320
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -143,22 +159,22 @@
       "nameEn": "Cucumber",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 60,
-      "priceMax": 80,
+      "priceMin": 50,
+      "priceMax": 90,
       "priceAvg": 70,
       "weekAgo": {
-        "min": 60,
-        "max": 100
+        "min": 50,
+        "max": 80
       },
       "monthAgo": {
         "min": 60,
         "max": 80
       },
       "yearAgo": {
-        "min": 50,
-        "max": 80
+        "min": 60,
+        "max": 100
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -182,7 +198,7 @@
         "min": 60,
         "max": 75
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -199,14 +215,14 @@
         "max": 120
       },
       "monthAgo": {
-        "min": 100,
-        "max": 110
+        "min": 110,
+        "max": 120
       },
       "yearAgo": {
-        "min": 100,
+        "min": 95,
         "max": 110
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -230,7 +246,7 @@
         "min": 150,
         "max": 160
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -251,10 +267,10 @@
         "max": 100
       },
       "yearAgo": {
-        "min": 90,
+        "min": 85,
         "max": 110
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -275,10 +291,10 @@
         "max": 120
       },
       "yearAgo": {
-        "min": 125,
+        "min": 115,
         "max": 140
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -302,7 +318,7 @@
         "min": 140,
         "max": 180
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -311,22 +327,22 @@
       "nameEn": "Egg (farm)",
       "unit": "dozen",
       "unitBn": "প্রতি হালি",
-      "priceMin": 126,
+      "priceMin": 129,
       "priceMax": 144,
-      "priceAvg": 135,
+      "priceAvg": 137,
       "weekAgo": {
-        "min": 135,
-        "max": 150
+        "min": 126,
+        "max": 135
       },
       "monthAgo": {
-        "min": 141,
-        "max": 150
+        "min": 126,
+        "max": 144
       },
       "yearAgo": {
-        "min": 129,
-        "max": 150
+        "min": 108,
+        "max": 135
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -335,22 +351,43 @@
       "nameEn": "Brinjal (begun)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 60,
+      "priceMin": 80,
       "priceMax": 100,
-      "priceAvg": 80,
+      "priceAvg": 90,
       "weekAgo": {
-        "min": 60,
-        "max": 100
+        "min": 50,
+        "max": 110
       },
       "monthAgo": {
-        "min": 70,
-        "max": 120
-      },
-      "yearAgo": {
         "min": 60,
         "max": 100
       },
-      "reportDate": "2026-11-11",
+      "yearAgo": {
+        "min": 70,
+        "max": 100
+      },
+      "reportDate": "2026-12-06",
+      "status": "fresh"
+    },
+    {
+      "foodId": "fish-ilish-medium",
+      "nameBn": "ইলিশ (ওজন ভেদে)",
+      "nameEn": "Hilsa (ilish)",
+      "unit": "kg",
+      "unitBn": "প্রতি কেজি",
+      "priceMin": 800,
+      "priceMax": 2000,
+      "priceAvg": 1400,
+      "weekAgo": {
+        "min": 800,
+        "max": 2000
+      },
+      "monthAgo": null,
+      "yearAgo": {
+        "min": 800,
+        "max": 1800
+      },
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -374,7 +411,7 @@
         "min": 300,
         "max": 450
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -398,7 +435,7 @@
         "min": 55,
         "max": 62
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -407,22 +444,22 @@
       "nameEn": "Atta (loose)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 48,
+      "priceMin": 46,
       "priceMax": 50,
-      "priceAvg": 49,
+      "priceAvg": 48,
       "weekAgo": {
-        "min": 48,
+        "min": 50,
         "max": 50
       },
       "monthAgo": {
-        "min": 50,
+        "min": 48,
         "max": 50
       },
       "yearAgo": {
         "min": 45,
         "max": 50
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -435,18 +472,18 @@
       "priceMax": 70,
       "priceAvg": 68,
       "weekAgo": {
-        "min": 65,
+        "min": 70,
         "max": 70
       },
       "monthAgo": {
-        "min": 70,
+        "min": 65,
         "max": 70
       },
       "yearAgo": {
         "min": 55,
         "max": 65
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -470,12 +507,12 @@
         "min": 65,
         "max": 75
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
       "foodId": "fruit-dates",
-      "nameBn": "খেজুর(সাধারণ মানের)",
+      "nameBn": "খেজুর (সাধারণ মানের)",
       "nameEn": "Dates (regular)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
@@ -491,10 +528,10 @@
         "max": 550
       },
       "yearAgo": {
-        "min": 200,
+        "min": 180,
         "max": 550
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -503,22 +540,22 @@
       "nameEn": "Garlic (imported)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 170,
-      "priceMax": 230,
-      "priceAvg": 200,
+      "priceMin": 160,
+      "priceMax": 180,
+      "priceAvg": 170,
       "weekAgo": {
+        "min": 180,
+        "max": 200
+      },
+      "monthAgo": {
         "min": 170,
         "max": 230
       },
-      "monthAgo": {
+      "yearAgo": {
         "min": 160,
         "max": 200
       },
-      "yearAgo": {
-        "min": 160,
-        "max": 220
-      },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -527,22 +564,22 @@
       "nameEn": "Garlic (local)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 100,
-      "priceMax": 120,
-      "priceAvg": 110,
+      "priceMin": 110,
+      "priceMax": 130,
+      "priceAvg": 120,
       "weekAgo": {
+        "min": 100,
+        "max": 140
+      },
+      "monthAgo": {
         "min": 100,
         "max": 120
       },
-      "monthAgo": {
-        "min": 90,
-        "max": 140
-      },
       "yearAgo": {
-        "min": 80,
+        "min": 60,
         "max": 140
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -551,22 +588,22 @@
       "nameEn": "Ginger (imported)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 160,
-      "priceMax": 200,
-      "priceAvg": 180,
+      "priceMin": 120,
+      "priceMax": 180,
+      "priceAvg": 150,
       "weekAgo": {
         "min": 150,
-        "max": 190
+        "max": 180
       },
       "monthAgo": {
-        "min": 120,
-        "max": 180
+        "min": 160,
+        "max": 200
       },
       "yearAgo": {
         "min": 150,
         "max": 220
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -575,22 +612,22 @@
       "nameEn": "Ginger (local)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 120,
+      "priceMin": 100,
       "priceMax": 150,
-      "priceAvg": 135,
+      "priceAvg": 125,
       "weekAgo": {
-        "min": 130,
-        "max": 160
+        "min": 100,
+        "max": 150
       },
       "monthAgo": {
-        "min": 100,
-        "max": 140
+        "min": 120,
+        "max": 160
       },
       "yearAgo": {
         "min": 140,
-        "max": 150
+        "max": 170
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -599,22 +636,22 @@
       "nameEn": "Green chilli",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 80,
-      "priceMax": 140,
-      "priceAvg": 110,
+      "priceMin": 50,
+      "priceMax": 120,
+      "priceAvg": 85,
       "weekAgo": {
+        "min": 80,
+        "max": 120
+      },
+      "monthAgo": {
         "min": 80,
         "max": 160
       },
-      "monthAgo": {
-        "min": 120,
-        "max": 180
-      },
       "yearAgo": {
-        "min": 180,
+        "min": 160,
         "max": 200
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -635,7 +672,7 @@
         "max": 30
       },
       "yearAgo": null,
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -659,7 +696,7 @@
         "min": 720,
         "max": 860
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -683,7 +720,7 @@
         "min": 850,
         "max": 920
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -707,7 +744,7 @@
         "min": 830,
         "max": 890
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -731,7 +768,7 @@
         "min": 830,
         "max": 900
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -755,7 +792,7 @@
         "min": 1000,
         "max": 1200
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -764,9 +801,9 @@
       "nameEn": "Palm oil (loose)",
       "unit": "litre",
       "unitBn": "প্রতি লিটার",
-      "priceMin": 168,
+      "priceMin": 165,
       "priceMax": 175,
-      "priceAvg": 172,
+      "priceAvg": 170,
       "weekAgo": {
         "min": 168,
         "max": 175
@@ -776,10 +813,10 @@
         "max": 175
       },
       "yearAgo": {
-        "min": 150,
+        "min": 152,
         "max": 162
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -803,7 +840,7 @@
         "min": 206,
         "max": 216
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -824,10 +861,10 @@
         "max": 200
       },
       "yearAgo": {
-        "min": 180,
-        "max": 185
+        "min": 184,
+        "max": 193
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -849,9 +886,9 @@
       },
       "yearAgo": {
         "min": 189,
-        "max": 192
+        "max": 198
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -860,12 +897,12 @@
       "nameEn": "Soybean oil (loose)",
       "unit": "litre",
       "unitBn": "প্রতি লিটার",
-      "priceMin": 189,
-      "priceMax": 200,
-      "priceAvg": 195,
+      "priceMin": 190,
+      "priceMax": 196,
+      "priceAvg": 193,
       "weekAgo": {
-        "min": 189,
-        "max": 200
+        "min": 190,
+        "max": 196
       },
       "monthAgo": {
         "min": 189,
@@ -875,7 +912,7 @@
         "min": 170,
         "max": 180
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -892,14 +929,14 @@
         "max": 180
       },
       "monthAgo": {
-        "min": 175,
+        "min": 176,
         "max": 180
       },
       "yearAgo": {
         "min": 155,
         "max": 165
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -908,27 +945,27 @@
       "nameEn": "Onion (local)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 40,
-      "priceMax": 60,
-      "priceAvg": 50,
+      "priceMin": 50,
+      "priceMax": 65,
+      "priceAvg": 58,
       "weekAgo": {
+        "min": 45,
+        "max": 55
+      },
+      "monthAgo": {
         "min": 40,
         "max": 60
       },
-      "monthAgo": {
-        "min": 50,
-        "max": 60
-      },
       "yearAgo": {
-        "min": 110,
-        "max": 120
+        "min": 130,
+        "max": 150
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
       "foodId": "potato-regular",
-      "nameBn": "আলু (নতুন/পুরাতন)",
+      "nameBn": "আলু (পুরাতন)",
       "nameEn": "Potato",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
@@ -944,34 +981,34 @@
         "max": 30
       },
       "yearAgo": {
-        "min": 20,
-        "max": 25
+        "min": 25,
+        "max": 30
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
       "foodId": "rice-aman-fine",
-      "nameBn": "চাল সরু (নাজির/মিনিকেট)",
+      "nameBn": "চাল সরু (নাজির)",
       "nameEn": "Fine rice (Nazirshail / Miniket)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 70,
+      "priceMin": 80,
       "priceMax": 90,
-      "priceAvg": 80,
+      "priceAvg": 85,
       "weekAgo": {
         "min": 70,
         "max": 90
       },
       "monthAgo": {
         "min": 70,
-        "max": 85
+        "max": 90
       },
       "yearAgo": {
-        "min": 72,
+        "min": 70,
         "max": 85
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -980,19 +1017,19 @@
       "nameEn": "Aromatic rice (polao, loose)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 160,
-      "priceMax": 215,
-      "priceAvg": 188,
+      "priceMin": 130,
+      "priceMax": 220,
+      "priceAvg": 175,
       "weekAgo": {
-        "min": 170,
-        "max": 215
+        "min": 130,
+        "max": 220
       },
       "monthAgo": {
-        "min": 170,
+        "min": 160,
         "max": 215
       },
       "yearAgo": null,
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -1013,31 +1050,31 @@
         "max": 230
       },
       "yearAgo": null,
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
       "foodId": "rice-boro-medium",
-      "nameBn": "চাল (মাঝারী)পাইজাম/আটাশ",
+      "nameBn": "চাল (মাঝারী)(পাইজাম)",
       "nameEn": "Medium rice (Paijam / BR-28)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 56,
-      "priceMax": 65,
-      "priceAvg": 61,
+      "priceMin": 54,
+      "priceMax": 60,
+      "priceAvg": 57,
       "weekAgo": {
         "min": 56,
         "max": 65
       },
       "monthAgo": {
-        "min": 58,
+        "min": 56,
         "max": 65
       },
       "yearAgo": {
         "min": 58,
-        "max": 70
+        "max": 68
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -1046,9 +1083,9 @@
       "nameEn": "Coarse rice (Swarna / China IRRI)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 50,
+      "priceMin": 48,
       "priceMax": 55,
-      "priceAvg": 53,
+      "priceAvg": 52,
       "weekAgo": {
         "min": 50,
         "max": 55
@@ -1061,12 +1098,12 @@
         "min": 54,
         "max": 60
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
       "foodId": "salt-iodized",
-      "nameBn": "লবণ(প্যাঃ)আয়োডিনযুক্ত",
+      "nameBn": "লবণ (প্যাঃ)আয়োডিনযুক্ত",
       "nameEn": "Salt (iodised, packet)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
@@ -1085,7 +1122,7 @@
         "min": 38,
         "max": 42
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -1094,9 +1131,9 @@
       "nameEn": "Bay leaf",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 250,
+      "priceMin": 240,
       "priceMax": 280,
-      "priceAvg": 265,
+      "priceAvg": 260,
       "weekAgo": {
         "min": 250,
         "max": 280
@@ -1109,7 +1146,7 @@
         "min": 160,
         "max": 225
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -1118,11 +1155,11 @@
       "nameEn": "Cardamom (small)",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 4600,
+      "priceMin": 5000,
       "priceMax": 5600,
-      "priceAvg": 5100,
+      "priceAvg": 5300,
       "weekAgo": {
-        "min": 4600,
+        "min": 5000,
         "max": 5600
       },
       "monthAgo": {
@@ -1130,10 +1167,10 @@
         "max": 5600
       },
       "yearAgo": {
-        "min": 4800,
+        "min": 4500,
         "max": 5500
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -1142,22 +1179,22 @@
       "nameEn": "Cinnamon",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 480,
-      "priceMax": 600,
-      "priceAvg": 540,
+      "priceMin": 550,
+      "priceMax": 700,
+      "priceAvg": 625,
       "weekAgo": {
-        "min": 480,
-        "max": 600
+        "min": 550,
+        "max": 650
       },
       "monthAgo": {
-        "min": 500,
+        "min": 480,
         "max": 600
       },
       "yearAgo": {
         "min": 480,
         "max": 600
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -1166,12 +1203,12 @@
       "nameEn": "Clove",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 1450,
-      "priceMax": 1600,
-      "priceAvg": 1525,
+      "priceMin": 1700,
+      "priceMax": 1800,
+      "priceAvg": 1750,
       "weekAgo": {
-        "min": 1450,
-        "max": 1600
+        "min": 1600,
+        "max": 1800
       },
       "monthAgo": {
         "min": 1450,
@@ -1181,7 +1218,7 @@
         "min": 1350,
         "max": 1600
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -1202,10 +1239,10 @@
         "max": 250
       },
       "yearAgo": {
-        "min": 190,
+        "min": 180,
         "max": 280
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -1214,22 +1251,22 @@
       "nameEn": "Cumin",
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
-      "priceMin": 550,
-      "priceMax": 650,
-      "priceAvg": 600,
+      "priceMin": 600,
+      "priceMax": 700,
+      "priceAvg": 650,
       "weekAgo": {
-        "min": 550,
-        "max": 650
+        "min": 600,
+        "max": 700
       },
       "monthAgo": {
         "min": 550,
         "max": 650
       },
       "yearAgo": {
-        "min": 600,
+        "min": 580,
         "max": 750
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -1239,10 +1276,10 @@
       "unit": "kg",
       "unitBn": "প্রতি কেজি",
       "priceMin": 110,
-      "priceMax": 115,
-      "priceAvg": 113,
+      "priceMax": 110,
+      "priceAvg": 110,
       "weekAgo": {
-        "min": 108,
+        "min": 110,
         "max": 115
       },
       "monthAgo": {
@@ -1250,10 +1287,10 @@
         "max": 115
       },
       "yearAgo": {
-        "min": 95,
+        "min": 90,
         "max": 110
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -1277,7 +1314,7 @@
         "min": 300,
         "max": 420
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     },
     {
@@ -1301,10 +1338,12 @@
         "min": 300,
         "max": 400
       },
-      "reportDate": "2026-11-11",
+      "reportDate": "2026-12-06",
       "status": "fresh"
     }
   ],
   "rejected": [],
-  "unmapped": []
+  "unmapped": [
+    "পাঙ্গাস | প্রতি কেজি"
+  ]
 }

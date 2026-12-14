@@ -1,6 +1,6 @@
 # Fetches public market prices and commits them when they change.
 # TCB (Trading Corporation of Bangladesh) publishes Dhaka retail prices on working days;
-# WFP monthly prices (via HDX) change about once a month, so they are checked weekly.
+# WFP monthly prices (via HDX) are refreshed only by hand: Run workflow -> tick the WFP box.
 # Requests identify themselves honestly and run at most a few times a day.
 name: Daily prices
 
@@ -8,7 +8,6 @@ on:
   schedule:
     - cron: '30 4 * * *'   # 10:30 Dhaka time — after TCB usually publishes
     - cron: '30 9 * * *'   # 15:30 Dhaka time — retry if the morning list was late
-    - cron: '0 5 * * 1'    # Mondays — WFP monthly prices
   workflow_dispatch:
     inputs:
       wfp:
@@ -41,7 +40,7 @@ jobs:
         run: npm run fetch:tcb
 
       - name: Fetch WFP monthly prices
-        if: github.event.schedule == '0 5 * * 1' || inputs.wfp
+        if: inputs.wfp
         run: npm run fetch:wfp
 
       - name: Rebuild catalog and recipes
