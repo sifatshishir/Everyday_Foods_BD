@@ -12,7 +12,7 @@
     "build:catalog": "node scripts/build-catalog.mjs",
     "build:recipes": "node scripts/build-recipes.mjs",
     "build:data": "npm run build:catalog && npm run build:recipes",
-    "test": "tsx --tsconfig tsconfig.json scripts/test-data.ts",
+    "test": "tsx --tsconfig tsconfig.json scripts/test-data.ts && node scripts/test-tcb-pdf.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -35,6 +35,7 @@
     "postcss": "^8.4.38",
     "sharp": "^0.33.5",
     "tailwindcss": "^3.4.4",
+    "tesseract.js": "^5.1.1",
     "tsx": "^4.23.15",
     "typescript": "^5.4.5"
   }

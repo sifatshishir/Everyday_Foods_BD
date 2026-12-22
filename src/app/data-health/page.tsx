@@ -25,8 +25,8 @@ export default function DataSourcesPage() {
       title: bn ? 'টিসিবি দৈনিক বাজারদর (ঢাকা)' : 'TCB daily retail prices (Dhaka)',
       value: bn ? `${d(tcbReport.reportDate)} • ${d(tcbReport.items.length)}টি পণ্য` : `${tcbReport.reportDate} • ${tcbReport.items.length} items`,
       note: bn
-        ? `${ageDays <= 1 ? 'হালনাগাদ' : `${d(ageDays)} দিন আগের`}। ${stale ? `${d(stale)}টি পণ্য আজকের তালিকায় নেই — সর্বশেষ জানা দাম দেখানো হচ্ছে।` : 'সব পণ্য আজকের তালিকা থেকে।'} হাতে হালনাগাদ করা হয় (npm run fetch:tcb); ৬০%-এর বেশি হঠাৎ পরিবর্তন বাদ দেওয়া হয়।`
-        : `${ageDays <= 1 ? 'Up to date' : `${ageDays} days old`}. ${stale ? `${stale} items missing from the latest list — showing last known price.` : 'All items from the latest list.'} Updated by hand (npm run fetch:tcb); jumps over 60% are rejected.`,
+        ? `${ageDays <= 1 ? 'হালনাগাদ' : `${d(ageDays)} দিন আগের`}। ${stale ? `${d(stale)}টি পণ্য আজকের তালিকায় নেই — সর্বশেষ জানা দাম দেখানো হচ্ছে।` : 'সব পণ্য আজকের তালিকা থেকে।'} টিসিবি এখন স্ক্যান করা PDF দেয়; OCR দিয়ে পড়া হয়, আর একই তালিকার আরেকটি সংখ্যা মিললে তবেই দাম নেওয়া হয়। হাতে হালনাগাদ করা হয় (npm run fetch:tcb); ৬০%-এর বেশি হঠাৎ পরিবর্তন বাদ দেওয়া হয়।`
+        : `${ageDays <= 1 ? 'Up to date' : `${ageDays} days old`}. ${stale ? `${stale} items missing from the latest list — showing last known price.` : 'All items from the latest list.'} TCB now posts a scanned PDF; it is read with OCR, and a price is used only when another figure on the same sheet confirms it. Updated by hand (npm run fetch:tcb); jumps over 60% are rejected.`,
       href: tcbReport.sourceUrl,
       ok: ageDays <= 4,
     },

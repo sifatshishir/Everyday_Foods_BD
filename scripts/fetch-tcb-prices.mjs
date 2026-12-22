@@ -2,9 +2,11 @@
 /**
  * Daily price fetcher — Trading Corporation of Bangladesh (TCB)
  *
- * TCB publishes a free, public Excel sheet every working day with Dhaka retail
+ * TCB publishes a free, public list every working day with Dhaka retail
  * prices (today / 1 week ago / 1 month ago / 1 year ago) for ~50 essentials:
  * https://tcb.gov.bd/pages/daily-rmps
+ * It used to be an Excel sheet; since December 2026 it is a scanned PDF, read
+ * with OCR (scripts/tcb-pdf.mjs). Both formats are supported.
  *
  * This script fetches it openly: honest User-Agent, one listing request plus one
  * file per report, a pause between requests. It never invents or clamps values —
@@ -14,6 +16,7 @@
  *   node scripts/fetch-tcb-prices.mjs              # newest report
  *   node scripts/fetch-tcb-prices.mjs --backfill 10 # also add the last 10 reports to history
  *   node scripts/fetch-tcb-prices.mjs --file path.xlsx  # parse a local file (testing)
+ *   node scripts/fetch-tcb-prices.mjs --file path.pdf --date 2026-12-21
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,6 +26,7 @@ import tls from 'node:tls';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { readTcbPdf } from './tcb-pdf.mjs';
 
 const require = createRequire(import.meta.url);
 const XLSX = require('xlsx');
@@ -252,6 +256,212 @@ export function parseTcbWorkbook(buffer) {
   return { reportDate, markets, items, unmapped: unmapped.filter((u) => !IGNORED_ROWS.test(u.normalize('NFC'))) };
 }
 
+/**
+ * Every row TCB prints, exactly as printed ("name | unit", digits in ASCII).
+ * OCR text is matched to the closest of these, then TCB_MAP applies as for Excel.
+ */
+const TCB_ROWS = [
+  'চাল সুগন্ধী (পোলাও) | প্রতি কেজি', 'চাল সুগন্ধী (পোলাও) | প্রতি কেজি প্যাঃ', 'চাল সরু (নাজির) | প্রতি কেজি',
+  'চাল সরু (মিনিকেট) | প্রতি কেজি', 'চাল (মাঝারী)(পাইজাম) | প্রতি কেজি', 'চাল (মাঝারী)(আটাশ) | প্রতি কেজি',
+  'চাল (মোটা)/স্বর্ণা/চায়না ইরি | প্রতি কেজি', 'আটা সাদা (খোলা) | প্রতি কেজি', 'আটা (প্যাকেট) | প্রতি কেজি প্যাঃ',
+  'ময়দা (খোলা) | প্রতি কেজি', 'ময়দা (প্যাকেট) | প্রতি কেজি প্যাঃ', 'সয়াবিন তেল (লুজ) | প্রতি লিটার',
+  'সয়াবিন তেল (বোতল) | 5 লিটার', 'সয়াবিন তেল (বোতল) | 2 লিটার', 'সয়াবিন তেল (বোতল) | 1 লিটার',
+  'পাম অয়েল (লুজ) | প্রতি লিটার', 'সুপার পাম অয়েল (লুজ) | প্রতি লিটার', 'রাইস ব্রান তেল (বোতল) | 5 লিটার',
+  'মশুর ডাল (বড় দানা) | প্রতি কেজি', 'মশুর ডাল (মাঝারী দানা) | প্রতি কেজি', 'মশুর ডাল (ছোট দানা) | প্রতি কেজি',
+  'মুগ ডাল (মানভেদে) | প্রতি কেজি', 'এ্যাংকর ডাল | প্রতি কেজি', 'ছোলা (মানভেদে) | প্রতি কেজি', 'আলু (পুরাতন) | প্রতি কেজি',
+  'পিঁয়াজ (দেশী) | প্রতি কেজি', 'পিঁয়াজ (আমদানি) | প্রতি কেজি', 'রসুন (দেশী) | প্রতি কেজি', 'রসুন (আমদানি) | প্রতি কেজি',
+  'শুকনা মরিচ (দেশী) | প্রতি কেজি', 'শুকনা মরিচ (আমদানি) | প্রতি কেজি', 'হলুদ (দেশী) | প্রতি কেজি',
+  'হলুদ (আমদানি) | প্রতি কেজি', 'আদা (দেশী) | প্রতি কেজি', 'আদা (আমদানি) | প্রতি কেজি', 'জিরা | প্রতি কেজি',
+  'দারুচিনি | প্রতি কেজি', 'লবঙ্গ | প্রতি কেজি', 'এলাচ(ছোট) | প্রতি কেজি', 'ধনে | প্রতি কেজি', 'তেজপাতা | প্রতি কেজি',
+  'রুই | প্রতি কেজি', 'পাঙ্গাস | প্রতি কেজি', 'ইলিশ (ওজন ভেদে) | প্রতি কেজি', 'গরু | প্রতি কেজি', 'খাসী | প্রতি কেজি',
+  'মুরগী (ব্রয়লার) | প্রতি কেজি', 'মুরগী (সোনালী) | প্রতি কেজি', 'মুরগী (দেশী) | প্রতি কেজি', 'ডানো | 1 কেজি',
+  'ডিপ্লোমা (নিউজিল্যান্ড) | 1 কেজি', 'ফ্রেশ | 1 কেজি', 'মার্কস | 1 কেজি', 'চিনি | প্রতি কেজি',
+  // Dates are printed under either name (renamed in December 2026).
+  'খেজুর (সাধারণ মানের) | প্রতি কেজি', 'খেজুর (জাহেদী,ডিগলেট নুর,বরই) | প্রতি কেজি',
+  'লবণ (প্যাঃ)আয়োডিনযুক্ত | প্রতি কেজি', 'লেবু | প্রতি হালি',
+  'কাঁচামরিচ | প্রতি কেজি', 'বেগুন | প্রতি কেজি', 'শসা | প্রতি কেজি', 'ডিম (ফার্ম) | প্রতি হালি',
+  'লেখার কাগজ(সাদা) | প্রতি দিস্তা', 'এম,এস রড (60 গ্রেড) | প্রতি মেঃটন', 'এম,এস রড (40 গ্রেড) | প্রতি মেঃটন',
+].map((row) => {
+  const [name, unit] = row.split(' | ');
+  return { name, unit, nameKey: textKey(name), unitKey: textKey(unit), digits: digitsOf(unit) };
+});
+
+/**
+ * Comparison key for OCR'd Bangla: letters only. Vowel signs, hasanta, nukta and
+ * chandrabindu are dropped because OCR confuses them most (ি/ী/া).
+ */
+function textKey(s) {
+  return clean(s)
+    .replace(/[\u0981-\u0983\u09BC\u09BE-\u09CD\u09D7\u200C\u200D]/g, '')
+    .replace(/[^\u0980-\u09FF]/g, '');
+}
+function digitsOf(s) {
+  return (clean(s).match(/\d+/g) ?? []).join(',');
+}
+function editDistance(a, b) {
+  const A = [...a], B = [...b];
+  let prev = Array.from({ length: B.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= A.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= B.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (A[i - 1] === B[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[B.length];
+}
+
+/**
+ * Match OCR'd rows to the printed rows. TCB prints its rows in a fixed order, so
+ * the match is an in-order alignment (like a diff): a row may only match a printed
+ * row that comes after the previous match. That keeps one-letter-apart names
+ * (গরু / জিরা, ধনে / চিনি) from being swapped. Returns the printed row or null per OCR row.
+ */
+export function alignRows(texts) {
+  const t = texts.map(({ name, unit }) => ({ nameKey: textKey(name), unitKey: textKey(unit), digits: digitsOf(unit) }));
+  const n = t.length, m = TCB_ROWS.length;
+  const cost = (i, j) => {
+    const a = t[i], r = TCB_ROWS[j];
+    if (!a.nameKey || a.digits !== r.digits) return Infinity; // pack sizes (5/2/1 litre) must match exactly; stray digits in names are OCR noise
+    const dn = editDistance(a.nameKey, r.nameKey);
+    const du = editDistance(a.unitKey, r.unitKey);
+    if (dn > Math.max(1, Math.ceil(0.34 * r.nameKey.length)) || du > Math.max(2, Math.round(0.4 * r.unitKey.length))) return Infinity;
+    return (dn + du) / (r.nameKey.length + r.unitKey.length);
+  };
+  const SKIP_OCR = 1, SKIP_PRINTED = 0.2; // a printed row may be missing on some days
+  const D = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => (i === 0 ? j * SKIP_PRINTED : j === 0 ? i * SKIP_OCR : 0)));
+  for (let i = 1; i <= n; i++)
+    for (let j = 1; j <= m; j++)
+      D[i][j] = Math.min(D[i - 1][j] + SKIP_OCR, D[i][j - 1] + SKIP_PRINTED, D[i - 1][j - 1] + cost(i - 1, j - 1));
+  const out = new Array(n).fill(null);
+  for (let i = n, j = m; i > 0 && j > 0; ) {
+    if (D[i][j] === D[i - 1][j - 1] + cost(i - 1, j - 1)) { out[i - 1] = TCB_ROWS[j - 1]; i--; j--; }
+    else if (D[i][j] === D[i - 1][j] + SKIP_OCR) i--;
+    else j--;
+  }
+  return out;
+}
+
+/**
+ * Possible values of an OCR'd number cell. 0 means "not in the market" (a dash).
+ * A thousands comma is sometimes read as ১, so "১১০০০" may also be 1,000.
+ */
+export function numberReadings(text) {
+  const t = clean(text);
+  if (!t || /^[-–]+$/.test(t)) return [0];
+  const digits = t.replace(/[^0-9]/g, '');
+  if (!digits) return [];
+  const out = [Number(digits)];
+  if (digits.length >= 5 && digits[1] === '1') out.push(Number(digits[0] + digits.slice(2)));
+  return out;
+}
+
+/**
+ * Parse a scanned TCB PDF. Today's min and max are each accepted only when a second
+ * number backs them: the same row's week-ago or month-ago price, the "changed this
+ * week" table on page 2, the last stored TCB price, or (failing those) two readings of
+ * the cell prepared in different ways that give the same number. Anything else is left
+ * out, so the item keeps its last good price and is marked stale.
+ */
+export async function parseTcbPdf(buffer, reportDate, previous) {
+  const doc = await readTcbPdf(buffer);
+  const prevById = new Map((previous?.items ?? []).map((i) => [i.foodId, i]));
+  const items = [];
+  const unmapped = [];
+  const unconfirmed = [];
+  const seen = new Set();
+  const isDate = (s) => /\d\s*-\s*\d/.test(clean(s));
+  try {
+    // "Changed this week" table: today's min/max printed a second time.
+    const changed = new Map();
+    const changeRows = doc.tables.filter((t) => t.columns === 8).flatMap((t) => t.rows);
+    alignRows(changeRows.map((r) => ({ name: r.cells[0], unit: r.cells[1] }))).forEach((printed, k) => {
+      if (printed) changed.set(printed, [numberReadings(changeRows[k].cells[2]), numberReadings(changeRows[k].cells[3])]);
+    });
+
+    const main = doc.tables.filter((t) => t.columns === 12).flatMap((t) => t.rows);
+    const printedRows = alignRows(main.map((r) => ({ name: r.cells[0], unit: r.cells[1] })));
+    for (const [k, row] of main.entries()) {
+      const [nameText, unitText] = row.cells;
+      // Number cells: 2,3 today · 4,5 week ago · 6,7 month ago · 9,10 year ago (8 and 11 are % change).
+      const first = new Map([2, 3, 4, 5, 6, 7, 9, 10].map((c) => [c, numberReadings(row.cells[c])]));
+      if (!first.get(2).length || !first.get(3).length || isDate(row.cells[2])) continue; // header or section title
+      const printed = printedRows[k];
+      if (!printed) {
+        if (textKey(nameText).length >= 2) unmapped.push(`OCR: ${clean(nameText)} | ${clean(unitText)}`);
+        continue;
+      }
+      const name = clean(printed.name);
+      const unitBn = clean(printed.unit);
+      if (first.get(2).includes(0) && first.get(3).includes(0)) continue; // not in the market today
+      const rule = TCB_MAP.find((m) => m.re.test(name) && (!m.unitRe || m.unitRe.test(unitBn)));
+      if (!rule) {
+        if (!IGNORED_ROWS.test(`${name} | ${unitBn}`)) unmapped.push(`${name} | ${unitBn}`);
+        continue;
+      }
+      if (seen.has(rule.id)) continue; // e.g. Nazirshail is listed before Miniket; the first row counts
+      seen.add(rule.id);
+      const f = rule.factor ?? 1;
+      const prev = prevById.get(rule.id);
+
+      const reads = new Map(first);
+      // All readings of today's min (side 0) or max (side 1) that another number backs up.
+      const backed = (c, side) => {
+        const refs = [...reads.get(side ? 5 : 4), ...reads.get(side ? 7 : 6), ...(changed.get(printed)?.[side] ?? [])];
+        return reads.get(c).filter((v) => v > 0 && (refs.includes(v) || (prev && Math.round(v * f) === (side ? prev.priceMax : prev.priceMin))));
+      };
+      // TCB's max is never more than 4× its min; a misread comma (১,৯০০ → ১১৯০০) is.
+      const choose = (mins, maxs) => {
+        for (const lo of mins) for (const hi of maxs) if (lo <= hi && hi <= 4 * lo) return [lo, hi];
+        return [];
+      };
+      let [min, max] = choose(backed(2, 0), backed(3, 1));
+      if (min === undefined) {
+        // Read the row's numbers once more, prepared differently, and try again.
+        const second = new Map();
+        for (const c of [2, 3, 4, 5, 6, 7]) {
+          second.set(c, numberReadings(await doc.reread(row, c)));
+          reads.set(c, [...new Set([...first.get(c), ...second.get(c)])]);
+        }
+        // Last resort: both readings of the cell give the same number.
+        const agree = (c) => (first.get(c)[0] > 0 && first.get(c)[0] === second.get(c)[0] ? [first.get(c)[0]] : []);
+        const or = (list, c) => (list.length ? list : agree(c));
+        [min, max] = choose(or(backed(2, 0), 2), or(backed(3, 1), 3));
+      }
+      if (min === undefined || max === undefined || min > max) {
+        unconfirmed.push(`${name} | ${unitBn} (read ${reads.get(2).join('/')}–${reads.get(3).join('/')})`);
+        continue;
+      }
+
+      const avg = (min + max) / 2;
+      const ok = (v) => v > avg / 3 && v < avg * 3;
+      const pick = (c) => reads.get(c).find((v) => v === min || v === max) ?? reads.get(c).find(ok);
+      const pair = (cMin, cMax) => {
+        const lo = pick(cMin);
+        const hi = pick(cMax);
+        if (!ok(lo) || !ok(hi) || lo > hi) return null; // unreadable or a dash: show nothing rather than a guess
+        return { min: Math.round(lo * f), max: Math.round(hi * f) };
+      };
+      items.push({
+        foodId: rule.id,
+        nameBn: name,
+        nameEn: rule.en,
+        unit: rule.unit,
+        unitBn,
+        priceMin: Math.round(min * f),
+        priceMax: Math.round(max * f),
+        priceAvg: Math.round(avg * f),
+        weekAgo: pair(4, 5),
+        monthAgo: pair(6, 7),
+        yearAgo: pair(9, 10),
+        reportDate,
+        status: 'fresh',
+      });
+    }
+  } finally {
+    await doc.close();
+  }
+  return { reportDate, markets: previous?.markets ?? [], items, unmapped, unconfirmed };
+}
+
 function readJSON(file, fallback) {
   try {
     return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -291,10 +501,18 @@ function addToHistory(history, reportDate, items) {
   return Object.fromEntries(dates.sort().map((d) => [d, history[d]]));
 }
 
+/** Report links on the listing page, newest first, with the date shown next to each. */
 async function listReportFiles() {
   const html = await httpGet(LISTING_URL);
-  const links = [...html.matchAll(/href="(https:\/\/[^"]+office-tcb\/[^"]+\.xlsx)"/g)].map((m) => m[1]);
-  return [...new Set(links)];
+  const out = [];
+  for (const [tr] of html.matchAll(/<tr[\s\S]*?<\/tr>/g)) {
+    const link = tr.match(/href="(https:\/\/[^"]+office-tcb\/[^"]+\.(?:xlsx|pdf))"/);
+    if (!link || out.some((r) => r.url === link[1])) continue;
+    const d = tr.replace(/<[^>]+>/g, ' ').match(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/); // shown as month/day/year
+    const date = d ? `${d[3]}-${d[1].padStart(2, '0')}-${d[2].padStart(2, '0')}` : null;
+    out.push({ url: link[1], date });
+  }
+  return out;
 }
 
 function writeIfChanged(file, text) {
@@ -303,10 +521,19 @@ function writeIfChanged(file, text) {
   return true;
 }
 
+async function parseReport(r, previous) {
+  if (/\.pdf$/i.test(r.url)) {
+    if (!r.date) throw new Error('no report date for this PDF (use --date YYYY-MM-DD with --file)');
+    return parseTcbPdf(r.buffer, r.date, previous);
+  }
+  return parseTcbWorkbook(r.buffer);
+}
+
 async function main() {
   const args = process.argv.slice(2);
-  const fileArg = args.includes('--file') ? args[args.indexOf('--file') + 1] : null;
-  const backfill = args.includes('--backfill') ? Number(args[args.indexOf('--backfill') + 1]) : 0;
+  const arg = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
+  const fileArg = arg('--file');
+  const backfill = Number(arg('--backfill') ?? 0);
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const previous = readJSON(LATEST_FILE, null);
@@ -314,67 +541,77 @@ async function main() {
 
   let reports = [];
   if (fileArg) {
-    reports.push({ url: path.resolve(fileArg), buffer: fs.readFileSync(fileArg) });
+    reports.push({ url: path.resolve(fileArg), date: arg('--date'), buffer: fs.readFileSync(fileArg) });
   } else {
     const links = await listReportFiles();
     if (!links.length) throw new Error('No TCB report files found on the listing page — the page layout may have changed');
-    for (const url of links.slice(0, Math.max(1, backfill))) {
-      reports.push({ url, buffer: await httpGet(url, true) });
+    for (const link of links.slice(0, Math.max(1, backfill))) {
+      reports.push({ ...link, buffer: await httpGet(link.url, true) });
       await sleep(2000);
     }
   }
 
-  const parsedReports = reports
-    .map((r) => {
-      try {
-        return { ...parseTcbWorkbook(r.buffer), url: r.url };
-      } catch (err) {
-        console.warn(`Skipping ${r.url}: ${err.message}`);
-        return null;
-      }
-    })
-    .filter(Boolean)
-    .sort((a, b) => (a.reportDate < b.reportDate ? 1 : -1));
-  if (!parsedReports.length) throw new Error('No TCB report could be parsed');
-
-  for (const p of parsedReports.slice(1)) history = addToHistory(history, p.reportDate, p.items);
-
-  const newest = parsedReports[0];
-  if (newest.items.length < 15) throw new Error(`Only ${newest.items.length} items parsed — refusing to overwrite good data`);
-  if (previous && previous.reportDate > newest.reportDate) {
-    console.log(`Newest TCB report (${newest.reportDate}) is older than stored data (${previous.reportDate}); nothing to do.`);
+  // Oldest first, so each report is checked against the one before it.
+  reports.reverse();
+  let current = previous;
+  let changedAny = false;
+  for (const [n, r] of reports.entries()) {
+    const isNewest = n === reports.length - 1;
+    let parsed;
+    try {
+      parsed = await parseReport(r, current);
+    } catch (err) {
+      if (isNewest && !changedAny) throw err;
+      console.warn(`Skipping ${r.url}: ${err.message}`);
+      continue;
+    }
+    if (current && current.reportDate > parsed.reportDate) {
+      history = addToHistory(history, parsed.reportDate, parsed.items); // older than what we have: history only
+      continue;
+    }
+    if (parsed.items.length < 15) {
+      const msg = `TCB ${parsed.reportDate}: only ${parsed.items.length} items read — refusing to overwrite good data`;
+      if (isNewest && !changedAny) throw new Error(msg);
+      console.warn(msg);
+      continue;
+    }
+    const { items, rejected } = validateAgainstPrevious(parsed, current);
+    history = addToHistory(history, parsed.reportDate, items);
+    current = {
+      source: 'TCB',
+      sourceName: 'Trading Corporation of Bangladesh (TCB) — Dhaka daily retail market price',
+      sourceNameBn: 'টিসিবি — ঢাকা মহানগরীর দৈনিক খুচরা বাজারদর',
+      sourceUrl: LISTING_URL,
+      fileUrl: r.url.startsWith('http') ? r.url : undefined,
+      reportDate: parsed.reportDate,
+      fetchedAt: new Date().toISOString(),
+      location: 'Dhaka',
+      markets: parsed.markets,
+      items: items.sort((a, b) => a.foodId.localeCompare(b.foodId)),
+      rejected,
+      unmapped: parsed.unmapped,
+      ...(parsed.unconfirmed ? { unconfirmed: parsed.unconfirmed } : {}),
+    };
+    changedAny = true;
+    console.log(
+      `TCB ${parsed.reportDate}: ${items.filter((i) => i.status === 'fresh').length} fresh, ` +
+        `${items.filter((i) => i.status === 'stale').length} stale, ${rejected.length} rejected, ` +
+        `${parsed.unmapped.length} unmapped${parsed.unmapped.length ? ` (${parsed.unmapped.join('; ')})` : ''}` +
+        (parsed.unconfirmed?.length ? `, ${parsed.unconfirmed.length} unconfirmed (${parsed.unconfirmed.join('; ')})` : '') +
+        '.',
+    );
+  }
+  if (!changedAny) {
+    writeIfChanged(HISTORY_FILE, JSON.stringify(history, null, 1) + '\n');
+    console.log(`Newest TCB report is not newer than stored data (${previous?.reportDate}); nothing to do.`);
     return;
   }
 
-  const { items, rejected } = validateAgainstPrevious(newest, previous);
-  history = addToHistory(history, newest.reportDate, items);
-
-  const latest = {
-    source: 'TCB',
-    sourceName: 'Trading Corporation of Bangladesh (TCB) — Dhaka daily retail market price',
-    sourceNameBn: 'টিসিবি — ঢাকা মহানগরীর দৈনিক খুচরা বাজারদর',
-    sourceUrl: LISTING_URL,
-    fileUrl: newest.url.startsWith('http') ? newest.url : undefined,
-    reportDate: newest.reportDate,
-    fetchedAt: new Date().toISOString(),
-    location: 'Dhaka',
-    markets: newest.markets,
-    items: items.sort((a, b) => a.foodId.localeCompare(b.foodId)),
-    rejected,
-    unmapped: newest.unmapped,
-  };
-  // Only touch files when the data changed, so scheduled re-runs don't create empty commits.
-  const sameData = previous && JSON.stringify({ ...latest, fetchedAt: previous.fetchedAt }) === JSON.stringify(previous);
-  if (!sameData) fs.writeFileSync(LATEST_FILE, JSON.stringify(latest, null, 2) + '\n');
+  // Only touch files when the data changed, so re-runs don't create empty commits.
+  const sameData = previous && JSON.stringify({ ...current, fetchedAt: previous.fetchedAt }) === JSON.stringify(previous);
+  if (!sameData) fs.writeFileSync(LATEST_FILE, JSON.stringify(current, null, 2) + '\n');
   writeIfChanged(HISTORY_FILE, JSON.stringify(history, null, 1) + '\n');
-  if (sameData) console.log(`TCB ${newest.reportDate} is unchanged since the last run.`);
-
-  console.log(
-    `TCB ${newest.reportDate}: ${items.filter((i) => i.status === 'fresh').length} fresh, ` +
-      `${items.filter((i) => i.status === 'stale').length} stale, ${rejected.length} rejected, ` +
-      `${newest.unmapped.length} unmapped${newest.unmapped.length ? ` (${newest.unmapped.join('; ')})` : ''}. ` +
-      `History: ${Object.keys(history).length} days.`,
-  );
+  console.log(sameData ? `TCB ${current.reportDate} is unchanged since the last run.` : `Saved TCB ${current.reportDate}. History: ${Object.keys(history).length} days.`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
