@@ -25,8 +25,8 @@ export default function DataSourcesPage() {
       title: bn ? 'টিসিবি দৈনিক বাজারদর (ঢাকা)' : 'TCB daily retail prices (Dhaka)',
       value: bn ? `${d(tcbReport.reportDate)} • ${d(tcbReport.items.length)}টি পণ্য` : `${tcbReport.reportDate} • ${tcbReport.items.length} items`,
       note: bn
-        ? `${ageDays <= 1 ? 'হালনাগাদ' : `${d(ageDays)} দিন আগের`}। ${stale ? `${d(stale)}টি পণ্য আজকের তালিকায় নেই — সর্বশেষ জানা দাম দেখানো হচ্ছে।` : 'সব পণ্য আজকের তালিকা থেকে।'} প্রতিদিন সকালে স্বয়ংক্রিয়ভাবে আনা হয়; ৬০%-এর বেশি হঠাৎ পরিবর্তন বাদ দেওয়া হয়।`
-        : `${ageDays <= 1 ? 'Up to date' : `${ageDays} days old`}. ${stale ? `${stale} items missing from the latest list — showing last known price.` : 'All items from the latest list.'} Fetched every morning; jumps over 60% are rejected.`,
+        ? `${ageDays <= 1 ? 'হালনাগাদ' : `${d(ageDays)} দিন আগের`}। ${stale ? `${d(stale)}টি পণ্য আজকের তালিকায় নেই — সর্বশেষ জানা দাম দেখানো হচ্ছে।` : 'সব পণ্য আজকের তালিকা থেকে।'} হাতে হালনাগাদ করা হয় (npm run fetch:tcb); ৬০%-এর বেশি হঠাৎ পরিবর্তন বাদ দেওয়া হয়।`
+        : `${ageDays <= 1 ? 'Up to date' : `${ageDays} days old`}. ${stale ? `${stale} items missing from the latest list — showing last known price.` : 'All items from the latest list.'} Updated by hand (npm run fetch:tcb); jumps over 60% are rejected.`,
       href: tcbReport.sourceUrl,
       ok: ageDays <= 4,
     },

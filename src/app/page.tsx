@@ -20,7 +20,7 @@ export default function HomePage() {
   const staples = STAPLES.map((id) => tcbReport.items.find((i) => i.foodId === id)).filter((x): x is (typeof tcbReport.items)[number] => !!x);
 
   const tiles = [
-    { href: '/prices', icon: Tag, grad: 'from-emerald-400 to-green-600', title: bn ? 'আজকের বাজারদর' : "Today's prices", text: bn ? `${d(tcbReport.items.length)}টি পণ্যের সরকারি দর, প্রতিদিন হালনাগাদ` : `${tcbReport.items.length} official prices, updated daily` },
+    { href: '/prices', icon: Tag, grad: 'from-emerald-400 to-green-600', title: bn ? 'আজকের বাজারদর' : "Today's prices", text: bn ? `${d(tcbReport.items.length)}টি পণ্যের সরকারি দর, ${d(tcbReport.reportDate)} তারিখের` : `${tcbReport.items.length} official prices of ${tcbReport.reportDate}` },
     { href: '/recipes', icon: UtensilsCrossed, grad: 'from-orange-400 to-rose-500', title: bn ? 'কী রান্না করবেন' : 'What to cook', text: bn ? `ঘরে যা আছে তা দিয়ে ${d(recipes.length)}টি রেসিপি থেকে` : `From ${recipes.length} recipes, using what you have` },
     { href: '/plan', icon: CalendarDays, grad: 'from-sky-400 to-indigo-500', title: bn ? 'খাবার ও বাজার পরিকল্পনা' : 'Meal & grocery plan', text: bn ? 'একা বা পরিবার — সপ্তাহ/মাসের মেনু ও খরচ' : 'Single or family — weekly/monthly menu and cost' },
     { href: '/foods', icon: ShoppingBasket, grad: 'from-amber-400 to-orange-500', title: bn ? 'সব খাবার' : 'All foods', text: bn ? `${d(shoppableItems.length)}টি খাবার — পুষ্টি ও কোথায় পাবেন` : `${shoppableItems.length} foods — nutrition and where to buy` },

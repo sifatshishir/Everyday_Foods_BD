@@ -176,8 +176,8 @@ export default function PricesPage() {
 
       <p className="text-xs text-slate-500">
         {bn
-          ? 'টিসিবি: ঢাকা শহরের সরকারি দৈনিক দর, প্রতিদিন সকালে স্বয়ংক্রিয়ভাবে হালনাগাদ। WFP: ৮ বিভাগের ~১১০টি বাজারের মাসিক জরিপ। 📍 = আপনার বিভাগের জন্য সমন্বয় করা। আনুমানিক: হাতে-যাচাই করা বা একই ধরনের খাবারের দাম থেকে। একই শহরেও বাজার ও দোকানভেদে দাম আলাদা — তাই "আমার বাজারের দাম" দিলে সেটাই সবচেয়ে ঠিক।'
-          : 'TCB: official Dhaka city daily prices, updated automatically every morning. WFP: monthly survey of ~110 markets in all 8 divisions. 📍 = adjusted for your division. Estimate: hand-checked or from similar foods. Prices differ even between bazars in one town, so your own saved price is the most accurate.'}
+          ? 'টিসিবি: ঢাকা শহরের সরকারি দৈনিক দর; ওপরে প্রতিবেদনের তারিখ দেখুন। WFP: ৮ বিভাগের ~১১০টি বাজারের মাসিক জরিপ। 📍 = আপনার বিভাগের জন্য সমন্বয় করা। আনুমানিক: হাতে-যাচাই করা বা একই ধরনের খাবারের দাম থেকে। একই শহরেও বাজার ও দোকানভেদে দাম আলাদা — তাই "আমার বাজারের দাম" দিলে সেটাই সবচেয়ে ঠিক।'
+          : 'TCB: official Dhaka city daily prices; see the report date above. WFP: monthly survey of ~110 markets in all 8 divisions. 📍 = adjusted for your division. Estimate: hand-checked or from similar foods. Prices differ even between bazars in one town, so your own saved price is the most accurate.'}
       </p>
     </Page>
   );
